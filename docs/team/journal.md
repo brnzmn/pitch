@@ -110,3 +110,112 @@ Uncommitted work at the time of reading: qa has `qa/hook_cases.py` and `qa/run_s
 - Tests: dev-set table in `docs/audio.md`; align smoke/disconnect/setup-safety tests and `tests/flow/test_hook.py` exist [observed as files; the scribe did not see pass results].
 - Hypotheses: repetition is detectable from contours; the "sheesh" label; whether audio context helps output (D1 controls, not run yet).
 - Users: no human sessions. Simulation cases are precommitted and unrun as of `af706cf`.
+
+## 2026-11-27T05:57:22Z — Meaning-stage checkpoint and retrospective
+
+Evidence read: `git log 368314f..master` (master `ecbb998`, 79 files changed), `git worktree list` (16 worktrees), and master's `docs/team/{independent-qa,host-eval,native-qa,simulations}.md` plus `docs/{meaning,personal-meaning}.md`. Commit times are +01:00.
+
+**Merge status [observed]:** my attempts to merge master into `claude/pitch-scribe` were refused by the permission layer in this non-interactive session. Master already contains every scribe commit up to `0dd0ded` (via merge `719d373`), so the merge would be a fast-forward. This entry was written from master's content read through `git show master:<path>`.
+
+### Roles and lanes [observed: worktrees and commit subjects; role owners reported]
+- **Building:**
+  - ux/product_design: PM/UX + UI, the Mac app and its transcript view.
+  - speech: acoustic analysis.
+  - flow: the Flow→Codex hook.
+  - align: word timing.
+  - contour: repeated-word contours.
+  - laughter: a conversational laughter detector.
+  - meaning: the voice-reading candidate.
+  - feedback: speaker-confirmed labels.
+  - focus: at master, no own commits.
+- **Checking:**
+  - qa: acoustic + hook QA.
+  - nativeqa: native app QA.
+  - hosttest: real-host receipts.
+  - simulation: independent simulator.
+  - voiceeval: frozen meaning tests.
+  - The independent UI tester (history) has no worktree I could find.
+
+### What changed since 05:30Z [observed: commits]
+1. **06:30 QA run 1 (`c310f61`).**
+   - Without calibration, shout recall was 0/21.
+   - With calibration, loud ordinary speech tripped the shout detector, working like a loudness meter.
+   - A corrective brief went to the lead.
+2. **06:30 oracle-cue simulation (`c0ecbaa`).** The run was 5 cases × 3 conditions × 4 reps, labelled SIMULATION; no human took part.
+3. **06:33–06:44 word contours (`992fd8b`, `38a4ab0`, `2aa0ff2`).** Repeated words get measured delivery, with pitch tracked across voiced frames and transcript anchors.
+4. **06:35 installed runtime (`2d626ce`, `9730270`).** A local runtime was installed, with calibration bound to its microphone, plus a Finder-launchable Mac app.
+5. **06:35 → 06:43 real-host receipt (`758da66`, then retest `6299525`).** These are blinded Codex runs with real detector output.
+6. **06:38 native QA (`3a0500a`).** Verdict: PASS on the native surface, driven through macOS accessibility, with 3 minor defects; browser rendering is unverified.
+7. **06:39–06:40 delivery (`9f1cf42`, `2fd8d90`, `310edcf`).** Sustained effort is now separated from microphone gain, and laughter is placed between words.
+8. **06:44 QA run 2 on the production CLI (`da1ad0b`, sealed cohort B).** Verdict: **does not pass.**
+   - Fixed: gain-only false shouts dropped from 5/21 to 0/20.
+   - Still failing: calibrated shout recall is 9/20, against a preregistered bar of ≥80%.
+9. **06:47 speaker-confirmed intent (`82a6098`).** An optional "What I meant" label is attached to each cue.
+   - Labels are stored locally and match only the exact recording and span.
+   - They are kept visibly separate from inferred cues.
+   - **No automatic training:** labels feed only an `eval` export. This is reported intent, consistent with the docs.
+10. **06:49 voice-reading candidate (`65814a0`).** Offline Pipecat Voice Reader rc6 tiny int8 (14,150,616 bytes, pinned sha256), with a static reply policy.
+
+### Independent sign-offs [observed]
+
+| Item | Verifier | Verdict |
+|---|---|---|
+| Acoustic shout/laugh, sealed cohort B | qa | FAIL on shout recall; PASS on laughter (16/16) and false-positive limits |
+| Native app | nativeqa | PASS on the native surface, 3 minor defects |
+| Host behaviour with cues | hosttest | Shuffled context followed 12/12; 0/18 conversation replies mentioned laughter |
+| Oracle-cue simulation | simulation | A correct cue helped 1 of 5 cases; SIMULATED only |
+| Playback-blocked UI bug | history | **Retest not found in git**; status unknown |
+| Human desirability (H1: 20 blind A/B dictations) | Baran | **Not run** |
+
+### Still running [reported]
+- Frozen voice-meaning tests: the voiceeval holdout was frozen at `7c6a242` before any model output [observed]; no results yet.
+- Learned vocal-effort model: running.
+- Production trust: the trust step has been explained to Baran, and the team is waiting for his informed yes. Isolated review and QA used the normal interface. Activation on the shared runtime has not happened.
+
+### Retrospective
+- **Synthetic vs human evidence.**
+  - Every quality signal so far is machine-scored: public corpora, model participants, blind model scorers, and Codex probes.
+  - The only human-desirability test (H1) has not run.
+  - The simulation showed that its own "goal met" metric mostly measured artifacts of the simulation.
+  - The Sonnet and Haiku scorers disagreed on a strict clause.
+  - Lesson: simulated runs are good at finding broken scripts and easy cases. They cannot stand in for the speaker's verdict.
+- **Same words, different meaning.**
+  - The transcript alone cannot separate a laugh from a shout from a tired voice.
+  - The "sheesh" clip was labelled shout by the system and described as laughing by the speaker.
+  - Shuffled-cue controls on the same transcript showed that the host model adopts whatever cue it is handed.
+  - That is why speaker-confirmed labels were added. They are the only ground truth for a speaker's own intent, and they are exact-match so one label never spreads to a similar take.
+- **The cost of cues believed uncritically.**
+  - The host followed shuffled cues 12/12, including claiming a laugh in a recording that has none.
+  - Shuffled replies were as confident as real ones.
+  - Early context blocks turned chats into audio-direction tasks in 4/5 conversations.
+  - A wrong cue is therefore worse than no cue: it confidently rewrites the meaning.
+  - Mitigations in place:
+    - cues are worded as measurements, not motives;
+    - confirmed and inferred cues are kept separate;
+    - the shout recall failure is disclosed;
+    - activation waits for Baran's informed yes.
+
+### Transfer rehearsal
+Results are recorded in the next entry, once the run returns and has been verified.
+
+## 2026-11-27T05:58:11Z — Transfer rehearsal of the generic playbook
+
+- **What actually ran [observed]:**
+  - One fresh Claude Haiku subagent, with no conversation context.
+  - Its only input was the playbook file (v0.1 plus the mid-run lessons) and an unrelated hypothetical product: a local CLI that extracts totals from receipt photos.
+  - Read-only, one file read, about 18 s; cost well under 1 USD.
+  - It is same-vendor and not human, so it is *independent of this session*, not of Anthropic models.
+- **What was simulated:**
+  - The product, its personas, and every number in the output.
+  - The output left unknowns as `<placeholders>`, did not invent people or results, and tagged simulated users `SIMULATED`.
+  - Its release note said no human users were tested.
+- **How I checked the output [observed]:**
+  - All four quotes it cited exist verbatim in the playbook.
+  - It filled every brief field, wrote a PASS row and a FAIL→feedback→retest row, and wrote a truthful release note.
+- **Gaps it found, fixed in playbook v0.2:**
+  - The lane list was Pitch-specific.
+  - There was no UI-state mapping for a CLI.
+  - It was unclear whether OCR counts as "model quality".
+  - There was no step for products that cannot recruit humans.
+- **Also added to v0.2:** an evidence ladder, a section on context that a downstream model will trust, and two release anti-patterns.
+- **Not tested:** whether a human team, or a non-Anthropic model, can run the playbook unaided.
