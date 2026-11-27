@@ -499,7 +499,7 @@ def emitted(cue):
     return out if {"kind", "start", "end", "confidence", "recording"} <= out.keys() else None
 
 
-def context(cues):
+def context(cues, submitted=""):
     cues = [c for c in map(emitted, cues) if c]
     if not cues:
         return ""
@@ -510,6 +510,16 @@ def context(cues):
     strongest = (sorted(events, key=lambda item: -item["confidence"])[:16] + repeats[:12]
                  + confirmed[:10] + conversation.select_readings(readings))
     strongest.sort(key=lambda item: (item["recording"], item["start"]))
+    # Supply the word the speaker already submitted. Inferring it by counting
+    # indices in prose made a receiver answer about the wrong part of a sentence.
+    submitted_words = WORD.findall(submitted)
+    for cue in strongest:
+        for index_key, text_key in (("focusWord","focusedText"), ("afterWord","afterText"), ("beforeWord","beforeText")):
+            pos = cue.get(index_key)
+            if type(pos) is int and 1 <= pos <= len(submitted_words):
+                word = submitted_words[pos - 1]
+                if len(word) <= 48:
+                    cue[text_key] = word
     guide = ("Pitch delivery observations for the current user message. Respond to the user's actual request. "
              "Use delivery silently in ordinary conversation. If the user asks what was heard, report the "
              "observed sound and the words around it, and distinguish uncertain locations. "
@@ -527,8 +537,9 @@ def context(cues):
                   "semitones and levelDb are relative to siblings, moveSemitones describes pitch change, "
                   "durationRatio is relative length, and textTakes can include unmatched words. ")
     if any("focusWord" in cue for cue in strongest):
-        guide += ("focusWord is the one-based index of a word that stands out acoustically from its phrase. "
-                  "Test whether emphasis there changes the contrast the speaker is making. ")
+        guide += ("focusedText quotes the user's own stressed word. Consider what alternative that word "
+                  "contrasts with. If that distinction changes the answer, address it directly without "
+                  "inventing the alternative or commenting on the speaker's voice. ")
     return guide + conversation.POLICY + json.dumps(strongest, sort_keys=True, ensure_ascii=True,
                                                      allow_nan=False, separators=(",", ":"))
 
@@ -575,7 +586,7 @@ def hook(event):
                 if owners[0] and all(owner == owners[0] for owner in owners) and owners[0][0] in (turn, legacy):
                     return already_sent(state, owners[0][0], prompt_hash) or ""
                 return ""
-            observed = context(analyze(db, rows, 7.5, state=state))
+            observed = context(analyze(db, rows, 7.5, state=state), prompt)
         # Serialize claims only after inference. Failures can retry and another
         # chat cannot claim any portion of this group a second time.
         with state:
@@ -630,7 +641,8 @@ def main():
                     raise ValueError("Selected recording does not exist")
                 rows.append(row)
             delivery = analyze(db, rows, 180)
-        print(json.dumps({"recordings": len(rows), "cues": delivery, "context": context(delivery)}, indent=2))
+        submitted = " ".join(recording_text(row) for row in rows)
+        print(json.dumps({"recordings": len(rows), "cues": delivery, "context": context(delivery, submitted)}, indent=2))
         return 0
     except (OSError, sqlite3.Error, subprocess.SubprocessError, ValueError, TypeError, TimeoutError) as exc:
         print("Pitch replay failed: " + str(exc), file=sys.stderr)
