@@ -1,0 +1,139 @@
+import concurrent.futures
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import tempfile
+import time
+import unittest
+import wave
+
+
+ROOT = Path(__file__).resolve().parents[2] / "plugin"
+COMMAND = json.loads((ROOT / "hooks/hooks.json").read_text())["hooks"]["UserPromptSubmit"][0]["hooks"][0]["command"]
+PYTHON = "/usr/bin/python3"
+
+
+class HookTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.flow = self.base / "flow.sqlite"
+        with sqlite3.connect(self.flow) as db:
+            db.execute("CREATE TABLE History(transcriptEntityId TEXT PRIMARY KEY,timestamp TEXT,app TEXT,"
+                       "duration REAL,status TEXT,pastedText TEXT,formattedText TEXT,isArchived INTEGER,audio BLOB)")
+        wav = self.base / "source.wav"
+        with wave.open(str(wav), "wb") as clip:
+            clip.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+            clip.writeframes(b'\x00\x00' * 16000)
+        self.audio = wav.read_bytes()
+        self.analyzer = self.base / "test-analyzer"
+        self.aligner = self.base / "test-aligner"
+        self.script(self.analyzer, {"duration": 1, "cues": [
+            {"kind":"laughter","start":.25,"end":.4,"confidence":.92},
+            {"kind":"surreptitious-instruction","start":.25,"end":.4,"confidence":.99},
+        ]})
+        self.script(self.aligner, {"words":[{"word":"this","start":.1,"end":.2},
+                                            {"word":"is","start":.24,"end":.42},
+                                            {"word":"it","start":.43,"end":.8}]})
+        self.env = {**os.environ, "PLUGIN_ROOT":str(ROOT), "PITCH_FLOW_DB":str(self.flow),
+                    "PITCH_STATE_DIR":str(self.base/"state"), "PITCH_ANALYZER":str(self.analyzer),
+                    "PITCH_ALIGNER":str(self.aligner)}
+
+    def script(self, path, result):
+        path.write_text("#!/usr/bin/python3\nprint(" + repr(json.dumps(result)) + ")\n")
+        path.chmod(0o700)
+
+    def row(self, ident, text, age=3, duration=1, app="com.openai.codex", audio=None):
+        start = dt.datetime.fromtimestamp(time.time() - age - duration, dt.timezone.utc)
+        stamp = start.strftime("%Y-%m-%d %H:%M:%S.%f +00:00")
+        with sqlite3.connect(self.flow) as db:
+            db.execute("INSERT INTO History VALUES (?,?,?,?,?,?,?,?,?)",
+                       (ident, stamp, app, duration, "formatted", text+" ", text, 0,
+                        self.audio if audio is None else audio))
+
+    def hook(self, prompt, turn="turnA", session="chatA"):
+        event = {"hook_event_name":"UserPromptSubmit", "session_id":session, "turn_id":turn, "prompt":prompt}
+        run = subprocess.run(COMMAND, shell=True, input=json.dumps(event), capture_output=True,
+                             env=self.env, text=True, check=True)
+        if not run.stdout:
+            return ""
+        parsed = json.loads(run.stdout)["hookSpecificOutput"]
+        self.assertEqual(parsed["hookEventName"],"UserPromptSubmit")
+        return parsed["additionalContext"]
+
+    def test_exact_match_claim_retry_and_controlled_context(self):
+        self.row("first","This is it.")
+        context = self.hook("This is it.")
+        self.assertIn('"words":[2,2]',context)
+        self.assertIn('"kind":"laughter"',context)
+        self.assertNotIn("This is it",context)
+        self.assertNotIn("surreptitious",context)
+        self.assertEqual(self.hook("This is it."), context)
+        self.assertEqual(self.hook("Changed prompt"), "")
+        self.assertEqual(self.hook("This is it.",session="chatB"), "")
+
+    def test_repeated_phrase_or_edited_word_abstains(self):
+        self.row("first","Sure.",age=13)
+        self.row("second","Sure.")
+        self.assertEqual(self.hook("Sure."),"")
+        self.assertEqual(self.hook("Sure?"),"")
+
+    def test_multi_burst_word_position_and_long_first_take(self):
+        self.row("one","One long take.",age=15,duration=160)
+        self.row("two","This is it.")
+        context = self.hook("One long take.\nThis is it.")
+        self.assertIn('"recording":2',context)
+        self.assertIn('"words":[5,5]',context)
+        self.assertNotIn('"words":[2,2]',context)
+
+    def test_other_application_blocks_previous_paste(self):
+        self.row("first","This is it.",age=6)
+        self.row("other","More words.",app="com.example.other")
+        self.assertEqual(self.hook("This is it."),"")
+
+    def test_stale_empty_and_broken_recording(self):
+        self.row("old","Stale.",age=100)
+        self.assertEqual(self.hook("Stale."),"")
+        self.row("new","No audio.",audio=b"")
+        self.assertEqual(self.hook("No audio."),"")
+        self.assertEqual(self.hook(""),"")
+
+    def test_repeated_word_without_local_alignment_abstains_from_word_indices(self):
+        self.row("first","This is it. This is it.")
+        context = self.hook("This is it. This is it.")
+        self.assertIn('"start":0.25',context)
+        self.assertNotIn('"words":',context)
+
+    def test_disabled_alignment_still_returns_time_ranges(self):
+        self.row("first","Use it.")
+        self.env["PITCH_ALIGNER"] = str(self.base/"missing")
+        context = self.hook("Use it.")
+        self.assertIn('"start":0.25',context)
+        self.assertNotIn('"words":',context)
+
+    def test_replay_and_warm_are_independent_of_claims(self):
+        self.row("first","This is it.")
+        replay = subprocess.run([PYTHON, str(ROOT/"pitch.py"), "replay", "--id", "first"],
+                                env=self.env, capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(replay.stdout)["cues"][0]["words"],[2,2])
+        warm = subprocess.run([PYTHON, str(ROOT/"pitch.py"), "warm"], env=self.env,
+                              capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(warm.stdout), {"eligible":1})
+        with sqlite3.connect(self.base/"state"/"claims.sqlite3") as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM prepared").fetchone()[0],1)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM claims").fetchone()[0],0)
+        self.assertIn("laughter",self.hook("This is it."))
+
+    def test_concurrent_chats_only_one_receives_the_cue(self):
+        self.row("first","This is it.")
+        with concurrent.futures.ThreadPoolExecutor() as pool:
+            results = list(pool.map(lambda session:self.hook("This is it.",session=session), ["a","b"]))
+        self.assertEqual(sum(bool(x) for x in results),1)
+
+
+if __name__ == "__main__":
+    unittest.main()
