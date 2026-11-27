@@ -3,13 +3,14 @@
 
   const PEAKS = 160;
   const TAKES = {
-    blue: { word: "blue", stress: 3, src: "assets/blue.m4a" },
-    one: { word: "one", stress: 4, src: "assets/one.m4a" }
+    furious: { name: "pissed off", src: "assets/furious.m4a" },
+    amused: { name: "amused", src: "assets/amused.m4a" }
   };
 
   const $ = (id) => document.getElementById(id);
   const player = $("player");
   const playBtn = $("play");
+  const scope = player.querySelector(".scope");
   const wave = $("wave");
   const barsEl = $("bars");
   const band = $("band");
@@ -19,12 +20,12 @@
   const tCur = $("t-cur");
   const tDur = $("t-dur");
   const status = $("status");
-  const words = Array.from(document.querySelectorAll("#transcript .w"));
-  const handoff = $("handoff");
-  const meaning = $("meaning");
+  const cueName = $("cue-name");
+  const cueTime = $("cue-time");
+  const cueDetail = $("cue-detail");
   const radios = Array.from(document.querySelectorAll('input[name="take"]'));
 
-  let active = "blue";
+  let active = "furious";
   let state = "idle";
   let data = null;          // takes.json, once loaded
   let raf = 0;
@@ -105,7 +106,7 @@
   function setState(next) {
     state = next;
     player.dataset.state = next;
-    const name = "the take with stress on " + take().word;
+    const name = "the " + take().name + " performance";
     const labels = {
       idle: "Play " + name,
       paused: "Resume " + name,
@@ -122,7 +123,7 @@
     else { cancelAnimationFrame(raf); raf = 0; }
     if (next === "paused") announce("Paused.");
     if (next === "ended") announce("Finished. Press play to hear it again.");
-    if (next === "error") announce("This recording could not be loaded. Try the other take or reload the page.");
+    if (next === "error") announce("This recording could not be loaded. Try the other performance or reload the page.");
     render();
   }
 
@@ -132,16 +133,15 @@
     raf = requestAnimationFrame(step);
   }
 
-  // Keep the cue tag inside the waveform even when the band sits near an edge.
+  // Centre the tag over the band, clamped inside the scope. Long cues wrap instead of overflowing.
   function placeTag() {
-    tag.style.left = "50%";
+    tag.style.transform = "";
     if (!band.classList.contains("ready")) return;
-    const w = wave.getBoundingClientRect();
+    const s = scope.getBoundingClientRect();
     const b = band.getBoundingClientRect();
     const tw = tag.offsetWidth;
-    const centre = b.left + b.width / 2;
-    const clamped = Math.max(w.left + tw / 2, Math.min(w.right - tw / 2, centre));
-    tag.style.left = (clamped - b.left) + "px";
+    const x = Math.max(0, Math.min(s.width - tw, b.left - s.left + b.width / 2 - tw / 2));
+    tag.style.transform = "translateX(" + x + "px)";
   }
 
   function paintPeaks() {
@@ -169,13 +169,12 @@
   }
 
   function layoutTake() {
-    const t = take();
     const d = takeData();
     paintPeaks();
-    tag.textContent = "emphasis · " + t.word;
-    words.forEach((w, i) => w.classList.toggle("s", i === t.stress));
-    handoff.textContent = "Emphasis on “" + t.word + "”";
-    meaning.textContent = d ? d.start.toFixed(2) + " s to " + d.end.toFixed(2) + " s" : "";
+    tag.textContent = d ? d.cue : "";
+    cueName.textContent = d ? d.cue : (data === null ? "Loading measurements…" : "Measurements unavailable");
+    cueDetail.textContent = d ? d.detail : "";
+    cueTime.textContent = d ? d.start.toFixed(2) + "–" + d.end.toFixed(2) + " s" : "";
     lastPlayed = -1;
     lastLive = null;
     syncDuration();
@@ -209,9 +208,7 @@
     const d = takeData();
     const live = !!d && (state === "playing" || state === "loading") && cur >= d.start && cur <= d.end;
     if (live !== lastLive) {
-      band.classList.toggle("live", live);
-      words.forEach((w) => w.classList.remove("live"));
-      if (live) words[take().stress].classList.add("live");
+      player.classList.toggle("live", live);
       lastLive = live;
     }
   }
@@ -244,10 +241,9 @@
     play();
   });
 
-  // Take selectors
+  // Picking a performance plays it from the start, so the comparison is one click.
   radios.forEach((r) => r.addEventListener("change", () => {
     if (!r.checked || r.value === active || !TAKES[r.value]) return;
-    const wasRunning = state === "playing" || state === "loading";
     const prev = audio();
     active = r.value;
     player.dataset.take = active;
@@ -257,8 +253,8 @@
     const t = take();
     if (t.failed || t.audio.error) { t.failed = true; setState("error"); return; }
     try { t.audio.currentTime = 0; } catch (_) { /* metadata not loaded */ }
-    if (wasRunning) play();
-    else { setState("idle"); announce("Selected the take with stress on " + t.word + "."); }
+    state = "idle";
+    play();
   }));
 
   // Seeking: slider for keyboard and assistive tech, waveform for pointer.
@@ -301,24 +297,27 @@
       placeTag();
     });
   };
-  if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(wave);
+  if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(scope);
   else window.addEventListener("resize", onResize);
 
-  // Waveform and cue timing from the detector
+  // Waveform and cue observations from the detector
   function valid(d) {
     return d && [d.start, d.end, d.duration].every((n) => typeof n === "number" && Number.isFinite(n)) &&
-      d.duration > 0 && d.end > d.start && Array.isArray(d.peaks) && d.peaks.length >= PEAKS;
+      d.duration > 0 && d.end > d.start && Array.isArray(d.peaks) && d.peaks.length >= PEAKS &&
+      typeof d.cue === "string" && typeof d.detail === "string";
   }
 
   fetch("assets/takes.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then((json) => {
-      if (!valid(json.blue) || !valid(json.one)) throw new Error("Malformed takes.json");
+      if (!valid(json.furious) || !valid(json.amused)) throw new Error("Malformed takes.json");
       data = json;
       layoutTake();
       render();
     })
     .catch(() => {
+      data = false;
+      layoutTake();
       announce("Waveform data could not be loaded. Audio can still be played.");
     });
 

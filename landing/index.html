@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pitch · It’s how you say it.</title>
-  <meta name="description" content="Pitch brings the emphasis in your voice to Codex when you dictate with Wispr Flow.">
-  <meta name="theme-color" content="#06120d">
+  <title>Pitch · Are you fucking kidding me?</title>
+  <meta name="description" content="Pitch gives Codex the delivery behind your Wispr Flow dictation.">
+  <meta name="theme-color" content="#161514">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,31 +31,28 @@
 
     <main>
       <section class="hero" aria-labelledby="headline">
-        <h1 id="headline"><span class="h-sans">It’s how you</span> <em class="h-serif">say it.</em></h1>
-        <div class="pitch">
-          <p class="lede">Pitch brings the emphasis in your voice to Codex when you dictate with Wispr Flow.</p>
-        </div>
+        <h1 id="headline">“Are you<br class="br-m"> <em>fucking</em><br> kidding me?”</h1>
+        <p class="lede">You could say it grinning. You could say it through your teeth. Pitch gives Codex the delivery behind your Wispr&nbsp;Flow dictation.</p>
       </section>
 
-      <section class="player" id="player" data-state="idle" data-take="blue" aria-labelledby="player-title">
+      <section class="player" id="player" data-state="idle" data-take="furious" aria-labelledby="player-title">
         <div class="player-head">
-          <p class="eyebrow" id="player-title">Hear the difference</p>
-
+          <p class="eyebrow" id="player-title">Same line, two performances</p>
           <fieldset class="takes">
-            <legend class="visually-hidden">Choose a take</legend>
+            <legend class="visually-hidden">Choose a performance</legend>
             <label class="take">
-              <input type="radio" name="take" value="blue" checked>
-              <span class="take-face">Stress <em>blue</em></span>
+              <input type="radio" name="take" value="furious" checked>
+              <span class="take-face">Pissed off</span>
             </label>
             <label class="take">
-              <input type="radio" name="take" value="one">
-              <span class="take-face">Stress <em>one</em></span>
+              <input type="radio" name="take" value="amused">
+              <span class="take-face">Amused</span>
             </label>
           </fieldset>
         </div>
 
         <div class="stage">
-          <button class="play" id="play" type="button" aria-label="Play the take with stress on blue" aria-describedby="status">
+          <button class="play" id="play" type="button" aria-label="Play the pissed off performance" aria-describedby="status">
             <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
             <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
             <svg class="ico ico-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.62 4.73" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.2 4.6v5.3h5.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -64,30 +61,24 @@
           </button>
 
           <div class="scope">
+            <span class="tag" id="tag" aria-hidden="true"></span>
             <div class="wave" id="wave" aria-hidden="true">
-              <div class="band" id="band"><span class="tag" id="tag">emphasis · blue</span></div>
+              <div class="band" id="band"></div>
               <div class="bars" id="bars"></div>
               <div class="head" id="head"></div>
             </div>
             <div class="timeline">
               <span class="time" id="t-cur">0:00.0</span>
-              <input class="seek" id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek within take" aria-valuetext="0.0 seconds">
+              <input class="seek" id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek within performance" aria-valuetext="0.0 seconds">
               <span class="time" id="t-dur">0:00.0</span>
             </div>
           </div>
         </div>
 
-        <p class="transcript" id="transcript" aria-label="Transcript">
-          <span class="w" data-i="0">I</span>
-          <span class="w" data-i="1">said</span>
-          <span class="w" data-i="2">the</span>
-          <span class="w" data-i="3">blue</span>
-          <span class="w" data-i="4">one.</span>
-        </p>
-
-        <div class="handoff">
-          <span class="handoff-k">Cue sent to Codex</span>
-          <span class="handoff-v"><span id="handoff">Emphasis on “blue”</span> <span class="handoff-m" id="meaning"></span></span>
+        <div class="cue" id="cue">
+          <p class="cue-k">Cue sent to Codex <span class="cue-t" id="cue-time"></span></p>
+          <p class="cue-v" id="cue-name">Loading measurements…</p>
+          <p class="cue-d" id="cue-detail"></p>
         </div>
 
         <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -95,28 +86,28 @@
     </main>
 
     <footer class="foot">
-      <span>Pitch for macOS</span>
-      <span>Works with Wispr Flow and Codex</span>
-      <span class="foot-note">Synthesized demo recordings</span>
+      <span>Pitch for macOS · works with Wispr Flow and Codex</span>
+      <span>Audio is analysed locally on your Mac</span>
+      <span class="foot-note">Both performances are synthesized voice recordings</span>
     </footer>
   </div>
 
   <dialog class="how" id="how" aria-labelledby="how-title">
     <form method="dialog" class="how-inner">
       <div class="how-top">
-        <h2 id="how-title">How it <em>works</em></h2>
+        <h2 id="how-title">How it works</h2>
         <button class="close" type="submit" aria-label="Close">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
       <ol class="steps">
-        <li><span class="n">01</span><div><h3>Dictate</h3><p>Use Wispr Flow as usual. Your transcript stays exactly as dictated.</p></div></li>
-        <li><span class="n">02</span><div><h3>Detect</h3><p>Pitch analyses the same audio on your Mac and finds cues such as emphasis, with their position in time.</p></div></li>
-        <li><span class="n">03</span><div><h3>Send</h3><p>Codex receives the unaltered transcript plus those cue positions, and decides what they mean.</p></div></li>
+        <li><span class="n">1</span><div><h3>Say it</h3><p>Dictate to Codex with Wispr Flow, the way you already do. Your words arrive unchanged.</p></div></li>
+        <li><span class="n">2</span><div><h3>Pitch listens</h3><p>On your Mac, Pitch hears how it was said and marks the moments of delivery, with timestamps.</p></div></li>
+        <li><span class="n">3</span><div><h3>Codex reads the room</h3><p>Codex gets your words plus those cues and decides what they mean.</p></div></li>
       </ol>
       <figure class="shot">
-        <figcaption>Reviewing a recording in the Pitch Mac app.</figcaption>
-        <img src="assets/pitch-mac.png" width="680" height="540" loading="lazy" decoding="async" alt="Pitch Mac app window showing a recording's transcript and one detected emphasis cue with its time range.">
+        <figcaption>A recording reviewed in the Pitch Mac app.</figcaption>
+        <img src="assets/pitch-mac.png" width="680" height="540" loading="lazy" decoding="async" alt="Pitch Mac app window showing a recording's transcript and one detected delivery cue with its time range.">
       </figure>
     </form>
   </dialog>
