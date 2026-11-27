@@ -66,6 +66,8 @@ Every brief contains: **Goal · Scope (in/out) · Inputs · Deliverable + path �
 
 An item is done only when the verifier's verdict is PASS on the current commit. "Reported done" stays reported until the verifier confirms it.
 
+Preregister before measuring: cases, rubric, held-out cohorts and runner are committed before any model call or run, so results cannot reshape the test.
+
 ## 4. Truthful release
 - The release note lists each capability as **verified** (with its check), **implemented-unverified**, or **not built**.
 - It states which evidence came from real users and which from simulated ones; if no humans were tested, it says so.
@@ -75,6 +77,10 @@ An item is done only when the verifier's verdict is PASS on the current commit. 
 ## 5. Anti-patterns seen
 - Planning new infrastructure before checking existing artifacts (Pitch: a capture path was planned while recordings already existed locally).
 - Eval designs with no negative controls, which cannot show whether the extra context is actually used.
+- Treating an ambiguous real sample's model label as ground truth. If the person who produced it describes it differently, record the label as unknown.
+- Reporting development-set scores as generalization. Seal a held-out set before the first run and retest on it.
+- Treating "installed" as "active". Verify activation, trust and version on the exact surface the user uses, since different runtimes of one tool can differ.
+- Closing a UI bug on the fixer's word. The tester who found it retests it.
 
 ## Sources (primary)
 - Anthropic, "How we built our multi-agent research system" (2025).
