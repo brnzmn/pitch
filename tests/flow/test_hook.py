@@ -82,6 +82,17 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.hook("Sure."),"")
         self.assertEqual(self.hook("Sure?"),"")
 
+    def test_steering_submissions_in_one_turn_claim_their_own_audio(self):
+        self.row("initial","This is it.",age=12)
+        self.assertTrue(self.hook("This is it."))
+        self.row("steering","A second recording.")
+        received = self.hook("A second recording.")
+        self.assertTrue(received)
+        self.assertEqual(self.hook("A second recording."),received)
+        self.assertFalse(self.hook("A second recording.",session="another session"))
+        with sqlite3.connect(self.base/"state"/"claims.sqlite3") as db:
+            self.assertEqual(db.execute("SELECT COUNT(DISTINCT turn) FROM claims").fetchone()[0],2)
+
     def test_multi_burst_word_position_and_long_first_take(self):
         self.row("one","One long take.",age=15,duration=160)
         self.row("two","This is it.")

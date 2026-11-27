@@ -2,7 +2,7 @@
 import re
 
 WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.UNICODE)
-NAMES = {"speaker_confirmed": "speaker-confirmed meaning", "voice_reading": "voice reading", "laughter": "laughter", "shout": "raised voice", "emphasis": "emphasis",
+NAMES = {"speaker_confirmed": "speaker-confirmed meaning", "voice_reading": "voice reading", "laughter": "laughter", "shout": "possible raised voice", "emphasis": "emphasis",
          "pause": "a pause", "rising_pitch": "rising pitch", "measured_delivery": "a repeated word"}
 
 
@@ -55,6 +55,8 @@ def render(text, cues):
             tone = cue.get("deliveryTone")
             ending = cue.get("phraseEnding")
             observations = []
+            if "windowLaughter" in cue:
+                observations.append("possible laughter somewhere in this interval")
             if tone and tone != "uncertain":
                 observations.append(f"the voice may sound {tone}")
             if ending in ("rise","fall"):

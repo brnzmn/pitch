@@ -11,7 +11,7 @@ const playContext = byId('play-context');
 const recordingState = byId('recording-state');
 const analysisState = byId('analysis-state');
 const cueNames = new Map(Object.entries({
-  shout: 'Shouted voice',
+  shout: 'Possible raised voice',
   laughter: 'Laughter',
   rising_pitch: 'Rising pitch',
   emphasis: 'Emphasis',
@@ -77,6 +77,7 @@ function voiceReading(cue) {
   const phrases = [cue.deliveryTone === 'uncertain' ? 'The model is unsure of the tone of this phrase.' :
     'The model estimates a ' + cue.deliveryTone + ' tone in this phrase.'];
   if (endings.has(cue.phraseEnding)) phrases.push(endings.get(cue.phraseEnding));
+  if (cue.windowLaughter !== undefined) phrases.push('Possible laughter somewhere in this interval.');
   if (cue.syllablesPerSecond !== undefined) phrases.push('Pace is about ' + cue.syllablesPerSecond.toFixed(1) + ' syllables per second.');
   if (cue.ironyScore !== undefined) phrases.push('Possible irony, model score ' + cue.ironyScore.toFixed(2) + '.');
   return phrases.join(' ');
@@ -239,7 +240,8 @@ function validateAnalysis(report, actualDuration) {
       !voiceTones.has(cue.deliveryTone) ||
       (cue.phraseEnding !== undefined && !endings.has(cue.phraseEnding)) ||
       (cue.syllablesPerSecond !== undefined && (!Number.isFinite(cue.syllablesPerSecond) || cue.syllablesPerSecond < 0)) ||
-      (cue.ironyScore !== undefined && (!Number.isFinite(cue.ironyScore) || cue.ironyScore < 0 || cue.ironyScore > 1))
+      (cue.ironyScore !== undefined && (!Number.isFinite(cue.ironyScore) || cue.ironyScore < 0 || cue.ironyScore > 1)) ||
+      (cue.windowLaughter !== undefined && (!Number.isFinite(cue.windowLaughter) || cue.windowLaughter < .5 || cue.windowLaughter > 1))
     )) throw new Error('A phrase estimate has an invalid tone, ending, pace or score. Check the analyzer output.');
     if (cue.kind === 'measured_delivery') {
       const ordinals = [cue.take, cue.takes, cue.textTakes];

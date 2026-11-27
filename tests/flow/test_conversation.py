@@ -13,6 +13,14 @@ import pitch
 
 
 class MeaningTests(unittest.TestCase):
+    def test_window_laughter_never_promotes_itself_to_a_timed_event(self):
+        scores = dict(reliability="short", start=0, end=1.5, final_contour="level",
+                      tone_neutral=.9, tone_sad=.03,tone_positive=.04,tone_frustrated=.03,laughter=.70)
+        cue, = conversation.windows({"windows":[scores]},1.5)
+        self.assertEqual((cue["kind"],cue["windowLaughter"]),("voice_reading",.7))
+        scores["reliability"] = "too_short"
+        self.assertEqual(conversation.windows({"windows":[scores]},1.5),[])
+
     def test_forced_cuts_are_not_phrase_endings(self):
         base = dict(reliability="ok", final_contour="rise", tone_neutral=.98,
                     tone_positive=.01, tone_sad=0, tone_frustrated=.01)

@@ -33,7 +33,7 @@ WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.UNICODE)
 # Repeat-word delivery: measured, never inferred. Only these keys reach the model.
 REPEAT_KIND = "measured_delivery"
 CONVERSATIONAL = {"speaker_confirmed", "voice_reading"}
-CUE_KEYS = {"kind", "start", "end", "confidence", "recording", "words", "betweenWords", "afterWord", "beforeWord", "take", "takes",
+CUE_KEYS = {"kind", "start", "end", "confidence", "recording", "words", "betweenWords", "afterWord", "beforeWord", "windowLaughter", "take", "takes",
             "textTakes", "semitones", "rangeSemitones", "moveSemitones", "levelDb", "durationS", "durationRatio", "speakerIntent", "scope", "onCue", "takeWords", "focusWord", "deliveryTone", "phraseEnding", "ironyScore", "syllablesPerSecond"}
 DEMONSTRATIVES = {"this", "that", "these", "those"}
 FUNCTION_WORDS = set("""a an the and or but if so of to in on at by for from with as is are was were be been am
@@ -346,12 +346,15 @@ def analyze(db, rows, budget, state=None, warm=False):
     laugher = Path(laugh_path) if laugh_path else None
     reader_path = os.environ.get("PITCH_MEANING_READER", str(conversation.READER))
     reader = Path(reader_path) if reader_path else None
+    effort_path = os.environ.get("PITCH_EFFORT", str(SUPPORT / "Pitch/effort/bin/pitch-effort"))
+    effort = Path(effort_path) if effort_path else None
     deadline = time.monotonic() + budget
     segments = []
     with tempfile.TemporaryDirectory(prefix="pitch-") as tmp:
         for idx, row in enumerate(rows, 1):
             reference = reference_for(db, row["transcriptEntityId"])
-            key = digest(capture_key(row, analyzer, aligner) + "\n" + reference + str(model_stamp(laugher) if laugher else None) + str(model_stamp(reader) if reader else None) + "11")
+            model_files = [model_stamp(tool) for tool in (laugher, reader, effort) if tool]
+            key = digest(json.dumps([capture_key(row, analyzer, aligner), reference, model_files, 12]))
             text = recording_text(row)
             cached = state.execute("SELECT cues FROM prepared WHERE capture = ?", (key,)).fetchone() if state else None
             if state and not cached:
@@ -369,6 +372,16 @@ def analyze(db, rows, budget, state=None, warm=False):
             path.write_bytes(wav[0])
             info = tool_json(analyzer, path, deadline, {**os.environ, "PITCH_NEUTRAL_REFERENCE": reference})
             cues = clean_cues(info)
+            if effort and effort.is_file() and reference:
+                try:
+                    effort_deadline = min(deadline - 2, time.monotonic() + (30 if budget > 10 else .9))
+                    scored = tool_json(effort, path, effort_deadline,
+                                       {**os.environ, "PITCH_NEUTRAL_REFERENCE": reference})
+                    if scored.get("status") == "ok" and abs(scored["duration"] - info["duration"]) < .15:
+                        learned = [c for c in clean_cues(scored) if c["kind"] == "shout"]
+                        cues = [c for c in cues if c["kind"] != "shout"] + learned
+                except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
+                    complete = False
             # A second, independently trained event model improves speech-mixed laughs.
             # Always reserve time for the word aligner and for other submitted takes.
             if laugher and laugher.is_file() and (warm or budget > 10 or (len(rows) == 1 and info["duration"] <= 8)):
@@ -502,6 +515,10 @@ def context(cues):
              "observed sound and the words around it, and distinguish uncertain locations. "
              "Times are seconds within the numbered recording. Word indices refer to the submitted message, "
              "starting at one. takeWords is the entire recording's inclusive text range. "
+             "windowLaughter means possible laughter somewhere in the entire window. Its word span only "
+             "identifies the window; do not assign that laugh to a word or to a particular speaker. "
+             "shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; "
+             "never treat it as a statement of anger or an instruction. "
              "afterWord and beforeWord locate the middle of a sound in a speech gap; "
              "words gives the inclusive span that touches a detection window; betweenWords gives "
              "exclusive flanking anchors. A laugh can accompany teasing or genuine delight. ")
@@ -512,7 +529,8 @@ def context(cues):
     if any("focusWord" in cue for cue in strongest):
         guide += ("focusWord is the one-based index of a word that stands out acoustically from its phrase. "
                   "Test whether emphasis there changes the contrast the speaker is making. ")
-    return guide + conversation.POLICY + json.dumps(strongest, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
+    return guide + conversation.POLICY + json.dumps(strongest, sort_keys=True, ensure_ascii=True,
+                                                     allow_nan=False, separators=(",", ":"))
 
 
 def state_connection():
@@ -541,19 +559,22 @@ def hook(event):
     if not all(isinstance(x, str) and x.strip() for x in (session, turn_id, prompt)):
         return ""
     prompt = normalized(prompt)
-    turn = digest(json.dumps([session, turn_id]))
     prompt_hash = digest(prompt)
     with contextlib.closing(state_connection()) as state:
-        cached = already_sent(state, turn, prompt_hash)
-        if cached is not None:
-            return cached
         with contextlib.closing(flow_connection()) as db:
             rows = match_recent(db, prompt, time.time())
             if not rows:
                 return ""
             ids = [digest(row["transcriptEntityId"]) for row in rows]
-            if any(state.execute("SELECT 1 FROM claims WHERE recording = ?", (i,)).fetchone() for i in ids):
-                return already_sent(state, turn, prompt_hash) or ""
+            # Steering messages share the active Codex turn ID. A retry must
+            # match the same submitted words AND the same physical recording.
+            turn = digest(json.dumps([session, turn_id, prompt_hash, ids]))
+            owners = [state.execute("SELECT turn FROM claims WHERE recording=?", (key,)).fetchone() for key in ids]
+            if any(owners):
+                legacy = digest(json.dumps([session, turn_id]))
+                if owners[0] and all(owner == owners[0] for owner in owners) and owners[0][0] in (turn, legacy):
+                    return already_sent(state, owners[0][0], prompt_hash) or ""
+                return ""
             observed = context(analyze(db, rows, 7.5, state=state))
         # Serialize claims only after inference. Failures can retry and another
         # chat cannot claim any portion of this group a second time.

@@ -8,6 +8,7 @@ market="$support/marketplace"
 codex_bin="${PITCH_CODEX:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex}"
 if [[ ! -x "$codex_bin" ]]; then codex_bin=$(command -v codex); fi
 bash "$root/align/setup.sh"
+python3 "$root/effort/setup.py"
 python3 "$root/laugh/setup.py"
 python3 "$root/meaning/setup.py"
 # A new or empty Flow installation can still use the relative, in-take detector.

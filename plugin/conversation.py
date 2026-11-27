@@ -53,16 +53,21 @@ def windows(result, duration):
         irony = w.get("sarcasm")
         ironic = (number(irony, .5, 1) and w.get("reliability") == "ok"
                   and (scores["frustrated"] >= .5 or number(w.get("upset"), .5, 1)))
+        laugh = w.get("laughter")
+        laugh_in_window = number(laugh, .5, 1)
         audible_tone = top != "neutral" and scores[top] >= .66
-        if not audible_tone and not ironic and contour not in ("rise", "fall"):
+        if not audible_tone and not ironic and not laugh_in_window and contour not in ("rise", "fall"):
             continue
         cue = {"kind":"voice_reading", "start":round(start, 2), "end":round(min(end,duration), 2),
-               "confidence":round(max(scores[top] if audible_tone else 0, irony if ironic else 0), 2),
+               "confidence":round(max(scores[top] if audible_tone else 0, irony if ironic else 0,
+                                      laugh if laugh_in_window else 0), 2),
                "deliveryTone":top if audible_tone else "uncertain"}
         if contour in ("rise", "fall", "level"):
             cue["phraseEnding"] = contour
         if ironic:
             cue["ironyScore"] = round(irony, 2)
+        if laugh_in_window:
+            cue["windowLaughter"] = round(laugh, 2)
         speed = w.get("speech_rate")
         if number(speed, .1, 15):
             cue["syllablesPerSecond"] = round(speed, 1)
@@ -73,7 +78,7 @@ def windows(result, duration):
 def select_readings(cues, limit=6):
     """Prefer salient windows and give each submitted recording a turn."""
     ordered = sorted(cues, key=lambda c: (
-        c.get("deliveryTone") != "uncertain" or "ironyScore" in c,
+        c.get("deliveryTone") != "uncertain" or "ironyScore" in c or "windowLaughter" in c,
         c.get("confidence", 0), c.get("phraseEnding") == "rise"), reverse=True)
     groups = {}
     for cue in ordered:

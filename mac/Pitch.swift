@@ -45,6 +45,7 @@ struct Detail: Decodable {
         let phraseEnding: String?
         let syllablesPerSecond: Double?
         let ironyScore: Double?
+        let windowLaughter: Double?
 
         func label(tokens: [String]) -> String {
             var anchor = ""
@@ -57,7 +58,7 @@ struct Detail: Decodable {
             if kind == "measured_delivery", let take, let takes {
                 return (anchor.isEmpty ? "Repeated word" : anchor) + " · take \(take) of \(takes)"
             }
-            let name = ["shout": "Shouted voice", "laughter": "Laughter", "rising_pitch": "Rising pitch",
+            let name = ["shout": "Possible raised voice", "laughter": "Laughter", "rising_pitch": "Rising pitch",
                         "emphasis": "Emphasis", "pause": "Pause", "voice_reading": "Phrase delivery estimate"][kind] ?? kind.replacingOccurrences(of: "_", with: " ")
             return name + (anchor.isEmpty ? "" : " · " + anchor)
         }
@@ -71,6 +72,7 @@ struct Detail: Decodable {
                 let endings = ["rise": "Pitch rises at the end.", "fall": "Pitch falls at the end.",
                                "level": "Pitch stays level at the end."]
                 if let phraseEnding, let description = endings[phraseEnding] { phrases.append(description) }
+                if windowLaughter != nil { phrases.append("Possible laughter somewhere in this interval.") }
                 if let syllablesPerSecond {
                     phrases.append(String(format: "Pace is about %.1f syllables per second.", syllablesPerSecond))
                 }
