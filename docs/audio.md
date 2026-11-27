@@ -27,6 +27,14 @@ Stdout contains one JSON object. Invalid or unreadable audio exits nonzero and w
 
 Classified events span overlapping one-second windows. Pitch and timing cues use 40 ms frames. Confidence for a classified event is the peak score in its detected span. Measurement rules use fixed weights. The combined scores have no common probabilistic calibration. All labels apply to the recording. Laughter in the background can produce the same cue as the person dictating. Interpreting a specific speaker, word, emotion or conversational intention requires additional evidence.
 
+## Repeated-word delivery
+
+The analyzer JSON also carries `voiced`: compact `[seconds, Hz, dB]` rows for every pitched 20 ms frame of the same contour. The plugin uses them only when the submitted text repeats a content word or a demonstrative (`this`, `that`, `these`, `those`). It asks the local recognizer for word times, keeps each occurrence the recognizer actually heard as that word within 4 s of the previous one, and measures the frames inside each word. Routine repeats are dropped: other function words, and occurrences that share a three-word phrase such as "how can you know". A group yields cues only when at least two measured takes differ by 2 semitones in median pitch, 3 semitones in range or movement, 6 dB in level, or 1.5× in duration.
+
+Each take becomes a `measured_delivery` cue with numeric fields only: `take`, `takes`, `textTakes` (count in the text), `semitones` and `levelDb` relative to the median of sibling takes, `rangeSemitones`, `moveSemitones` (last third vs first third), `durationS` and `durationRatio`. A take the recognizer misheard is left out rather than interpolated, so `textTakes > takes` signals the disagreement. Word indices follow the existing unique-anchor binding and are omitted when the neighbours disagree. Without repeat candidates the plugin skips the recognizer exactly as before.
+
+On Flow recording `d1e77671…` ("between this? … between this and this … know this is"), the recognizer heard 3 of 4 takes (one as "thisfend"). Measured: take 1 rises 4.7 st; take 2 sits 8.4 st above its siblings with an 11.6 st rise, bound to no word index; take 3 is 9 st lower and flat. The take-2 jump is close to one octave, so a pitch-tracker octave error is possible.
+
 ## Personal calibration
 
 With enough preceding speech in a take, Pitch compares each region with that speaker's recent baseline. For short or uniformly loud takes, it can use a separate normal-voice WAV. Choose roughly 3–10 seconds of clean, ordinary dictation from the same person and microphone at the same gain. Keep the recording outside the repository. The analyzer looks for `~/Library/Application Support/Pitch/calibration/normal.wav`. Set `PITCH_NEUTRAL_REFERENCE` to choose another WAV or set it to the empty string to disable external calibration. References longer than 30 seconds and references with too little measurable voice are ignored.

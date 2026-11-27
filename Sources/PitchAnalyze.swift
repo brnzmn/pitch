@@ -12,7 +12,12 @@ struct Cue: Codable {
 struct Analysis: Codable {
     let duration: Double
     let cues: [Cue]
+    // Compact pitched frames [seconds, Hz, dB] from the same 20 ms contour that
+    // drives the cues, so callers can measure aligned words without decoding twice.
+    let voiced: [[Double]]
 }
+
+func round2(_ value: Double) -> Double { (value * 100).rounded() / 100 }
 
 struct Window {
     let start: Double
@@ -339,13 +344,16 @@ func analyze(_ url: URL) throws -> Analysis {
     let windows = try soundWindows(url)
     let laughter = classEvents(windows, kind: "laughter", score: \.laugh, threshold: 0.65, duration: duration)
     let shouts = classEvents(windows, kind: "shout", score: \.shout, threshold: 0.65, duration: duration)
-    let contour = try acousticEvents(frames(monoContour(file)), windows: windows, reference: calibration())
+    let measured = frames(try monoContour(file))
+    let contour = acousticEvents(measured, windows: windows, reference: calibration())
     var allShouts = [Cue]()
     for cue in (shouts + contour.filter { $0.kind == "shout" }).sorted(by: { $0.start < $1.start }) {
         appendMerged(cue, to: &allShouts)
     }
     return Analysis(duration: duration, cues: (laughter + allShouts + contour.filter { $0.kind != "shout" }).sorted {
         ($0.start, $0.end, $0.kind) < ($1.start, $1.end, $1.kind)
+    }, voiced: measured.compactMap { frame in
+        frame.pitch.map { [round2(frame.time), ($0 * 10).rounded() / 10, (frame.level * 10).rounded() / 10] }
     })
 }
 
