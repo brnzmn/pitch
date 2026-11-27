@@ -87,6 +87,35 @@ struct Detail: Decodable {
     }
 }
 
+struct Feedback: Decodable {
+    let labels: [Label]
+    struct Label: Decodable {
+        let scope: String
+        let intent: String
+        let kind: String?
+        let start: Double?
+        let end: Double?
+    }
+
+    // Fixed vocabulary shared with feedback/tool.py. No free text is ever stored.
+    static let intents: [(key: String, title: String)] = [
+        ("playful", "Playful or teasing"), ("appreciation", "Sincere appreciation"),
+        ("correction", "Correcting something"), ("question", "Asking a question"),
+        ("instruction", "Emphatic instruction"), ("unsure", "Not sure"),
+    ]
+    static func title(_ key: String) -> String { intents.first { $0.key == key }?.title ?? key }
+
+    var recording: String? { labels.first { $0.scope == "recording" }?.intent }
+
+    func intent(for cue: Detail.Cue) -> String? {
+        let rounded = { (value: Double) in (value * 100).rounded() / 100 }
+        return labels.first {
+            $0.scope == "event" && $0.kind == cue.kind && $0.start.map { abs($0 - rounded(cue.start)) < 0.006 } == true
+                && $0.end.map { abs($0 - rounded(cue.end)) < 0.006 } == true
+        }?.intent
+    }
+}
+
 struct HelperFailure: LocalizedError {
     let message: String
     var errorDescription: String? { message }
@@ -117,11 +146,11 @@ struct Library {
     let helper: URL
     let python: URL
 
-    init() {
+    init(variable: String = "PITCH_LIBRARY_HELPER", installed: String = "scripts/library.py") {
         let env = ProcessInfo.processInfo.environment
         let support = FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Application Support/Pitch/runtime/scripts/library.py")
-        helper = env["PITCH_LIBRARY_HELPER"].map { URL(fileURLWithPath: $0) } ?? support
+            .appendingPathComponent("Library/Application Support/Pitch/runtime/" + installed)
+        helper = env[variable].map { URL(fileURLWithPath: $0) } ?? support
         python = URL(fileURLWithPath: env["PITCH_PYTHON"] ?? "/usr/bin/python3")
     }
 
@@ -172,8 +201,12 @@ struct Library {
     @Published var listing = false
     @Published var analyzing = false
     @Published var reviewing = false
+    @Published var feedback: Feedback?
+    @Published var saving = false
 
     private let library = Library()
+    private let feedbackTool = Library(variable: "PITCH_FEEDBACK_HELPER", installed: "feedback/tool.py")
+    private var feedbackRequest: Task<Void, Never>?
     private var listRequest: Task<Void, Never>?
     private var detailRequest: Task<Void, Never>?
     private var reviewRequest: Task<Void, Never>?
@@ -208,8 +241,11 @@ struct Library {
         detailRequest?.cancel()
         reviewRequest?.cancel()
         reviewing = false
+        feedbackRequest?.cancel()
+        saving = false
         selectedID = id
         detail = nil
+        feedback = nil
         if id.isEmpty {
             analyzing = false
             status = "No recent Codex dictations with audio. Dictate with Wispr Flow in Codex, then choose Refresh."
@@ -225,10 +261,50 @@ struct Library {
                 detail = value
                 analyzing = false
                 status = ""
+                loadFeedback(id, version: version)
             } catch {
                 guard !Task.isCancelled, version == selectionVersion else { return }
                 analyzing = false
                 status = problem(error, fallback: "This recording could not be analyzed. Choose Refresh to retry.")
+            }
+        }
+    }
+
+    var feedbackAvailable: Bool { FileManager.default.isReadableFile(atPath: feedbackTool.helper.path) }
+
+    private func loadFeedback(_ id: String, version: Int) {
+        guard feedbackAvailable else { return }
+        feedbackRequest = Task {
+            guard let data = try? await feedbackTool.run(["get", id]),
+                  let value = try? JSONDecoder().decode(Feedback.self, from: data),
+                  !Task.isCancelled, version == selectionVersion else { return }
+            feedback = value
+        }
+    }
+
+    /// Saves or clears (intent nil) what the speaker meant, for the whole recording (cue nil) or one cue span.
+    func setMeaning(_ intent: String?, cue: Detail.Cue? = nil) {
+        guard !selectedID.isEmpty, !saving, feedbackAvailable else { return }
+        let id = selectedID
+        let version = selectionVersion
+        var arguments = intent.map { ["set", id, $0] } ?? ["clear", id]
+        if let cue {
+            arguments += ["--kind", cue.kind, "--start", String(format: "%.2f", cue.start), "--end", String(format: "%.2f", cue.end)]
+        }
+        saving = true
+        feedbackRequest?.cancel()
+        feedbackRequest = Task {
+            do {
+                let data = try await feedbackTool.run(arguments)
+                let value = try JSONDecoder().decode(Feedback.self, from: data)
+                guard !Task.isCancelled, version == selectionVersion else { return }
+                feedback = value
+                saving = false
+                status = intent.map { "Saved on this recording only: " + Feedback.title($0) + "." } ?? "Label removed."
+            } catch {
+                guard !Task.isCancelled, version == selectionVersion else { return }
+                saving = false
+                status = problem(error, fallback: "Your label could not be saved. Try again.")
             }
         }
     }
@@ -276,6 +352,37 @@ struct Library {
     }
 }
 
+/// One optional "What I meant" picker. Shows a speaker-confirmed label or marks the cue as inferred.
+struct MeaningMenu: View {
+    @ObservedObject var model: PitchModel
+    let current: String?
+    let cue: Detail.Cue?
+    let prompt: String
+
+    var body: some View {
+        Menu {
+            ForEach(Feedback.intents, id: \.key) { option in
+                Button(option.title) { model.setMeaning(option.key, cue: cue) }
+            }
+            if current != nil {
+                Divider()
+                Button("Remove my label") { model.setMeaning(nil, cue: cue) }
+            }
+        } label: {
+            if let current {
+                Label("You meant: " + Feedback.title(current), systemImage: "person.fill.checkmark")
+            } else {
+                Text(cue == nil ? prompt : "Inferred · " + prompt)
+            }
+        }
+        .menuStyle(.borderlessButton).fixedSize()
+        .foregroundStyle(current == nil ? Color.secondary : Color.teal)
+        .disabled(model.saving)
+        .help(current == nil ? "Detected from audio. Optional: tell Pitch what you meant." : "Confirmed by you for this recording only.")
+        .accessibilityLabel(current.map { prompt + ": " + Feedback.title($0) + ", confirmed by you" } ?? prompt + ", not labeled")
+    }
+}
+
 struct PitchWindow: View {
     @StateObject private var model = PitchModel()
 
@@ -303,7 +410,14 @@ struct PitchWindow: View {
                         Text(detail.text.isEmpty ? "No transcript available." : detail.text)
                             .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                         Divider().padding(.vertical, 5)
-                        Text("Delivery").font(.headline)
+                        HStack {
+                            Text("Delivery").font(.headline)
+                            Spacer()
+                            if model.feedbackAvailable {
+                                MeaningMenu(model: model, current: model.feedback?.recording, cue: nil,
+                                            prompt: "What I meant overall")
+                            }
+                        }
                         if !detail.cues.isEmpty {
                             Text("\(detail.cues.count) \(detail.cues.count == 1 ? "detected cue" : "detected cues"). Play the recording to check what you hear.")
                                 .font(.caption).foregroundStyle(.secondary)
@@ -313,6 +427,10 @@ struct PitchWindow: View {
                                     Text(cue.label(tokens: tokens))
                                     Spacer()
                                     Text(cue.timeRange).monospacedDigit().foregroundStyle(.secondary)
+                                    if model.feedbackAvailable {
+                                        MeaningMenu(model: model, current: model.feedback?.intent(for: cue), cue: cue,
+                                                    prompt: "What I meant")
+                                    }
                                 }
                                 if let measurement = cue.measurement {
                                     Text(measurement).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
@@ -331,7 +449,7 @@ struct PitchWindow: View {
             Spacer(minLength: 0)
             if !model.status.isEmpty {
                 HStack(spacing: 8) {
-                    if model.listing || model.analyzing || model.reviewing {
+                    if model.listing || model.analyzing || model.reviewing || model.saving {
                         ProgressView().controlSize(.small)
                     }
                     Text(model.status).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
