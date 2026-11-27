@@ -1,0 +1,1328 @@
+{
+ "analyzer": [
+  "/Users/baranozmen/Library/Application Support/Pitch/runtime/plugin/bin/pitch-analyze",
+  154208,
+  1795758185377397641
+ ],
+ "cues": {
+  "mu:1_10829.wav": {
+   "aligned_words": 20,
+   "cues": [
+    {
+     "confidence": 0.835,
+     "end": 5.5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 3.75
+    },
+    {
+     "afterWord": 20,
+     "confidence": 0.828,
+     "end": 10,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 8.25,
+     "words": [
+      20,
+      20
+     ]
+    }
+   ],
+   "duration": 10.0053125
+  },
+  "mu:1_11006.wav": {
+   "aligned_words": 18,
+   "cues": [],
+   "duration": 4.0106875
+  },
+  "mu:1_1722.wav": {
+   "aligned_words": 11,
+   "cues": [],
+   "duration": 3.008
+  },
+  "mu:1_1973.wav": {
+   "aligned_words": 14,
+   "cues": [
+    {
+     "confidence": 0.91,
+     "end": 4.75,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 3.25
+    }
+   ],
+   "duration": 5.0133125
+  },
+  "mu:1_2423.wav": {
+   "aligned_words": 24,
+   "cues": [
+    {
+     "confidence": 0.891,
+     "end": 7,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 5.5
+    }
+   ],
+   "duration": 7.0186875
+  },
+  "mu:1_276.wav": {
+   "aligned_words": 22,
+   "cues": [
+    {
+     "afterWord": 21,
+     "confidence": 0.842,
+     "end": 8,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 6.25,
+     "words": [
+      19,
+      21
+     ]
+    }
+   ],
+   "duration": 8
+  },
+  "mu:1_3293.wav": {
+   "aligned_words": 16,
+   "cues": [
+    {
+     "afterWord": 16,
+     "confidence": 0.898,
+     "end": 6,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 4.5,
+     "words": [
+      16,
+      16
+     ]
+    }
+   ],
+   "duration": 6.016
+  },
+  "mu:1_3837.wav": {
+   "aligned_words": 18,
+   "cues": [
+    {
+     "afterWord": 18,
+     "confidence": 0.816,
+     "end": 7.25,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 5.75,
+     "words": [
+      18,
+      18
+     ]
+    },
+    {
+     "confidence": 0.7,
+     "durationRatio": 1.17,
+     "durationS": 0.14,
+     "end": 1.44,
+     "kind": "measured_delivery",
+     "levelDb": -1.95,
+     "moveSemitones": -0.4,
+     "rangeSemitones": 7.53,
+     "recording": 1,
+     "semitones": 8.63,
+     "start": 1.3,
+     "take": 1,
+     "takes": 2,
+     "textTakes": 2,
+     "words": [
+      3,
+      3
+     ]
+    },
+    {
+     "confidence": 0.7,
+     "durationRatio": 0.86,
+     "durationS": 0.12,
+     "end": 2.64,
+     "kind": "measured_delivery",
+     "levelDb": 1.95,
+     "moveSemitones": 2.38,
+     "rangeSemitones": 2.84,
+     "recording": 1,
+     "semitones": -8.63,
+     "start": 2.52,
+     "take": 2,
+     "takes": 2,
+     "textTakes": 2,
+     "words": [
+      6,
+      6
+     ]
+    }
+   ],
+   "duration": 8.0213125
+  },
+  "mu:1_4639.wav": {
+   "aligned_words": 14,
+   "cues": [],
+   "duration": 4.0106875
+  },
+  "mu:1_6032.wav": {
+   "aligned_words": 10,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.92,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 1.7
+    }
+   ],
+   "duration": 5.0133125
+  },
+  "mu:1_6065.wav": {
+   "aligned_words": 27,
+   "cues": [
+    {
+     "afterWord": 26,
+     "confidence": 0.777,
+     "end": 8.5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 7.25,
+     "words": [
+      26,
+      26
+     ]
+    }
+   ],
+   "duration": 9.0026875
+  },
+  "mu:1_6165.wav": {
+   "aligned_words": 13,
+   "cues": [
+    {
+     "afterWord": 12,
+     "confidence": 0.882,
+     "end": 7,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 6,
+     "words": [
+      12,
+      12
+     ]
+    }
+   ],
+   "duration": 7.0186875
+  },
+  "mu:1_6211.wav": {
+   "aligned_words": 14,
+   "cues": [
+    {
+     "beforeWord": 2,
+     "confidence": 0.781,
+     "end": 1.5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0.25,
+     "words": [
+      1,
+      4
+     ]
+    },
+    {
+     "afterWord": 8,
+     "confidence": 0.692,
+     "end": 3.75,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 2.5
+    }
+   ],
+   "duration": 6.016
+  },
+  "mu:1_6370.wav": {
+   "aligned_words": 23,
+   "cues": [
+    {
+     "betweenWords": [
+      14,
+      16
+     ],
+     "confidence": 0.8,
+     "end": 5.4,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 5.12
+    },
+    {
+     "confidence": 0.8,
+     "end": 7.8,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 7.52,
+     "words": [
+      23,
+      23
+     ]
+    },
+    {
+     "afterWord": 23,
+     "confidence": 0.766,
+     "end": 9,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 7.75,
+     "words": [
+      23,
+      23
+     ]
+    }
+   ],
+   "duration": 9.0026875
+  },
+  "mu:1_7443.wav": {
+   "aligned_words": 11,
+   "cues": [
+    {
+     "confidence": 0.841,
+     "end": 1,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0
+    }
+   ],
+   "duration": 5.0155
+  },
+  "mu:1_7894.wav": {
+   "aligned_words": 16,
+   "cues": [
+    {
+     "beforeWord": 1,
+     "confidence": 0.764,
+     "end": 2,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0.5
+    },
+    {
+     "afterWord": 15,
+     "confidence": 0.956,
+     "end": 6.75,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 4.25,
+     "words": [
+      15,
+      15
+     ]
+    }
+   ],
+   "duration": 7.0186875
+  },
+  "mu:1_9971.wav": {
+   "aligned_words": 21,
+   "cues": [
+    {
+     "afterWord": 21,
+     "confidence": 0.794,
+     "end": 7,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 6
+    }
+   ],
+   "duration": 7.0186875
+  },
+  "mu:2_124.wav": {
+   "aligned_words": 12,
+   "cues": [
+    {
+     "afterWord": 13,
+     "confidence": 0.984,
+     "end": 5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 2.75,
+     "words": [
+      12,
+      13
+     ]
+    }
+   ],
+   "duration": 5.0155
+  },
+  "mu:2_149.wav": {
+   "aligned_words": 2,
+   "cues": [],
+   "duration": 0.832
+  },
+  "mu:2_152.wav": {
+   "aligned_words": 3,
+   "cues": [
+    {
+     "confidence": 0.882,
+     "end": 2.5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0.75
+    }
+   ],
+   "duration": 2.6380625
+  },
+  "mu:2_169.wav": {
+   "aligned_words": 34,
+   "cues": [
+    {
+     "afterWord": 30,
+     "confidence": 0.826,
+     "end": 8.5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 7,
+     "words": [
+      30,
+      30
+     ]
+    }
+   ],
+   "duration": 8.9396875
+  },
+  "mu:2_173.wav": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 2.56
+  },
+  "mu:2_198.wav": {
+   "aligned_words": 3,
+   "cues": [],
+   "duration": 1.4293125
+  },
+  "mu:2_218.wav": {
+   "aligned_words": 8,
+   "cues": [],
+   "duration": 2.304
+  },
+  "mu:2_236.wav": {
+   "aligned_words": 17,
+   "cues": [
+    {
+     "confidence": 0.958,
+     "end": 6.15,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 4.75
+    }
+   ],
+   "duration": 6.1533125
+  },
+  "mu:2_258.wav": {
+   "aligned_words": 26,
+   "cues": [
+    {
+     "confidence": 0.888,
+     "end": 2.25,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0
+    },
+    {
+     "confidence": 0.897,
+     "end": 5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 2.75
+    },
+    {
+     "confidence": 0.887,
+     "end": 8,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 5.75
+    },
+    {
+     "confidence": 0.8,
+     "end": 10.56,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 10.28,
+     "words": [
+      7,
+      7
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "end": 12.42,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 12.08
+    },
+    {
+     "confidence": 0.83,
+     "end": 13.42,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 12.25
+    }
+   ],
+   "duration": 13.421125
+  },
+  "mu:2_294.wav": {
+   "aligned_words": 4,
+   "cues": [
+    {
+     "confidence": 0.928,
+     "end": 3.5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 1.75
+    }
+   ],
+   "duration": 3.5275625
+  },
+  "mu:2_300.wav": {
+   "aligned_words": 15,
+   "cues": [],
+   "duration": 3.3066875
+  },
+  "mu:2_303.wav": {
+   "aligned_words": 3,
+   "cues": [
+    {
+     "beforeWord": 1,
+     "confidence": 0.874,
+     "end": 2,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0
+    },
+    {
+     "afterWord": 3,
+     "confidence": 0.872,
+     "end": 4.75,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 3,
+     "words": [
+      3,
+      3
+     ]
+    }
+   ],
+   "duration": 5.5728125
+  },
+  "mu:2_373.wav": {
+   "aligned_words": 9,
+   "cues": [
+    {
+     "confidence": 0.868,
+     "end": 4.46,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 3
+    }
+   ],
+   "duration": 4.45825
+  },
+  "mu:2_377.wav": {
+   "aligned_words": 13,
+   "cues": [],
+   "duration": 4.9041875
+  },
+  "mu:2_389.wav": {
+   "aligned_words": 6,
+   "cues": [
+    {
+     "confidence": 0.897,
+     "end": 2.5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0
+    },
+    {
+     "confidence": 0.914,
+     "end": 6.75,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 4.25
+    }
+   ],
+   "duration": 7.267875
+  },
+  "mu:2_405.wav": {
+   "aligned_words": 9,
+   "cues": [],
+   "duration": 2.4746875
+  },
+  "mu:2_410.wav": {
+   "aligned_words": 8,
+   "cues": [
+    {
+     "confidence": 0.97,
+     "end": 2.09,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0.75,
+     "words": [
+      5,
+      8
+     ]
+    }
+   ],
+   "duration": 2.0906875
+  },
+  "mu:2_434.wav": {
+   "aligned_words": 5,
+   "cues": [
+    {
+     "confidence": 0.825,
+     "end": 2.37,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 1.5
+    }
+   ],
+   "duration": 2.3675
+  },
+  "mu:2_44.wav": {
+   "aligned_words": 4,
+   "cues": [
+    {
+     "afterWord": 4,
+     "confidence": 0.73,
+     "end": 2.5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 1.25,
+     "words": [
+      4,
+      4
+     ]
+    }
+   ],
+   "duration": 2.8373125
+  },
+  "mu:2_441.wav": {
+   "aligned_words": 9,
+   "cues": [
+    {
+     "confidence": 0.962,
+     "end": 3.84,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 2.5
+    }
+   ],
+   "duration": 3.84
+  },
+  "mu:2_454.wav": {
+   "aligned_words": 13,
+   "cues": [
+    {
+     "confidence": 0.7,
+     "durationRatio": 1.1,
+     "durationS": 0.22,
+     "end": 6.06,
+     "kind": "measured_delivery",
+     "levelDb": 2.3,
+     "moveSemitones": 10.67,
+     "rangeSemitones": 12.43,
+     "recording": 1,
+     "semitones": 0.97,
+     "start": 5.84,
+     "take": 1,
+     "takes": 2,
+     "textTakes": 3,
+     "words": [
+      11,
+      11
+     ]
+    },
+    {
+     "confidence": 0.7,
+     "durationRatio": 0.91,
+     "durationS": 0.2,
+     "end": 6.5,
+     "kind": "measured_delivery",
+     "levelDb": -2.3,
+     "moveSemitones": -1.11,
+     "rangeSemitones": 1.11,
+     "recording": 1,
+     "semitones": -0.97,
+     "start": 6.3,
+     "take": 2,
+     "takes": 2,
+     "textTakes": 3,
+     "words": [
+      12,
+      12
+     ]
+    }
+   ],
+   "duration": 7.7653125
+  },
+  "mu:2_481.wav": {
+   "aligned_words": 1,
+   "cues": [],
+   "duration": 0.7893125
+  },
+  "mu:2_499.wav": {
+   "aligned_words": 2,
+   "cues": [
+    {
+     "afterWord": 2,
+     "confidence": 0.862,
+     "end": 1.5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0.25,
+     "words": [
+      2,
+      2
+     ]
+    }
+   ],
+   "duration": 1.5146875
+  },
+  "mu:2_531.wav": {
+   "aligned_words": 17,
+   "cues": [
+    {
+     "afterWord": 10,
+     "betweenWords": [
+      10,
+      13
+     ],
+     "confidence": 0.846,
+     "end": 7,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 4.5
+    },
+    {
+     "confidence": 0.932,
+     "end": 9.25,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 7.75
+    }
+   ],
+   "duration": 9.2586875
+  },
+  "mu:2_537.wav": {
+   "aligned_words": 16,
+   "cues": [],
+   "duration": 5.44
+  },
+  "mu:2_574.wav": {
+   "aligned_words": 4,
+   "cues": [
+    {
+     "confidence": 0.868,
+     "end": 1.25,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0
+    },
+    {
+     "afterWord": 4,
+     "confidence": 0.89,
+     "end": 4.27,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 2.5,
+     "words": [
+      4,
+      4
+     ]
+    }
+   ],
+   "duration": 4.2666875
+  },
+  "mu:2_590.wav": {
+   "aligned_words": 6,
+   "cues": [],
+   "duration": 1.6853125
+  },
+  "mu:2_73.wav": {
+   "aligned_words": 11,
+   "cues": [
+    {
+     "confidence": 0.863,
+     "end": 1.25,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 0,
+     "words": [
+      1,
+      3
+     ]
+    },
+    {
+     "confidence": 0.929,
+     "end": 3.92,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 2.75
+    }
+   ],
+   "duration": 3.9210625
+  },
+  "mu:2_96.wav": {
+   "aligned_words": 14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.96,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.74
+    },
+    {
+     "confidence": 0.834,
+     "end": 7.5,
+     "kind": "laughter",
+     "recording": 1,
+     "start": 4.5
+    }
+   ],
+   "duration": 12.7786875
+  },
+  "st:091e7d29-c696-4f22-b2be-c9ae2763fb15:69d97f21-2308-4f07-8696-f33cdd8067c1": {
+   "aligned_words": 8,
+   "cues": [],
+   "duration": 4.944
+  },
+  "st:091e7d29-c696-4f22-b2be-c9ae2763fb15:b212962c-b4f0-49b8-b3f2-e41d310e4aba": {
+   "aligned_words": 8,
+   "cues": [],
+   "duration": 5.128
+  },
+  "st:09c6217a-e9b0-42f3-978e-64a10f1543f5:6fac8e59-f987-47d9-b9dd-b1920a9cca26": {
+   "aligned_words": 8,
+   "cues": [],
+   "duration": 4.352
+  },
+  "st:09c6217a-e9b0-42f3-978e-64a10f1543f5:c1818d9c-8eb7-449e-a880-65b8a7552b8c": {
+   "aligned_words": 8,
+   "cues": [],
+   "duration": 4.584
+  },
+  "st:14dfdaf6-5dbc-48c3-bc99-dd0f5bc773ee:a21f497f-b2b9-41bd-a1c7-7d0f989a1284": {
+   "aligned_words": 5,
+   "cues": [],
+   "duration": 2.8
+  },
+  "st:14dfdaf6-5dbc-48c3-bc99-dd0f5bc773ee:a6840c69-8c04-4bf8-91d8-6e518b8d8ee3": {
+   "aligned_words": 5,
+   "cues": [],
+   "duration": 3.528
+  },
+  "st:1f8bbe0a-acbd-4803-b159-2f9ac657f107:bb38bde0-72fd-4d40-ba94-0bd1a513ef57": {
+   "aligned_words": 9,
+   "cues": [],
+   "duration": 4.336
+  },
+  "st:1f8bbe0a-acbd-4803-b159-2f9ac657f107:c45a8675-9e61-42e3-b633-fdd09f00cd32": {
+   "aligned_words": 9,
+   "cues": [],
+   "duration": 4.456
+  },
+  "st:23d0702c-a52e-46a0-b136-d883b0086dd1:78b898cb-b2c1-4608-bf51-a12d59f27887": {
+   "aligned_words": 10,
+   "cues": [],
+   "duration": 5.616
+  },
+  "st:23d0702c-a52e-46a0-b136-d883b0086dd1:80a34c84-bf2b-4271-8e9c-6cfce6e75de4": {
+   "aligned_words": 10,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.2,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.98,
+     "words": [
+      1,
+      1
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "end": 2.82,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 2.54,
+     "words": [
+      6,
+      6
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "end": 3.84,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 3.62,
+     "words": [
+      8,
+      9
+     ]
+    }
+   ],
+   "duration": 5.48
+  },
+  "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:6ebe6ad9-69eb-47c0-b56d-9333da5b50cf": {
+   "aligned_words": 8,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 2.22,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 2,
+     "words": [
+      3,
+      3
+     ]
+    }
+   ],
+   "duration": 5.704
+  },
+  "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:8b3bd0ff-42a0-430d-b21a-2dfe7837565d": {
+   "aligned_words": 8,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.56,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 1.34,
+     "words": [
+      3,
+      3
+     ]
+    }
+   ],
+   "duration": 4.832
+  },
+  "st:3dd5c4ce-78ed-4145-b80e-ada3f2d40b13:95b28073-bcd2-4d41-b8cf-90bef04bcf11": {
+   "aligned_words": 4,
+   "cues": [],
+   "duration": 3.816
+  },
+  "st:3dd5c4ce-78ed-4145-b80e-ada3f2d40b13:cc8597ad-5650-4265-a1eb-111f2a50fd2d": {
+   "aligned_words": 4,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.5,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 1.28,
+     "words": [
+      3,
+      3
+     ]
+    }
+   ],
+   "duration": 3.44
+  },
+  "st:46218369-e3d5-41e1-bf68-ae183b6cb8aa:aae145cf-8670-4fb8-b16a-c2f529f97db1": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 3.744
+  },
+  "st:46218369-e3d5-41e1-bf68-ae183b6cb8aa:f64c7190-4f38-4cbd-bba2-cb5e3bf6bcb5": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 4.456
+  },
+  "st:50d0ae80-b5bb-43f8-a43f-134f8c4b0ac4:29465a69-7c0b-4ba8-a54e-6a2eeeb36855": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 4.296
+  },
+  "st:50d0ae80-b5bb-43f8-a43f-134f8c4b0ac4:9c1a7c2f-6980-4d7a-b6a7-9a0c7f464104": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 3.632
+  },
+  "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:cea168e8-fb1c-4d22-a842-251e92379a06": {
+   "aligned_words": 5,
+   "cues": [],
+   "duration": 4.52
+  },
+  "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:e17241bb-511d-4f19-8bad-dadda201243f": {
+   "aligned_words": 5,
+   "cues": [],
+   "duration": 4.368
+  },
+  "st:5ac7fe5a-b90f-4630-90b2-09b4e02c00e6:5527497a-6277-4c35-ab10-d31ab128d626": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 5.392
+  },
+  "st:5ac7fe5a-b90f-4630-90b2-09b4e02c00e6:b7f3664f-3bc0-421c-8680-45cb99fbc386": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 4.808
+  },
+  "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:75af663b-b90a-4795-b32d-04544c9df38a": {
+   "aligned_words": 5,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.14,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.92,
+     "words": [
+      2,
+      2
+     ]
+    }
+   ],
+   "duration": 4.04
+  },
+  "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:b3f86d87-82cb-4c95-a3a9-01d4938aa244": {
+   "aligned_words": 5,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.9,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.68,
+     "words": [
+      2,
+      2
+     ]
+    }
+   ],
+   "duration": 3.68
+  },
+  "st:9494ba6c-8f14-44c2-af78-0e532839ac90:23a9d70c-a7b5-4461-bc2b-f050a6b9be98": {
+   "aligned_words": 6,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.02,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.8
+    }
+   ],
+   "duration": 4.128
+  },
+  "st:9494ba6c-8f14-44c2-af78-0e532839ac90:5d9cf7f9-af8f-4abd-b640-27a6effd56c8": {
+   "aligned_words": 5,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.14,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.86,
+     "words": [
+      1,
+      2
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "end": 2.88,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 2.66,
+     "words": [
+      5,
+      5
+     ]
+    }
+   ],
+   "duration": 4.36
+  },
+  "st:9680d2b0-c6c2-42be-ac97-daf1784089cb:426eeba0-8346-4354-a18a-2a85feeefd23": {
+   "aligned_words": 6,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.2,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.98,
+     "words": [
+      1,
+      1
+     ]
+    }
+   ],
+   "duration": 4.256
+  },
+  "st:9680d2b0-c6c2-42be-ac97-daf1784089cb:8077a519-15df-4c55-ae32-d7df04e2ff99": {
+   "aligned_words": 6,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 2.16,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 1.88,
+     "words": [
+      5,
+      5
+     ]
+    }
+   ],
+   "duration": 3.88
+  },
+  "st:a089aa08-eab5-4413-b6b2-31bfaab19900:3b69440e-7015-4b3b-9ec2-58dad7487fa2": {
+   "aligned_words": 10,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.14,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.86,
+     "words": [
+      3,
+      3
+     ]
+    }
+   ],
+   "duration": 5.224
+  },
+  "st:a089aa08-eab5-4413-b6b2-31bfaab19900:da7047e1-865f-41b4-bc48-30ac93a8d122": {
+   "aligned_words": 10,
+   "cues": [],
+   "duration": 4.952
+  },
+  "st:a25a9e14-f7c1-4589-9e62-fe834fa4fbac:28117acd-65a2-4913-8d2c-529778db854e": {
+   "aligned_words": 5,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.2,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.92,
+     "words": [
+      1,
+      2
+     ]
+    }
+   ],
+   "duration": 3.4
+  },
+  "st:a25a9e14-f7c1-4589-9e62-fe834fa4fbac:a68e4bb9-f1a8-4371-b037-2999a8271f9b": {
+   "aligned_words": 5,
+   "cues": [],
+   "duration": 3.072
+  },
+  "st:bf0c507d-d604-47ce-a153-73ee3faa5e7a:5256a1c7-01f9-4b60-8cf1-8116565f90a9": {
+   "aligned_words": 4,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.08,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.86,
+     "words": [
+      2,
+      2
+     ]
+    }
+   ],
+   "duration": 3.304
+  },
+  "st:bf0c507d-d604-47ce-a153-73ee3faa5e7a:f971b504-3025-44ee-8274-b4cceb6979b7": {
+   "aligned_words": 3,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.9,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.68
+    }
+   ],
+   "duration": 2.624
+  },
+  "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:90f00af3-395d-4a94-858d-37e252313600": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 3.184
+  },
+  "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:ebd80fb4-b6e1-46c0-a6a1-e1c73c26e157": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 3.944
+  },
+  "st:cb9dbc50-4d5f-4026-8c8a-76ec425b60ff:baae249c-fe0c-41d2-abe8-a30cd1b525ff": {
+   "aligned_words": 9,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 2.7,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 2.36,
+     "words": [
+      4,
+      4
+     ]
+    }
+   ],
+   "duration": 5.36
+  },
+  "st:cb9dbc50-4d5f-4026-8c8a-76ec425b60ff:e0a7f5cd-36d3-4888-87df-930d90ba6474": {
+   "aligned_words": 9,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.38,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 1.16,
+     "words": [
+      1,
+      1
+     ]
+    }
+   ],
+   "duration": 5.36
+  },
+  "st:d006c2ee-e1a1-47e7-b078-dc7b17dbdcfb:252931dd-0b8c-4b52-b6bd-fe34149e8753": {
+   "aligned_words": 6,
+   "cues": [],
+   "duration": 4.04
+  },
+  "st:d006c2ee-e1a1-47e7-b078-dc7b17dbdcfb:a389a24c-4b7f-4634-9102-189c77a42020": {
+   "aligned_words": 6,
+   "cues": [],
+   "duration": 4.304
+  },
+  "st:d591482f-a1ac-4502-acda-3c0111ee818b:0d1ffab1-a011-4272-8d4d-19796e1d9509": {
+   "aligned_words": 10,
+   "cues": [],
+   "duration": 5.184
+  },
+  "st:d591482f-a1ac-4502-acda-3c0111ee818b:55487f78-9418-44fb-be34-4defcdccc07d": {
+   "aligned_words": 10,
+   "cues": [],
+   "duration": 5.224
+  },
+  "st:d787311b-6725-4e2d-88ae-37914cdacb30:7697d4bc-4402-4e47-ac19-0f44bb5e01a8": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 4.752
+  },
+  "st:d787311b-6725-4e2d-88ae-37914cdacb30:b578568c-9287-4da7-8be8-89ee1d46b3e5": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 5.032
+  },
+  "st:d7f539e7-d2ce-4358-8905-2499a56a7a27:74fa98c6-bb64-4d04-9744-fc70ee25168d": {
+   "aligned_words": 5,
+   "cues": [],
+   "duration": 4.032
+  },
+  "st:d7f539e7-d2ce-4358-8905-2499a56a7a27:a87d27db-6b28-49e0-a8a4-8adcbb61c359": {
+   "aligned_words": 5,
+   "cues": [],
+   "duration": 4.168
+  },
+  "st:eb60b7e9-46d2-4fee-972d-dfe5ed2108fe:272e66e3-8eb7-42b4-b87a-0e98b73a166e": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 4.208
+  },
+  "st:eb60b7e9-46d2-4fee-972d-dfe5ed2108fe:4cb6387d-18d4-4cfc-a6f2-36ee413b5bab": {
+   "aligned_words": 7,
+   "cues": [],
+   "duration": 3.976
+  },
+  "st:eeef64e3-651e-4554-8b58-244d2aac4d82:e6710e63-f023-4a0e-be28-b44b37fdfb9e": {
+   "aligned_words": 9,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.14,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.86,
+     "words": [
+      2,
+      2
+     ]
+    }
+   ],
+   "duration": 4.552
+  },
+  "st:eeef64e3-651e-4554-8b58-244d2aac4d82:ef78c3f7-a299-45ea-a536-fc39301c50a2": {
+   "aligned_words": 9,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.38,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 1.16,
+     "words": [
+      2,
+      2
+     ]
+    }
+   ],
+   "duration": 4.808
+  },
+  "st:f22cb028-982c-4615-9ac0-b4f4add38eef:d6b44556-ec68-4eaa-9ff6-415bc7a9fd9e": {
+   "aligned_words": 9,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.08,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.86,
+     "words": [
+      2,
+      2
+     ]
+    },
+    {
+     "confidence": 0.8,
+     "end": 1.12,
+     "kind": "emphasis",
+     "recording": 1,
+     "start": 0.96,
+     "words": [
+      2,
+      2
+     ]
+    }
+   ],
+   "duration": 3.872
+  },
+  "st:f22cb028-982c-4615-9ac0-b4f4add38eef:e9197983-7e4e-4413-b72f-4a1f681fa345": {
+   "aligned_words": 9,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.08,
+     "kind": "rising_pitch",
+     "recording": 1,
+     "start": 0.86,
+     "words": [
+      2,
+      2
+     ]
+    }
+   ],
+   "duration": 4.808
+  }
+ }
+}

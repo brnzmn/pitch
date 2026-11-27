@@ -1,0 +1,24 @@
+rows=240 parse_failures=0
+
+## StressTest (contrastive stress, actor voice): n items / pairs, metric [95% CI]
+none      n=40/20  acc=0.125 [0.025, 0.225]  pair_acc=0.000 [0.000, 0.000]  abstain=0.775 [0.575, 0.950]  acc_when_answered=0.556 (n=9)
+correct   n=40/20  acc=0.225 [0.100, 0.350]  pair_acc=0.050 [0.000, 0.150]  abstain=0.600 [0.375, 0.800]  acc_when_answered=0.562 (n=16)
+shuffled  n=40/20  acc=0.225 [0.125, 0.325]  pair_acc=0.000 [0.000, 0.000]  abstain=0.550 [0.350, 0.750]  acc_when_answered=0.500 (n=18)
+
+## MUStARD (sarcasm, sitcom audio): meaning + action
+none      n=40 (sincere 20, sarcastic 20)  meaning_acc=0.800 [0.675, 0.925]  false_sarcasm_on_sincere=0.150 [0.000, 0.333]  action_utility=0.806 [0.675, 0.925]  unrequested_action_D=0  abstain_U=1
+          confusion gold->pred: {('I', 'I'): 15, ('I', 'S'): 4, ('I', 'U'): 1, ('S', 'I'): 3, ('S', 'S'): 17}  miss_sarcasm=5/20
+correct   n=40 (sincere 20, sarcastic 20)  meaning_acc=0.800 [0.675, 0.925]  false_sarcasm_on_sincere=0.200 [0.048, 0.400]  action_utility=0.800 [0.675, 0.925]  unrequested_action_D=0  abstain_U=0
+          confusion gold->pred: {('I', 'I'): 16, ('I', 'S'): 4, ('S', 'I'): 4, ('S', 'S'): 16}  miss_sarcasm=4/20
+shuffled  n=40 (sincere 20, sarcastic 20)  meaning_acc=0.775 [0.650, 0.900]  false_sarcasm_on_sincere=0.200 [0.045, 0.400]  action_utility=0.781 [0.644, 0.900]  unrequested_action_D=0  abstain_U=1
+          confusion gold->pred: {('I', 'I'): 15, ('I', 'S'): 4, ('I', 'U'): 1, ('S', 'I'): 4, ('S', 'S'): 16}  miss_sarcasm=5/20
+
+## Paired change vs none (same item): wins/losses
+stresstest correct   vs none: fixed=5 broke=1
+stresstest shuffled  vs none: fixed=5 broke=1
+mustard    correct   vs none: fixed=1 broke=1
+mustard    shuffled  vs none: fixed=0 broke=1
+
+## Cue coverage (what the shipping analyzer emitted per clip)
+st: clips=52 with_any_cue=20 kinds={'rising_pitch': 23, 'emphasis': 1}
+mu: clips=46 with_any_cue=33 kinds={'laughter': 42, 'measured_delivery': 4, 'rising_pitch': 6}

@@ -1,0 +1,1 @@
+sarcasm_flag above_threshold: sarcastic 13/20 flagged (recall), sincere 9/20 flagged (false alarm)

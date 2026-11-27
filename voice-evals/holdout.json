@@ -1,0 +1,97 @@
+{
+ "salt": "pitch-meaning-eval-v1",
+ "sources": {
+  "stresstest": {
+   "parquet_sha256": "204d9a605ecd94d4913158d4264ff149fdab4de5ae532e5c3a65034bee9a4e96",
+   "rows": 218
+  },
+  "mustard": {
+   "parquet_sha256": "1d759585bf2f597fcf8ec21498f625cb7ca34767128b95fdd346502944bcc267",
+   "rows": 200
+  }
+ },
+ "stresstest_pairs": {
+  "dev": [
+   "3dd5c4ce-78ed-4145-b80e-ada3f2d40b13",
+   "eeef64e3-651e-4554-8b58-244d2aac4d82",
+   "a25a9e14-f7c1-4589-9e62-fe834fa4fbac",
+   "cb9dbc50-4d5f-4026-8c8a-76ec425b60ff",
+   "46218369-e3d5-41e1-bf68-ae183b6cb8aa",
+   "1f8bbe0a-acbd-4803-b159-2f9ac657f107"
+  ],
+  "test": [
+   "29b63f2d-0db0-449c-8154-9e5c6722aaad",
+   "091e7d29-c696-4f22-b2be-c9ae2763fb15",
+   "9680d2b0-c6c2-42be-ac97-daf1784089cb",
+   "c93bebb5-af61-4234-a57d-5d7c382c1d1a",
+   "d591482f-a1ac-4502-acda-3c0111ee818b",
+   "8333d258-5117-4b34-8c4e-2adfc1b094f0",
+   "a089aa08-eab5-4413-b6b2-31bfaab19900",
+   "5914a226-69c2-4b38-ad3f-0ec956ac7d26",
+   "14dfdaf6-5dbc-48c3-bc99-dd0f5bc773ee",
+   "f22cb028-982c-4615-9ac0-b4f4add38eef",
+   "5ac7fe5a-b90f-4630-90b2-09b4e02c00e6",
+   "d006c2ee-e1a1-47e7-b078-dc7b17dbdcfb",
+   "bf0c507d-d604-47ce-a153-73ee3faa5e7a",
+   "09c6217a-e9b0-42f3-978e-64a10f1543f5",
+   "50d0ae80-b5bb-43f8-a43f-134f8c4b0ac4",
+   "9494ba6c-8f14-44c2-af78-0e532839ac90",
+   "23d0702c-a52e-46a0-b136-d883b0086dd1",
+   "d7f539e7-d2ce-4358-8905-2499a56a7a27",
+   "d787311b-6725-4e2d-88ae-37914cdacb30",
+   "eb60b7e9-46d2-4fee-972d-dfe5ed2108fe"
+  ]
+ },
+ "mustard_files": {
+  "dev": [
+   "1_7894.wav",
+   "2_96.wav",
+   "1_10829.wav",
+   "1_3837.wav",
+   "1_6065.wav",
+   "2_258.wav"
+  ],
+  "test": [
+   "1_6211.wav",
+   "2_198.wav",
+   "2_454.wav",
+   "2_574.wav",
+   "2_124.wav",
+   "2_294.wav",
+   "1_276.wav",
+   "1_6370.wav",
+   "2_531.wav",
+   "2_389.wav",
+   "1_3293.wav",
+   "2_236.wav",
+   "1_9971.wav",
+   "2_300.wav",
+   "1_7443.wav",
+   "1_2423.wav",
+   "1_11006.wav",
+   "2_405.wav",
+   "1_4639.wav",
+   "2_149.wav",
+   "2_537.wav",
+   "1_1973.wav",
+   "2_499.wav",
+   "2_44.wav",
+   "2_169.wav",
+   "2_441.wav",
+   "2_410.wav",
+   "2_481.wav",
+   "2_303.wav",
+   "2_377.wav",
+   "2_218.wav",
+   "2_373.wav",
+   "1_6165.wav",
+   "1_1722.wav",
+   "2_434.wav",
+   "2_173.wav",
+   "2_152.wav",
+   "2_590.wav",
+   "2_73.wav",
+   "1_6032.wav"
+  ]
+ }
+}
