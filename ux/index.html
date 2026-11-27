@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src blob:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Pitch · Recording inspector</title>
+  <link rel="stylesheet" href="inspector.css">
+  <script src="inspector.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Pitch</div>
+      <h1>Recording inspector</h1>
+      <p>Hear a dictation and compare what the assistant can read.</p>
+      <label class="file open-review"><span>Open review bundle</span><input id="bundle" type="file" aria-label="Open Pitch review bundle" accept=".pitch.json,.json,application/json"></label>
+      <p id="bundle-state" class="hint" role="status"></p>
+    </header>
+
+    <section class="recording" aria-labelledby="recording-title">
+      <div class="row">
+        <h2 id="recording-title">Recording</h2>
+        <label class="file"><span>Open WAV</span><input id="recording" type="file" aria-label="Open WAV recording" accept=".wav,.wave,audio/wav,audio/x-wav"></label>
+      </div>
+      <div class="wave">
+        <canvas id="waveform" aria-hidden="true"></canvas>
+        <div id="wave-empty">Waveform appears here</div>
+      </div>
+      <div class="time"><span>0:00</span><span id="duration">–:––</span></div>
+      <audio id="player" controls preload="metadata" aria-label="Full recording playback" hidden></audio>
+      <p id="recording-state" role="status">Choose a WAV from your Mac.</p>
+    </section>
+
+    <div class="work">
+      <section aria-labelledby="transcript-title">
+        <div class="row"><h2 id="transcript-title">Transcript</h2></div>
+        <label class="hint" for="transcript">Paste the words from the same take.</label>
+        <textarea id="transcript" rows="5" placeholder="What was said…" disabled></textarea>
+      </section>
+      <section aria-labelledby="cues-title">
+        <div class="row">
+          <h2 id="cues-title">Delivery cues</h2>
+          <label class="file"><span>Open JSON</span><input id="analysis" type="file" aria-label="Open analyzer JSON" accept=".json,application/json" disabled></label>
+        </div>
+        <p id="analysis-state" class="hint" role="status">Open a recording, then add its analysis.</p>
+        <ul id="cues" aria-label="Detected delivery cues"></ul>
+      </section>
+    </div>
+
+    <section class="preview" aria-labelledby="preview-title">
+      <div class="row"><h2 id="preview-title">Prompt preview</h2>
+        <fieldset><legend class="sr">Preview version</legend>
+          <label><input type="radio" name="mode" value="plain" checked><span>Plain text</span></label>
+          <label><input type="radio" name="mode" value="enriched"><span>With delivery</span></label>
+        </fieldset>
+      </div>
+      <div id="preview-text" class="empty" aria-live="polite">Your transcript will appear here.</div>
+      <div id="preview-context" hidden></div>
+    </section>
+  </main>
+</body>
+</html>
