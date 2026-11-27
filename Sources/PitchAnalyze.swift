@@ -110,6 +110,7 @@ struct Frame {
     let time: Double
     let level: Double
     let brightness: Double
+    let fundamentalShare: Double
     let pitch: Double?
 }
 
@@ -164,6 +165,7 @@ func frames(_ samples: [Double]) -> [Frame] {
         let brightness = 10 * log10(max(1e-12, upperBand) / max(1e-12, energy))
         let db = 10 * log10(max(1e-12, energy / Double(width)))
         var pitch: Double?
+        var fundamentalShare = 0.0
         if db > -64 {
             for lag in 7...maxLag {
                 var cross = 0.0, left = 0.0, right = 0.0
@@ -179,9 +181,23 @@ func frames(_ samples: [Double]) -> [Frame] {
             if let lag = (8..<maxLag).first(where: {
                 correlations[$0] >= threshold && correlations[$0] > correlations[$0 - 1]
                     && correlations[$0] >= correlations[$0 + 1]
-            }) { pitch = 4000 / Double(lag) }
+            }) {
+                pitch = 4000 / Double(lag)
+                // How prominent the fundamental is relative to the whole voiced frame.
+                // Harder vocal-fold closure strengthens upper harmonics. Multiplying
+                // microphone gain scales numerator and denominator by the same factor.
+                let coefficient = 2 * cos(2 * Double.pi / Double(lag))
+                var previous = 0.0, older = 0.0
+                for value in block {
+                    let current = value + coefficient * previous - older
+                    older = previous
+                    previous = current
+                }
+                let fundamental = previous * previous + older * older - coefficient * previous * older
+                fundamentalShare = 10 * log10(max(1e-9, 2 * fundamental / (energy * Double(width))))
+            }
         }
-        result.append(Frame(time: Double(offset + width / 2) / 4000, level: db, brightness: brightness, pitch: pitch))
+        result.append(Frame(time: Double(offset + width / 2) / 4000, level: db, brightness: brightness, fundamentalShare: fundamentalShare, pitch: pitch))
     }
     return result
 }
@@ -193,15 +209,23 @@ func percentile(_ values: [Double], _ fraction: Double) -> Double {
 
 struct VoiceReference {
     let brightness: Double
+    let fundamentalShare: Double
     let pitch: Double
-    let level: Double
 
-    init?(_ frames: [Frame]) {
-        let voiced = frames.filter { $0.pitch != nil }
-        guard voiced.count >= 12 else { return nil }
-        brightness = percentile(voiced.map { $0.brightness }, 0.65)
-        pitch = percentile(voiced.compactMap { $0.pitch }, 0.65)
-        level = percentile(voiced.map { $0.level }, 0.65)
+    init?(_ frames: [Frame], normalRange: Bool = false) {
+        let pitched = frames.filter { $0.pitch != nil }
+        guard pitched.count >= 12 else { return nil }
+        // Discard the low-energy tails of voiced segments. A file with more
+        // silences or consonants should have a comparable normal-voice reference.
+        let floor = percentile(pitched.map { $0.level }, 0.8) - 18
+        let voiced = pitched.filter { $0.level >= floor }
+        guard voiced.count >= 9 else { return nil }
+        // Compare a typical candidate with the expressive part of the neutral
+        // reference. One unusually bright vowel in ordinary speech is common.
+        let upper = normalRange ? 0.70 : 0.50
+        brightness = percentile(voiced.map { $0.brightness }, upper)
+        fundamentalShare = percentile(voiced.map { $0.fundamentalShare }, 1 - upper)
+        pitch = percentile(voiced.compactMap { $0.pitch }, upper)
     }
 }
 
@@ -219,17 +243,17 @@ func calibration() -> VoiceReference? {
           file.processingFormat.sampleRate >= 4000,
           Double(file.length) / file.processingFormat.sampleRate <= 30,
           let contour = try? monoContour(file) else { return nil }
-    return VoiceReference(frames(contour))
+    return VoiceReference(frames(contour), normalRange: true)
 }
 
 func effortEvents(_ frames: [Frame], voiced: [Bool], reference: VoiceReference?) -> [Cue] {
     var candidates = [Cue]()
-    let width = 28
-    guard frames.count >= width else { return [] }
+    let width = min(46, frames.count)
+    guard width >= 26 else { return [] }
     for start in stride(from: 0, through: frames.count - width, by: 6) {
         let indexes = (start..<(start + width)).filter { voiced[$0] }
-        guard indexes.count >= 12, let first = indexes.first, let last = indexes.last,
-              last - first >= 14,
+        guard indexes.count >= 15, let first = indexes.first, let last = indexes.last,
+              last - first >= 20,
               let segment = VoiceReference(indexes.map { frames[$0] }) else { continue }
         let normal: VoiceReference
         if let reference { normal = reference }
@@ -239,21 +263,25 @@ func effortEvents(_ frames: [Frame], voiced: [Bool], reference: VoiceReference?)
             guard end >= 65 else { continue }
             let baseline = (max(0, end - 225)..<end).filter { voiced[$0] }
             guard baseline.count >= 45,
-                  let comparison = VoiceReference(baseline.map { frames[$0] }) else { continue }
+                  let comparison = VoiceReference(baseline.map { frames[$0] }, normalRange: true) else { continue }
             normal = comparison
         }
         let rise = 12 * log2(segment.pitch / normal.pitch)
-        let louder = segment.level - normal.level
         let brighter = segment.brightness - normal.brightness
-        let pitchEvidence = rise >= 3.5 && rise < 14
-        // More energy at higher frequencies is an additional gain-independent marker of
-        // pressed vocal effort. Use a larger level change when only this marker increases.
-        if (pitchEvidence && louder >= 8) || (brighter >= 3.5 && louder >= 10) {
+        // Compare the balance between the fundamental and its upper harmonics.
+        // Recording gain alone cannot change these ratios or pitch. A raised
+        // syllable can brighten briefly, so require a sustained change in both
+        // the source spectrum and the spectral balance across the whole segment.
+        let harmonicShift = normal.fundamentalShare - segment.fundamentalShare
+        let strongUpperHarmonics = segment.fundamentalShare <= -10 && harmonicShift >= 5
+        let spectralShift = brighter >= 2.6 && segment.brightness >= -3
+        let pitchAndTimbre = rise >= 4 && rise < 13 && brighter >= 1.6
+        if strongUpperHarmonics && (spectralShift || pitchAndTimbre) {
             appendMerged(Cue(kind: "shout", start: frames[first].time,
                              end: frames[last].time, confidence: 0.75), to: &candidates, gap: 0.14)
         }
     }
-    return candidates.filter { $0.end - $0.start >= 0.36 }
+    return candidates.filter { $0.end - $0.start >= 0.50 }
 }
 
 func acousticEvents(_ frames: [Frame], windows: [Window], reference: VoiceReference?) -> [Cue] {
