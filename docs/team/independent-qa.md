@@ -69,3 +69,34 @@ Results go here only from a run on a named binary sha256.
 
 - 2026-11-27: cache fetched, 64 cases (16 laugh, 16 speech, 32 gain). Pins: ESC-50 `33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6`; dev-clean-2.tar.gz sha256 `176ec501490eced2d6c1f89f4f0ddc7dfe799e649e5322f8ba49fe3ff50c8012`. Harness self-test with a stub that flags every +12 dB clip as shout: G2 FAIL 16/16, exit 1, as designed (harness check only, not product evidence).
 - 2026-11-27: no binary at either location; source only (`speech/Sources/PitchAnalyze.swift`). No runs. Shout corpus unresolved, see `qa/reserved.md`.
+
+### Run 1: first release, binary sha256 `1acaf853dbf8041dac3b002d85599d354879b41f869852ae5a79ca82316a26d8` (2026-11-27, 05:26-05:30 UTC)
+
+Shout corpus: SNE-Speech cohort A (Spk5-12, 21 usable pairs; 3 skipped because the source shouted take already clips: Spk8_s7, Spk9_s6, Spk10_s6). Cohort B stays sealed. Gain-only = the normal take scaled to the shouted twin's RMS (+11.4 to +24.3 dB); 2 pairs had all three variants attenuated by the same amount to stay under 0.98 peak. Calibrated = `PITCH_NEUTRAL_REFERENCE` set to the speaker's own reserved normal sentence; uncalibrated = `PITCH_NEUTRAL_REFERENCE=""` (no default calibration file exists on this Mac). Controls were calibrated with Spk5's reference (cross-speaker) and, separately, with a different utterance of the same LibriSpeech speaker.
+
+**Speech accuracy**
+
+| Set (n) | shout, calibrated | shout, uncalibrated | other cues |
+|---|---|---|---|
+| SNE shouted (21) | 19 | **0** | emphasis 2 |
+| SNE normal, same words (21) | 0 | 0 | none |
+| SNE gain-only normal (21) | **5** | 0 | none |
+| Ordinary speech, LibriSpeech (16) | 9 cross-speaker ref / 1 same-speaker ref | 0 | emphasis 4 |
+| Ordinary, peak-normalised (16) | 9 cross / **5 same-speaker** | 0 | emphasis 5 |
+| Ordinary, +12 dB limited (16) | 9 cross / **8 same-speaker** | 0 | emphasis 1 |
+| Laughter, ESC-50 f4-5 (16) | 0 | 0 | laughter 16/16 both modes |
+| Digital zero (1), -60 dBFS noise (1) | 0 | 0 | none |
+
+Paired (shout on shouted and none on its normal twin): calibrated 19/21, uncalibrated 0/21. The two calibrated misses were Spk7_s7 and Spk11_s8. In Spk7_s7 the gain-only normal take was flagged as shout while the real shout was not.
+
+Preregistered verdicts. Uncalibrated: C0, L1-L2, G1-G3 and S2 pass; S1 (0/21) and S3 (0/21) fail, so out of the box the release never reports a shout. Calibrated with the speaker's own reference: S1 (19/21), S2 (0/21) and S3 (19/21) pass. G1 (5/16) and G2 (8/16) fail on loud ordinary speech, and gain-only SNE normals are flagged 5/21: calibrated "shout" partly tracks level relative to the reference. Emphasis fires on 4/16 plain read sentences; it has no preregistered criterion, so this is an observation only.
+
+**Offline hook integration** (`qa/hook_cases.py`, plugin at flow `52397aa`, run through the `hooks.json` command with a fixture Flow DB, stub analyzer/aligner and throwaway state): duplicate phrases I1, I2, I2b, I2c and I2d bind to the correct occurrence, including when the aligner drops one copy. Identical double take I6: no context. Edit removing the cued phrase I3: no context. Same-turn resubmit R1: identical context. Same turn with changed text R2, new turn with claimed text R3, and other session R4: no context. Analyzer exit 1 and junk JSON (I5a/b): exit 0 with no context. The release binary end to end through the hook (E1) delivers a shout cue when calibrated and none uncalibrated. **I4 fails as preregistered:** an edit elsewhere drops all context, by the product's documented fail-closed design. Whether that is desirable is a human call, not a defect.
+
+**Human desirability:** not measured (H1 needs Baran).
+
+### Corrective brief for the lead (from run 1)
+
+1. Out of the box (no calibration file), shout recall is 0/21. Either ship with calibration as a required onboarding step, or make the uncalibrated detector fire on real shouts.
+2. Calibrated shout must not be a level meter. Ordinary speech made louder trips it: same-speaker reference, +12 dB gave 8/16, and SNE gain-only gave 5/21. The calibrated decision needs to depend on more than loudness relative to the reference, such as spectral tilt or F1/F0 shift. Retest on sealed cohort B only after a changed binary, once.
+3. A mismatched reference (wrong speaker or microphone) raises shout false positives on ordinary speech to 9/16. Calibration should be per microphone, or invalidated when the input device changes.
