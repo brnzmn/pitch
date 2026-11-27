@@ -1,0 +1,28 @@
+{
+ "run_id": "20261127T052543Z",
+ "started": "2026-11-27T05:25:43.714+00:00",
+ "seed": 20261127,
+ "reps": 4,
+ "cases_sha256": "3dca1ffc7a7b9448bad643b73981108e888d1de9c65847be59fc98f852e1ad7c",
+ "script_sha256": "e8da0801623cdfeeac612c04c8c7ba69c33ff7ef581b96a2e48b48d6d1261b84",
+ "label": "ORACLE CUE SIMULATION - planted cues, simulated participants, no human data",
+ "responder_model": "haiku",
+ "participant_model": "haiku",
+ "scorer_models": [
+  "sonnet",
+  "haiku"
+ ],
+ "mismatch_map": {
+  "C1_laugh_then_serious": "C4_sincere_interruption",
+  "C2_stress_identical_words": "C5_workflow_tired_merge",
+  "C3_neutral_playful_phrase": "C2_stress_identical_words",
+  "C4_sincere_interruption": "C3_neutral_playful_phrase",
+  "C5_workflow_tired_merge": "C1_laugh_then_serious"
+ },
+ "ended": "2026-11-27T05:29:56.509+00:00",
+ "spend_usd": {
+  "responder_participant": 0.03883,
+  "scorers": 0.12178,
+  "total": 0.16062
+ }
+}

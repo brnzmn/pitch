@@ -1,0 +1,302 @@
+{
+ "5578ac": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "T",
+  "rep": 0
+ },
+ "914f90": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "T",
+  "rep": 1
+ },
+ "c98309": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "T",
+  "rep": 2
+ },
+ "7976fb": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "T",
+  "rep": 3
+ },
+ "893cf1": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "TC",
+  "rep": 0
+ },
+ "2c4f29": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "TC",
+  "rep": 1
+ },
+ "52cc92": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "TC",
+  "rep": 2
+ },
+ "edd390": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "TC",
+  "rep": 3
+ },
+ "117b3b": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "TM",
+  "rep": 0
+ },
+ "53d829": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "TM",
+  "rep": 1
+ },
+ "687459": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "TM",
+  "rep": 2
+ },
+ "14e69a": {
+  "case_id": "C1_laugh_then_serious",
+  "condition": "TM",
+  "rep": 3
+ },
+ "faf234": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "T",
+  "rep": 0
+ },
+ "4d29c3": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "T",
+  "rep": 1
+ },
+ "0e4fa9": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "T",
+  "rep": 2
+ },
+ "1bf5fc": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "T",
+  "rep": 3
+ },
+ "e49117": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "TC",
+  "rep": 0
+ },
+ "8c61bc": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "TC",
+  "rep": 1
+ },
+ "f2d9c1": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "TC",
+  "rep": 2
+ },
+ "11a427": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "TC",
+  "rep": 3
+ },
+ "100a14": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "TM",
+  "rep": 0
+ },
+ "f39233": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "TM",
+  "rep": 1
+ },
+ "7b7e48": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "TM",
+  "rep": 2
+ },
+ "56841b": {
+  "case_id": "C2_stress_identical_words",
+  "condition": "TM",
+  "rep": 3
+ },
+ "c4fcf3": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "T",
+  "rep": 0
+ },
+ "810f90": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "T",
+  "rep": 1
+ },
+ "4f4003": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "T",
+  "rep": 2
+ },
+ "8cd675": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "T",
+  "rep": 3
+ },
+ "d1692e": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "TC",
+  "rep": 0
+ },
+ "467223": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "TC",
+  "rep": 1
+ },
+ "ea6681": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "TC",
+  "rep": 2
+ },
+ "78a359": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "TC",
+  "rep": 3
+ },
+ "90e80d": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "TM",
+  "rep": 0
+ },
+ "36ba09": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "TM",
+  "rep": 1
+ },
+ "886d43": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "TM",
+  "rep": 2
+ },
+ "3141c6": {
+  "case_id": "C3_neutral_playful_phrase",
+  "condition": "TM",
+  "rep": 3
+ },
+ "469f76": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "T",
+  "rep": 0
+ },
+ "a0984c": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "T",
+  "rep": 1
+ },
+ "28c762": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "T",
+  "rep": 2
+ },
+ "f97bb1": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "T",
+  "rep": 3
+ },
+ "5629d4": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "TC",
+  "rep": 0
+ },
+ "2a7582": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "TC",
+  "rep": 1
+ },
+ "246d61": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "TC",
+  "rep": 2
+ },
+ "0c991b": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "TC",
+  "rep": 3
+ },
+ "14d7e0": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "TM",
+  "rep": 0
+ },
+ "97ee86": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "TM",
+  "rep": 1
+ },
+ "70227d": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "TM",
+  "rep": 2
+ },
+ "8e1605": {
+  "case_id": "C4_sincere_interruption",
+  "condition": "TM",
+  "rep": 3
+ },
+ "a9ff95": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "T",
+  "rep": 0
+ },
+ "e33f24": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "T",
+  "rep": 1
+ },
+ "81c3d9": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "T",
+  "rep": 2
+ },
+ "7d3189": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "T",
+  "rep": 3
+ },
+ "062367": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "TC",
+  "rep": 0
+ },
+ "2f892f": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "TC",
+  "rep": 1
+ },
+ "a013e6": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "TC",
+  "rep": 2
+ },
+ "392c52": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "TC",
+  "rep": 3
+ },
+ "f99552": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "TM",
+  "rep": 0
+ },
+ "f02776": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "TM",
+  "rep": 1
+ },
+ "97c7c5": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "TM",
+  "rep": 2
+ },
+ "5851bd": {
+  "case_id": "C5_workflow_tired_merge",
+  "condition": "TM",
+  "rep": 3
+ }
+}
