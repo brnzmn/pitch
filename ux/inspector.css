@@ -50,3 +50,5 @@ fieldset input:checked + span { background:var(--forest); color:white }
 
 .open-review { margin-top:14px; background:white }
 #bundle-state:empty { display:none }
+
+.context-button { margin-top:7px; border:1px solid var(--line); border-radius:6px; padding:6px 12px; font:inherit; font-size:.83rem; background:white; color:var(--forest); cursor:pointer }

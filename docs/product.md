@@ -8,7 +8,7 @@ Give the team two separate outcomes to verify. For the acoustic check, record th
 
 ## Review surface
 
-The inspector is an optional local replay tool. Everyday dictation must work with it closed. A reviewer opens a WAV, types or pastes its transcript, then opens analysis JSON from the same take. They can hear the full recording, replay one cue and compare the plain transcript with a preview that includes the detected spans. A time span is the strongest anchor this inspector can claim. Word-level correspondence requires separate alignment evidence.
+The inspector is an optional local replay tool. Everyday dictation must work with it closed. A reviewer opens a WAV, types or pastes its transcript, then opens analysis JSON from the same take. They can hear the full recording, replay an isolated cue, add up to two seconds of surrounding audio on each side and compare the plain transcript with a preview that includes the detected spans. A time span is the strongest anchor this inspector can claim. Word-level correspondence requires separate alignment evidence.
 
 An empty cue list means the analyzer returned no cues. A missing analysis, invalid analysis or recording mismatch gets a separate status. Loading another recording clears the previous transcript and cues. No audio, text or reports need to leave the browser.
 
