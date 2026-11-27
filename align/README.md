@@ -18,7 +18,12 @@ Idempotent. Needs `uv`. Puts everything under
 `~/Library/Application Support/Pitch/align` (override with `PITCH_ALIGN_HOME`):
 `venv/` (Python 3.12, deps pinned in `requirements.lock`), `models/` (HF cache),
 `model/` (safetensors copy for fast loading, plus `SOURCE.json`), `lib/`, `bin/pitch-align`.
-Nothing is installed globally.
+Nothing is installed globally. Setup never deletes directories: it replaces only its own
+files (each through a unique temp file and an atomic rename), builds `model/` in a unique
+`.model.staging.*` directory renamed into place, and stops with an error, touching nothing,
+if `venv/`, `model/` or `bin/pitch-align` already exist but are not recognisably its own.
+At the end it runs `pitch-align --refresh`, which restarts this tool's daemon only if it
+is running older code (it waits for an in-flight request first).
 
 ## Model (frozen)
 
@@ -60,6 +65,15 @@ bash align/tests/smoke_test.sh [extra.wav ...]
 Synthesizes "The quick brown fox jumps over the lazy dog." with `say`, aligns it, and
 checks the schema, the decoded words, and that times are in range and monotonic. Extra
 WAVs are run and timed without assertions.
+
+```sh
+python3 align/tests/disconnect_test.py    # caller gives up mid-request + silent caller; daemon keeps serving
+bash align/tests/setup_safety_test.sh     # setup refuses foreign venv/model/launcher in scratch homes
+```
+
+The daemon gives each connection a 10 s read/write timeout (`PITCH_ALIGN_READ_TIMEOUT_S`)
+and a 64 KB request cap; a client that disconnects or stalls is logged to `run/daemon.log`
+and dropped, and the daemon keeps serving.
 
 Wispr Flow keeps dictation audio as 16 kHz mono WAV blobs in the `History.audio` column of
 `~/Library/Application Support/Wispr Flow/flow.sqlite`; open it read-only to extract test clips.

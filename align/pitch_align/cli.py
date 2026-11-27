@@ -23,6 +23,22 @@ import time
 HOME = os.environ.get("PITCH_ALIGN_HOME", os.path.expanduser("~/Library/Application Support/Pitch/align"))
 SOCK = os.path.join(HOME, "run", "align.sock")
 LOG = os.path.join(HOME, "run", "daemon.log")
+MAX_REQUEST_BYTES = 64 * 1024
+
+
+def code_version() -> str:
+    """Hash of the installed sources; a daemon reports the one it loaded."""
+    import hashlib
+
+    h = hashlib.sha256()
+    here = os.path.dirname(os.path.abspath(__file__))
+    for name in ("cli.py", "engine.py"):
+        with open(os.path.join(here, name), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:12]
+
+
+CODE_VERSION = code_version()
 
 
 def _request(msg: dict, timeout: float = 600.0) -> dict | None:
@@ -66,10 +82,19 @@ def serve() -> None:
     idle = float(os.environ.get("PITCH_ALIGN_IDLE_S", "900"))
     os.makedirs(os.path.dirname(SOCK), exist_ok=True)
     lock = open(SOCK + ".lock", "w")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)  # held until process exit
-    except OSError:
-        print("daemon already running", file=sys.stderr)
+    # Held until process exit. Retry briefly so a restart can follow a stop
+    # while the old process is still exiting.
+    for attempt in range(50):
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except OSError:
+            if _request({"op": "ping"}, timeout=2):
+                print("daemon already running", file=sys.stderr)
+                return
+            time.sleep(0.2)
+    else:
+        print("daemon lock busy", file=sys.stderr)
         return
     eng = Engine()
     # warm kernels once
@@ -87,32 +112,49 @@ def serve() -> None:
     srv.settimeout(idle)
     signal.signal(signal.SIGTERM, lambda *_: (_cleanup(srv), sys.exit(0)))
     print(f"{time.strftime('%F %T')} serving {SOCK} device={eng.device} load={eng.load_s:.2f}s", file=sys.stderr, flush=True)
+    read_timeout = float(os.environ.get("PITCH_ALIGN_READ_TIMEOUT_S", "10"))
     try:
         while True:
             try:
                 conn, _ = srv.accept()
             except socket.timeout:
                 break
-            with conn:
-                buf = b""
-                while not buf.endswith(b"\n"):
-                    c = conn.recv(1 << 16)
-                    if not c:
-                        break
-                    buf += c
-                try:
-                    msg = json.loads(buf)
-                    op = msg.get("op")
-                    if op == "ping":
-                        res = {"ok": True, **_info(eng)}
-                    elif op == "stop":
-                        conn.sendall(b'{"ok":true}\n')
-                        break
-                    else:
-                        res = eng.align_file(msg["path"])
-                except Exception as e:  # report, keep serving
-                    res = {"error": f"{type(e).__name__}: {e}"}
-                conn.sendall((json.dumps(res) + "\n").encode())
+            # One misbehaving or vanished client must never take the daemon down:
+            # a silent client hits the read timeout, an oversized one is refused,
+            # and a client that left before the reply (BrokenPipe/ConnectionReset)
+            # is logged and dropped.
+            stop = False
+            try:
+                with conn:
+                    conn.settimeout(read_timeout)
+                    buf = b""
+                    while not buf.endswith(b"\n"):
+                        c = conn.recv(1 << 16)
+                        if not c:
+                            break
+                        buf += c
+                        if len(buf) > MAX_REQUEST_BYTES:
+                            raise ValueError("request too large")
+                    if not buf.endswith(b"\n"):
+                        continue  # client closed without a full request
+                    try:
+                        msg = json.loads(buf)
+                        op = msg.get("op")
+                        if op == "ping":
+                            res = {"ok": True, **_info(eng)}
+                        elif op == "stop":
+                            stop = True
+                            res = {"ok": True}
+                        else:
+                            res = eng.align_file(msg["path"])
+                    except Exception as e:  # report, keep serving
+                        res = {"error": f"{type(e).__name__}: {e}"}
+                    conn.settimeout(read_timeout)
+                    conn.sendall((json.dumps(res) + "\n").encode())
+            except (OSError, ValueError) as e:  # BrokenPipe, reset, timeout, oversize
+                print(f"{time.strftime('%F %T')} dropped client: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+            if stop:
+                break
     finally:
         _cleanup(srv)
 
@@ -128,7 +170,8 @@ def _cleanup(srv) -> None:
 def _info(eng) -> dict:
     from pitch_align.engine import MODEL_ID, MODEL_REVISION
 
-    return {"model": MODEL_ID, "revision": MODEL_REVISION, "params": eng.n_params, "device": eng.device, "load_s": round(eng.load_s, 3)}
+    return {"model": MODEL_ID, "revision": MODEL_REVISION, "params": eng.n_params, "device": eng.device,
+            "load_s": round(eng.load_s, 3), "code": CODE_VERSION, "pid": os.getpid()}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -147,6 +190,19 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if cmd == "--stop":
         _request({"op": "stop"}, timeout=5)
+        return 0
+    if cmd == "--refresh":
+        # Restart only this tool's daemon, and only if it runs other code than
+        # what is installed. Waits for an in-flight request (the daemon is serial).
+        res = _request({"op": "ping"}, timeout=30)
+        if res and res.get("code") != CODE_VERSION:
+            _request({"op": "stop"}, timeout=30)
+            for _ in range(100):
+                if not os.path.exists(SOCK):
+                    break
+                time.sleep(0.1)
+            _spawn_daemon()
+            print(f"restarted daemon (was code={res.get('code')}, pid={res.get('pid')})", file=sys.stderr)
         return 0
     if cmd == "--info":
         res = _request({"op": "ping"}, timeout=5)
