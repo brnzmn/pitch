@@ -85,6 +85,8 @@ These are development recordings only: macOS `say` English (Samantha and Daniel 
 
 ## Strengths and real limits
 
+Independent testing after integration found that a raw Voice Reader window block gave the receiver the same sarcasm accuracy as dialogue text alone, 32/40. Supplying the wrong clip's windows also produced plausible answers. The released adapter uses bounded estimates, two sources for laughter and verified word anchors. Its general conversational advantage remains unproven. [Meaning benchmark](team/meaning-eval.md) · [Released adapter dialogue test](team/dialogue-qa.md)
+
 - **Strong:** audible laughter or laughing voice, overall energy and pace, frustrated versus neutral delivery in natural speech, and fast and bounded CPU-only runs that are bit-identical to upstream.
 - **Weak by design (upstream card):** sarcasm catches under half of sarcastic turns at 0.5. The shipped threshold marks about 2 % of random turns, mostly sincere. The sad cue is often wrong in conversation. Labels are LLM judgments, not human ratings. English only. Accuracy drops with noise, rooms, phone or low-bitrate audio. Very short turns can read high on laughter.
 - **Measured here:** laughter co-fires the sarcasm flag. A TTS voice carries little frustration even when the words do.

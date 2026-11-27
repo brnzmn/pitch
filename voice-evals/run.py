@@ -5,13 +5,14 @@ Usage: venv/bin/python -I voice-evals/run.py CACHE_DIR HOLDOUT.json CUES.json OU
 CONDITIONS: comma list of none,correct,shuffled (default all). Gold labels never enter the prompt.
 Only public dataset text and measured cue metadata leave the machine; no audio is sent.
 """
-import concurrent.futures as cf, hashlib, importlib.util, json, re, subprocess, sys, tempfile
+import concurrent.futures as cf, hashlib, importlib.util, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 import pyarrow.parquet as pq
 
 SUPPORT = Path.home() / "Library/Application Support/Pitch"
-sys.path.insert(0, str(SUPPORT / "runtime/plugin"))
-spec = importlib.util.spec_from_file_location("pitch", SUPPORT / "runtime/plugin/pitch.py")
+plugin = Path(os.environ.get("PITCH_EVAL_PLUGIN_DIR", SUPPORT / "runtime/plugin"))
+sys.path.insert(0, str(plugin))
+spec = importlib.util.spec_from_file_location("pitch", plugin / "pitch.py")
 pitch = importlib.util.module_from_spec(spec); spec.loader.exec_module(pitch)
 
 cache, holdout, cues = Path(sys.argv[1]), json.load(open(sys.argv[2])), json.load(open(sys.argv[3]))["cues"]

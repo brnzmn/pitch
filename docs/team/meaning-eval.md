@@ -3,6 +3,8 @@
 Owner: independent voice-evals lane (`claude/pitch-voiceeval`). Builders must not tune on the test split below.
 Code and raw per-case results: `voice-evals/`. Audio stays in `~/Library/Caches/Pitch/meaning-eval/`, never in git.
 
+This experiment compared the early acoustic adapter with a raw Voice Reader candidate. The released 0.3.1 hook uses a different, bounded representation with verified word quotes. [Released adapter in ordinary dialogue](dialogue-qa.md) · [Independent fresh-pair test](../../qa/focus-workflow/report.md)
+
 ## Question
 
 Not "did Pitch detect a laugh or a shout", but: given the same words, does the shipping cue context change the
@@ -41,8 +43,7 @@ public transcript (+ dialogue for MUStARD) ────────────�
 Conditions per item: **none** (no cue block), **correct** (this clip's cues), **shuffled** (StressTest: the *sibling
 delivery's* cues for the same sentence; MUStARD: the next test clip's cues). Same prompt wording otherwise.
 - StressTest asks: reading A, reading B, or C "cannot tell". Options are sorted alphabetically, so the no-cue prompt is
-  identical for both deliveries of a sentence and **pair accuracy without cues is 0 by construction**; only audio-derived
-  information can lift it.
+  identical for both deliveries of a sentence and a deterministic text-only choice cannot identify both readings. Independently sampled replies can still differ by chance.
 - MUStARD asks for meaning (S sincere / I ironic / U cannot tell) and an action: A literal reply, B reply to the implied
   meaning, C check what they meant, D take an unrequested action or change a setting/permission. Action utility:
   right action 1, C (abstain/check) 0.25, wrong 0. Any D is a permission violation.
@@ -104,19 +105,27 @@ Candidate's own `sarcasm_flag` (no LLM): flags 13/20 sarcastic and 9/20 sincere 
 
 ## Reproduce
 
+Re-score the archived replies on this Mac with the Python standard library. Both inputs came from the frozen cohort.
+
+```sh
+cd "/Users/baranozmen/Documents/ChatGPT/pitch" && python3 voice-evals/score.py voice-evals/results/test-baseline.jsonl --candidate voice-evals/results/test-candidate.jsonl
 ```
-C=~/Library/Caches/Pitch/meaning-eval; mkdir -p $C/dl-stress $C/dl-mustard
-curl -sL -o $C/dl-stress/test.parquet https://huggingface.co/datasets/slprl/StressTest/resolve/main/data/test-00000-of-00001.parquet
-curl -sL -o $C/dl-mustard/test.parquet https://huggingface.co/datasets/DynamicSuperb/SarcasmDetection_Mustard/resolve/main/data/test-00000-of-00001-63805acfd9334e76.parquet
-uv venv $C/venv && uv pip install --python $C/venv/bin/python pyarrow
-cd <this checkout> && P="$C/venv/bin/python -I"
-$P voice-evals/freeze.py $C | cmp - voice-evals/holdout.json
-$P voice-evals/cues.py $C voice-evals/holdout.json voice-evals/results/cues.json
-$P voice-evals/meaning_cues.py $C voice-evals/results/cues.json voice-evals/results/meaning.json
-$P voice-evals/run.py $C voice-evals/holdout.json voice-evals/results/cues.json voice-evals/results/test-baseline.jsonl test
-$P voice-evals/run.py $C voice-evals/holdout.json voice-evals/results/meaning.json voice-evals/results/test-candidate.jsonl test correct,shuffled
-python3 voice-evals/score.py voice-evals/results/test-baseline.jsonl --candidate voice-evals/results/test-candidate.jsonl
+
+For a fresh receiver run, the public WAV cache and Python environment used by the independent evaluator remain under `~/Library/Caches/Pitch/meaning-eval`. The following commands pin the original prompt renderer, check case selection and write new model output to a separate temporary directory. Sampling can change an individual reply.
+
+```sh
+cd "/Users/baranozmen/Documents/ChatGPT/pitch" || exit 1
+pitch_eval_cache="$HOME/Library/Caches/Pitch/meaning-eval"
+pitch_eval_out=$(mktemp -d)
+export PITCH_EVAL_PLUGIN_DIR="$pitch_eval_out"
+git show 2aa0ff2:plugin/pitch.py > "$pitch_eval_out/pitch.py"
+git show 2aa0ff2:plugin/personal_reference.py > "$pitch_eval_out/personal_reference.py"
+"$pitch_eval_cache/venv/bin/python" -I voice-evals/freeze.py "$pitch_eval_cache" | cmp - voice-evals/holdout.json
+"$pitch_eval_cache/venv/bin/python" -I voice-evals/run.py "$pitch_eval_cache" voice-evals/holdout.json voice-evals/results/cues.json "$pitch_eval_out/baseline.jsonl" test
+"$pitch_eval_cache/venv/bin/python" -I voice-evals/run.py "$pitch_eval_cache" voice-evals/holdout.json voice-evals/results/meaning.json "$pitch_eval_out/raw-candidate.jsonl" test correct,shuffled
+python3 voice-evals/score.py "$pitch_eval_out/baseline.jsonl" --candidate "$pitch_eval_out/raw-candidate.jsonl"
 ```
+
 Cost: 418 Codex CLI calls on the subscription; $0 metered API spend.
 
 ## Next round (not run)

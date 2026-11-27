@@ -10,8 +10,9 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 SUPPORT = Path.home() / "Library/Application Support/Pitch"
-sys.path.insert(0, str(SUPPORT / "runtime/plugin"))
-spec = importlib.util.spec_from_file_location("pitch", SUPPORT / "runtime/plugin/pitch.py")
+plugin = Path(os.environ.get("PITCH_EVAL_PLUGIN_DIR", SUPPORT / "runtime/plugin"))
+sys.path.insert(0, str(plugin))
+spec = importlib.util.spec_from_file_location("pitch", plugin / "pitch.py")
 pitch = importlib.util.module_from_spec(spec); spec.loader.exec_module(pitch)
 ANALYZER, ALIGNER, LAUGHER = (SUPPORT / "runtime/plugin/bin/pitch-analyze", SUPPORT / "align/bin/pitch-align",
                               SUPPORT / "laugh/bin/pitch-laugh")
