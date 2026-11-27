@@ -1,0 +1,1856 @@
+[
+  {
+    "key": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:8b3bd0ff-42a0-430d-b21a-2dfe7837565d",
+    "group": "29b63f2d-0db0-449c-8154-9e5c6722aaad",
+    "dataset": "StressTest",
+    "wav": "st-26",
+    "text": "He drove three hours to see this concert?",
+    "history": [],
+    "gold": "Focuses on the duration of the trip, since three hours is a very long time to drive.",
+    "other": "It is surprising that he went to see this specific concert (as he is not a big fan).",
+    "swapped": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:6ebe6ad9-69eb-47c0-b56d-9333da5b50cf",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.727,\"durationRatio\":1.66,\"end\":1.6,\"focusWord\":3,\"focusedText\":\"three\",\"kind\":\"emphasis\",\"levelDb\":6.2,\"recording\":1,\"semitones\":2.56,\"start\":1.26,\"words\":[3,3]},{\"confidence\":0.8,\"end\":1.56,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":1.34,\"words\":[3,3]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 1.34,
+            "end": 1.56,
+            "confidence": 0.8,
+            "words": [
+              3,
+              3
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 1.26,
+            "end": 1.6,
+            "confidence": 0.727,
+            "semitones": 2.56,
+            "levelDb": 6.2,
+            "durationRatio": 1.66,
+            "words": [
+              3,
+              3
+            ],
+            "focusWord": 3,
+            "recording": 1
+          }
+        ],
+        "donor": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:8b3bd0ff-42a0-430d-b21a-2dfe7837565d"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":2.22,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":2,\"words\":[3,3]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 2,
+            "end": 2.22,
+            "confidence": 0.8,
+            "words": [
+              3,
+              3
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:6ebe6ad9-69eb-47c0-b56d-9333da5b50cf"
+      }
+    }
+  },
+  {
+    "key": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:6ebe6ad9-69eb-47c0-b56d-9333da5b50cf",
+    "group": "29b63f2d-0db0-449c-8154-9e5c6722aaad",
+    "dataset": "StressTest",
+    "wav": "st-27",
+    "text": "He drove three hours to see this concert?",
+    "history": [],
+    "gold": "It is surprising that he went to see this specific concert (as he is not a big fan).",
+    "other": "Focuses on the duration of the trip, since three hours is a very long time to drive.",
+    "swapped": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:8b3bd0ff-42a0-430d-b21a-2dfe7837565d",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":2.22,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":2,\"words\":[3,3]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 2,
+            "end": 2.22,
+            "confidence": 0.8,
+            "words": [
+              3,
+              3
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:6ebe6ad9-69eb-47c0-b56d-9333da5b50cf"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.727,\"durationRatio\":1.66,\"end\":1.6,\"focusWord\":3,\"focusedText\":\"three\",\"kind\":\"emphasis\",\"levelDb\":6.2,\"recording\":1,\"semitones\":2.56,\"start\":1.26,\"words\":[3,3]},{\"confidence\":0.8,\"end\":1.56,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":1.34,\"words\":[3,3]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 1.34,
+            "end": 1.56,
+            "confidence": 0.8,
+            "words": [
+              3,
+              3
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 1.26,
+            "end": 1.6,
+            "confidence": 0.727,
+            "semitones": 2.56,
+            "levelDb": 6.2,
+            "durationRatio": 1.66,
+            "words": [
+              3,
+              3
+            ],
+            "focusWord": 3,
+            "recording": 1
+          }
+        ],
+        "donor": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:8b3bd0ff-42a0-430d-b21a-2dfe7837565d"
+      }
+    }
+  },
+  {
+    "key": "st:091e7d29-c696-4f22-b2be-c9ae2763fb15:b212962c-b4f0-49b8-b3f2-e41d310e4aba",
+    "group": "091e7d29-c696-4f22-b2be-c9ae2763fb15",
+    "dataset": "StressTest",
+    "wav": "st-202",
+    "text": "It's wild Marcus wants to become an astronaut.",
+    "history": [],
+    "gold": "Surprising that he, specifically, is aiming for that path as he is not qualified.",
+    "other": "Emphasizes the job choice itself, an astronaut, as Marcus afraid of heights.",
+    "swapped": "st:091e7d29-c696-4f22-b2be-c9ae2763fb15:69d97f21-2308-4f07-8696-f33cdd8067c1",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.773,\"durationRatio\":1.53,\"end\":2.26,\"focusWord\":3,\"focusedText\":\"Marcus\",\"kind\":\"emphasis\",\"levelDb\":7.15,\"recording\":1,\"semitones\":3.5,\"start\":1.76,\"words\":[3,3]}]",
+        "events": [
+          {
+            "kind": "emphasis",
+            "start": 1.76,
+            "end": 2.26,
+            "confidence": 0.773,
+            "semitones": 3.5,
+            "levelDb": 7.15,
+            "durationRatio": 1.53,
+            "words": [
+              3,
+              3
+            ],
+            "focusWord": 3,
+            "recording": 1
+          }
+        ],
+        "donor": "st:091e7d29-c696-4f22-b2be-c9ae2763fb15:b212962c-b4f0-49b8-b3f2-e41d310e4aba"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":3.95,\"kind\":\"voice_reading\",\"phraseEnding\":\"fall\",\"recording\":1,\"start\":0.99,\"syllablesPerSecond\":4.5}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.99,
+            "end": 3.95,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "fall",
+            "syllablesPerSecond": 4.5,
+            "recording": 1
+          }
+        ],
+        "donor": "st:091e7d29-c696-4f22-b2be-c9ae2763fb15:69d97f21-2308-4f07-8696-f33cdd8067c1"
+      }
+    }
+  },
+  {
+    "key": "st:091e7d29-c696-4f22-b2be-c9ae2763fb15:69d97f21-2308-4f07-8696-f33cdd8067c1",
+    "group": "091e7d29-c696-4f22-b2be-c9ae2763fb15",
+    "dataset": "StressTest",
+    "wav": "st-203",
+    "text": "It's wild Marcus wants to become an astronaut.",
+    "history": [],
+    "gold": "Emphasizes the job choice itself, an astronaut, as Marcus afraid of heights.",
+    "other": "Surprising that he, specifically, is aiming for that path as he is not qualified.",
+    "swapped": "st:091e7d29-c696-4f22-b2be-c9ae2763fb15:b212962c-b4f0-49b8-b3f2-e41d310e4aba",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":3.95,\"kind\":\"voice_reading\",\"phraseEnding\":\"fall\",\"recording\":1,\"start\":0.99,\"syllablesPerSecond\":4.5}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.99,
+            "end": 3.95,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "fall",
+            "syllablesPerSecond": 4.5,
+            "recording": 1
+          }
+        ],
+        "donor": "st:091e7d29-c696-4f22-b2be-c9ae2763fb15:69d97f21-2308-4f07-8696-f33cdd8067c1"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.773,\"durationRatio\":1.53,\"end\":2.26,\"focusWord\":3,\"focusedText\":\"Marcus\",\"kind\":\"emphasis\",\"levelDb\":7.15,\"recording\":1,\"semitones\":3.5,\"start\":1.76,\"words\":[3,3]}]",
+        "events": [
+          {
+            "kind": "emphasis",
+            "start": 1.76,
+            "end": 2.26,
+            "confidence": 0.773,
+            "semitones": 3.5,
+            "levelDb": 7.15,
+            "durationRatio": 1.53,
+            "words": [
+              3,
+              3
+            ],
+            "focusWord": 3,
+            "recording": 1
+          }
+        ],
+        "donor": "st:091e7d29-c696-4f22-b2be-c9ae2763fb15:b212962c-b4f0-49b8-b3f2-e41d310e4aba"
+      }
+    }
+  },
+  {
+    "key": "st:9680d2b0-c6c2-42be-ac97-daf1784089cb:426eeba0-8346-4354-a18a-2a85feeefd23",
+    "group": "9680d2b0-c6c2-42be-ac97-daf1784089cb",
+    "dataset": "StressTest",
+    "wav": "st-92",
+    "text": "She will teach him clay shooting?",
+    "history": [],
+    "gold": "Questioning her skills compared to his.",
+    "other": "Clay shooting is a surprising activity.",
+    "swapped": "st:9680d2b0-c6c2-42be-ac97-daf1784089cb:8077a519-15df-4c55-ae32-d7df04e2ff99",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":1.2,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":0.98,\"words\":[1,1]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 0.98,
+            "end": 1.2,
+            "confidence": 0.8,
+            "words": [
+              1,
+              1
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "st:9680d2b0-c6c2-42be-ac97-daf1784089cb:426eeba0-8346-4354-a18a-2a85feeefd23"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":2.16,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":1.88,\"words\":[5,5]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 1.88,
+            "end": 2.16,
+            "confidence": 0.8,
+            "words": [
+              5,
+              5
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "st:9680d2b0-c6c2-42be-ac97-daf1784089cb:8077a519-15df-4c55-ae32-d7df04e2ff99"
+      }
+    }
+  },
+  {
+    "key": "st:9680d2b0-c6c2-42be-ac97-daf1784089cb:8077a519-15df-4c55-ae32-d7df04e2ff99",
+    "group": "9680d2b0-c6c2-42be-ac97-daf1784089cb",
+    "dataset": "StressTest",
+    "wav": "st-93",
+    "text": "She will teach him clay shooting?",
+    "history": [],
+    "gold": "Clay shooting is a surprising activity.",
+    "other": "Questioning her skills compared to his.",
+    "swapped": "st:9680d2b0-c6c2-42be-ac97-daf1784089cb:426eeba0-8346-4354-a18a-2a85feeefd23",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":2.16,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":1.88,\"words\":[5,5]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 1.88,
+            "end": 2.16,
+            "confidence": 0.8,
+            "words": [
+              5,
+              5
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "st:9680d2b0-c6c2-42be-ac97-daf1784089cb:8077a519-15df-4c55-ae32-d7df04e2ff99"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":1.2,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":0.98,\"words\":[1,1]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 0.98,
+            "end": 1.2,
+            "confidence": 0.8,
+            "words": [
+              1,
+              1
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "st:9680d2b0-c6c2-42be-ac97-daf1784089cb:426eeba0-8346-4354-a18a-2a85feeefd23"
+      }
+    }
+  },
+  {
+    "key": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:90f00af3-395d-4a94-858d-37e252313600",
+    "group": "c93bebb5-af61-4234-a57d-5d7c382c1d1a",
+    "dataset": "StressTest",
+    "wav": "st-152",
+    "text": "She asked you to watch the kids?",
+    "history": [],
+    "gold": "Emphasizes who made the request (she, not someone else).",
+    "other": "Surprised that you specifically were chosen to babysit.",
+    "swapped": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:ebd80fb4-b6e1-46c0-a6a1-e1c73c26e157",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":2.43,\"kind\":\"voice_reading\",\"phraseEnding\":\"fall\",\"recording\":1,\"start\":0.47,\"syllablesPerSecond\":4.9,\"words\":[1,7]}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.47,
+            "end": 2.43,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "fall",
+            "syllablesPerSecond": 4.9,
+            "words": [
+              1,
+              7
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:90f00af3-395d-4a94-858d-37e252313600"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":2.93,\"kind\":\"voice_reading\",\"phraseEnding\":\"rise\",\"recording\":1,\"start\":0.69,\"syllablesPerSecond\":4.1,\"words\":[1,7]}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.69,
+            "end": 2.93,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "rise",
+            "syllablesPerSecond": 4.1,
+            "words": [
+              1,
+              7
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:ebd80fb4-b6e1-46c0-a6a1-e1c73c26e157"
+      }
+    }
+  },
+  {
+    "key": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:ebd80fb4-b6e1-46c0-a6a1-e1c73c26e157",
+    "group": "c93bebb5-af61-4234-a57d-5d7c382c1d1a",
+    "dataset": "StressTest",
+    "wav": "st-153",
+    "text": "She asked you to watch the kids?",
+    "history": [],
+    "gold": "Surprised that you specifically were chosen to babysit.",
+    "other": "Emphasizes who made the request (she, not someone else).",
+    "swapped": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:90f00af3-395d-4a94-858d-37e252313600",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":2.93,\"kind\":\"voice_reading\",\"phraseEnding\":\"rise\",\"recording\":1,\"start\":0.69,\"syllablesPerSecond\":4.1,\"words\":[1,7]}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.69,
+            "end": 2.93,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "rise",
+            "syllablesPerSecond": 4.1,
+            "words": [
+              1,
+              7
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:ebd80fb4-b6e1-46c0-a6a1-e1c73c26e157"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":2.43,\"kind\":\"voice_reading\",\"phraseEnding\":\"fall\",\"recording\":1,\"start\":0.47,\"syllablesPerSecond\":4.9,\"words\":[1,7]}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.47,
+            "end": 2.43,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "fall",
+            "syllablesPerSecond": 4.9,
+            "words": [
+              1,
+              7
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:90f00af3-395d-4a94-858d-37e252313600"
+      }
+    }
+  },
+  {
+    "key": "st:d591482f-a1ac-4502-acda-3c0111ee818b:0d1ffab1-a011-4272-8d4d-19796e1d9509",
+    "group": "d591482f-a1ac-4502-acda-3c0111ee818b",
+    "dataset": "StressTest",
+    "wav": "st-22",
+    "text": "Shocking that the kids are going to France this summer.",
+    "history": [],
+    "gold": "It is surprising that the kids are going (without supervision).",
+    "other": "France is a surprising destination.",
+    "swapped": "st:d591482f-a1ac-4502-acda-3c0111ee818b:55487f78-9418-44fb-be34-4defcdccc07d",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.684,\"durationRatio\":2.62,\"end\":2.1,\"focusWord\":4,\"focusedText\":\"kids\",\"kind\":\"emphasis\",\"levelDb\":1.5,\"recording\":1,\"semitones\":7.42,\"start\":1.72,\"words\":[4,4]}]",
+        "events": [
+          {
+            "kind": "emphasis",
+            "start": 1.72,
+            "end": 2.1,
+            "confidence": 0.684,
+            "semitones": 7.42,
+            "levelDb": 1.5,
+            "durationRatio": 2.62,
+            "words": [
+              4,
+              4
+            ],
+            "focusWord": 4,
+            "recording": 1
+          }
+        ],
+        "donor": "st:d591482f-a1ac-4502-acda-3c0111ee818b:0d1ffab1-a011-4272-8d4d-19796e1d9509"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.806,\"durationRatio\":3.17,\"end\":3.32,\"focusWord\":8,\"focusedText\":\"France\",\"kind\":\"emphasis\",\"levelDb\":5.23,\"recording\":1,\"semitones\":2.53,\"start\":2.86,\"words\":[8,8]}]",
+        "events": [
+          {
+            "kind": "emphasis",
+            "start": 2.86,
+            "end": 3.32,
+            "confidence": 0.806,
+            "semitones": 2.53,
+            "levelDb": 5.23,
+            "durationRatio": 3.17,
+            "words": [
+              8,
+              8
+            ],
+            "focusWord": 8,
+            "recording": 1
+          }
+        ],
+        "donor": "st:d591482f-a1ac-4502-acda-3c0111ee818b:55487f78-9418-44fb-be34-4defcdccc07d"
+      }
+    }
+  },
+  {
+    "key": "st:d591482f-a1ac-4502-acda-3c0111ee818b:55487f78-9418-44fb-be34-4defcdccc07d",
+    "group": "d591482f-a1ac-4502-acda-3c0111ee818b",
+    "dataset": "StressTest",
+    "wav": "st-23",
+    "text": "Shocking that the kids are going to France this summer.",
+    "history": [],
+    "gold": "France is a surprising destination.",
+    "other": "It is surprising that the kids are going (without supervision).",
+    "swapped": "st:d591482f-a1ac-4502-acda-3c0111ee818b:0d1ffab1-a011-4272-8d4d-19796e1d9509",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.806,\"durationRatio\":3.17,\"end\":3.32,\"focusWord\":8,\"focusedText\":\"France\",\"kind\":\"emphasis\",\"levelDb\":5.23,\"recording\":1,\"semitones\":2.53,\"start\":2.86,\"words\":[8,8]}]",
+        "events": [
+          {
+            "kind": "emphasis",
+            "start": 2.86,
+            "end": 3.32,
+            "confidence": 0.806,
+            "semitones": 2.53,
+            "levelDb": 5.23,
+            "durationRatio": 3.17,
+            "words": [
+              8,
+              8
+            ],
+            "focusWord": 8,
+            "recording": 1
+          }
+        ],
+        "donor": "st:d591482f-a1ac-4502-acda-3c0111ee818b:55487f78-9418-44fb-be34-4defcdccc07d"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.684,\"durationRatio\":2.62,\"end\":2.1,\"focusWord\":4,\"focusedText\":\"kids\",\"kind\":\"emphasis\",\"levelDb\":1.5,\"recording\":1,\"semitones\":7.42,\"start\":1.72,\"words\":[4,4]}]",
+        "events": [
+          {
+            "kind": "emphasis",
+            "start": 1.72,
+            "end": 2.1,
+            "confidence": 0.684,
+            "semitones": 7.42,
+            "levelDb": 1.5,
+            "durationRatio": 2.62,
+            "words": [
+              4,
+              4
+            ],
+            "focusWord": 4,
+            "recording": 1
+          }
+        ],
+        "donor": "st:d591482f-a1ac-4502-acda-3c0111ee818b:0d1ffab1-a011-4272-8d4d-19796e1d9509"
+      }
+    }
+  },
+  {
+    "key": "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:b3f86d87-82cb-4c95-a3a9-01d4938aa244",
+    "group": "8333d258-5117-4b34-8c4e-2adfc1b094f0",
+    "dataset": "StressTest",
+    "wav": "st-71",
+    "text": "She works in mobile development.",
+    "history": [],
+    "gold": "She doesn't work on desktop or web applications.",
+    "other": "She doesn't work on design, or other aspects of mobile technology.",
+    "swapped": "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:75af663b-b90a-4795-b32d-04544c9df38a",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":0.9,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":0.68,\"words\":[2,2]},{\"confidence\":0.657,\"durationRatio\":1.75,\"end\":1.04,\"focusWord\":2,\"focusedText\":\"works\",\"kind\":\"emphasis\",\"levelDb\":4.9,\"recording\":1,\"semitones\":4.44,\"start\":0.76,\"words\":[2,2]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 0.68,
+            "end": 0.9,
+            "confidence": 0.8,
+            "words": [
+              2,
+              2
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 0.76,
+            "end": 1.04,
+            "confidence": 0.657,
+            "semitones": 4.44,
+            "levelDb": 4.9,
+            "durationRatio": 1.75,
+            "words": [
+              2,
+              2
+            ],
+            "focusWord": 2,
+            "recording": 1
+          }
+        ],
+        "donor": "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:b3f86d87-82cb-4c95-a3a9-01d4938aa244"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":1.14,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":0.92,\"words\":[2,2]},{\"confidence\":0.644,\"durationRatio\":2.37,\"end\":1.26,\"focusWord\":2,\"focusedText\":\"works\",\"kind\":\"emphasis\",\"levelDb\":6.7,\"recording\":1,\"semitones\":1.37,\"start\":0.96,\"words\":[2,2]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 0.92,
+            "end": 1.14,
+            "confidence": 0.8,
+            "words": [
+              2,
+              2
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 0.96,
+            "end": 1.26,
+            "confidence": 0.644,
+            "semitones": 1.37,
+            "levelDb": 6.7,
+            "durationRatio": 2.37,
+            "words": [
+              2,
+              2
+            ],
+            "focusWord": 2,
+            "recording": 1
+          }
+        ],
+        "donor": "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:75af663b-b90a-4795-b32d-04544c9df38a"
+      }
+    }
+  },
+  {
+    "key": "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:75af663b-b90a-4795-b32d-04544c9df38a",
+    "group": "8333d258-5117-4b34-8c4e-2adfc1b094f0",
+    "dataset": "StressTest",
+    "wav": "st-72",
+    "text": "She works in mobile development.",
+    "history": [],
+    "gold": "She doesn't work on design, or other aspects of mobile technology.",
+    "other": "She doesn't work on desktop or web applications.",
+    "swapped": "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:b3f86d87-82cb-4c95-a3a9-01d4938aa244",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":1.14,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":0.92,\"words\":[2,2]},{\"confidence\":0.644,\"durationRatio\":2.37,\"end\":1.26,\"focusWord\":2,\"focusedText\":\"works\",\"kind\":\"emphasis\",\"levelDb\":6.7,\"recording\":1,\"semitones\":1.37,\"start\":0.96,\"words\":[2,2]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 0.92,
+            "end": 1.14,
+            "confidence": 0.8,
+            "words": [
+              2,
+              2
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 0.96,
+            "end": 1.26,
+            "confidence": 0.644,
+            "semitones": 1.37,
+            "levelDb": 6.7,
+            "durationRatio": 2.37,
+            "words": [
+              2,
+              2
+            ],
+            "focusWord": 2,
+            "recording": 1
+          }
+        ],
+        "donor": "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:75af663b-b90a-4795-b32d-04544c9df38a"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":0.9,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":0.68,\"words\":[2,2]},{\"confidence\":0.657,\"durationRatio\":1.75,\"end\":1.04,\"focusWord\":2,\"focusedText\":\"works\",\"kind\":\"emphasis\",\"levelDb\":4.9,\"recording\":1,\"semitones\":4.44,\"start\":0.76,\"words\":[2,2]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 0.68,
+            "end": 0.9,
+            "confidence": 0.8,
+            "words": [
+              2,
+              2
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 0.76,
+            "end": 1.04,
+            "confidence": 0.657,
+            "semitones": 4.44,
+            "levelDb": 4.9,
+            "durationRatio": 1.75,
+            "words": [
+              2,
+              2
+            ],
+            "focusWord": 2,
+            "recording": 1
+          }
+        ],
+        "donor": "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:b3f86d87-82cb-4c95-a3a9-01d4938aa244"
+      }
+    }
+  },
+  {
+    "key": "st:a089aa08-eab5-4413-b6b2-31bfaab19900:da7047e1-865f-41b4-bc48-30ac93a8d122",
+    "group": "a089aa08-eab5-4413-b6b2-31bfaab19900",
+    "dataset": "StressTest",
+    "wav": "st-204",
+    "text": "Are they letting Sarah lead the big presentation tomorrow?",
+    "history": [],
+    "gold": "Surprising that they made \"Sarah\" the presenter (maybe she's not their first choice).",
+    "other": "Expected something smaller, yet she's presenting something major.",
+    "swapped": "st:a089aa08-eab5-4413-b6b2-31bfaab19900:3b69440e-7015-4b3b-9ec2-58dad7487fa2",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":4.45,\"kind\":\"voice_reading\",\"phraseEnding\":\"rise\",\"recording\":1,\"start\":0.97,\"syllablesPerSecond\":4.3},{\"confidence\":0.688,\"durationRatio\":1.19,\"end\":2.34,\"focusWord\":4,\"focusedText\":\"Sarah\",\"kind\":\"emphasis\",\"levelDb\":3.7,\"recording\":1,\"semitones\":5.57,\"start\":2.02,\"words\":[4,4]}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.97,
+            "end": 4.45,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "rise",
+            "syllablesPerSecond": 4.3,
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 2.02,
+            "end": 2.34,
+            "confidence": 0.688,
+            "semitones": 5.57,
+            "levelDb": 3.7,
+            "durationRatio": 1.19,
+            "words": [
+              4,
+              4
+            ],
+            "focusWord": 4,
+            "recording": 1
+          }
+        ],
+        "donor": "st:a089aa08-eab5-4413-b6b2-31bfaab19900:da7047e1-865f-41b4-bc48-30ac93a8d122"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":1.14,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":0.86,\"words\":[3,3]},{\"confidence\":0.629,\"durationRatio\":1.54,\"end\":2.46,\"focusWord\":7,\"focusedText\":\"big\",\"kind\":\"emphasis\",\"levelDb\":3.7,\"recording\":1,\"semitones\":1.73,\"start\":2.26,\"words\":[7,7]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 0.86,
+            "end": 1.14,
+            "confidence": 0.8,
+            "words": [
+              3,
+              3
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 2.26,
+            "end": 2.46,
+            "confidence": 0.629,
+            "semitones": 1.73,
+            "levelDb": 3.7,
+            "durationRatio": 1.54,
+            "words": [
+              7,
+              7
+            ],
+            "focusWord": 7,
+            "recording": 1
+          }
+        ],
+        "donor": "st:a089aa08-eab5-4413-b6b2-31bfaab19900:3b69440e-7015-4b3b-9ec2-58dad7487fa2"
+      }
+    }
+  },
+  {
+    "key": "st:a089aa08-eab5-4413-b6b2-31bfaab19900:3b69440e-7015-4b3b-9ec2-58dad7487fa2",
+    "group": "a089aa08-eab5-4413-b6b2-31bfaab19900",
+    "dataset": "StressTest",
+    "wav": "st-205",
+    "text": "Are they letting Sarah lead the big presentation tomorrow?",
+    "history": [],
+    "gold": "Expected something smaller, yet she's presenting something major.",
+    "other": "Surprising that they made \"Sarah\" the presenter (maybe she's not their first choice).",
+    "swapped": "st:a089aa08-eab5-4413-b6b2-31bfaab19900:da7047e1-865f-41b4-bc48-30ac93a8d122",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.8,\"end\":1.14,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":0.86,\"words\":[3,3]},{\"confidence\":0.629,\"durationRatio\":1.54,\"end\":2.46,\"focusWord\":7,\"focusedText\":\"big\",\"kind\":\"emphasis\",\"levelDb\":3.7,\"recording\":1,\"semitones\":1.73,\"start\":2.26,\"words\":[7,7]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 0.86,
+            "end": 1.14,
+            "confidence": 0.8,
+            "words": [
+              3,
+              3
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 2.26,
+            "end": 2.46,
+            "confidence": 0.629,
+            "semitones": 1.73,
+            "levelDb": 3.7,
+            "durationRatio": 1.54,
+            "words": [
+              7,
+              7
+            ],
+            "focusWord": 7,
+            "recording": 1
+          }
+        ],
+        "donor": "st:a089aa08-eab5-4413-b6b2-31bfaab19900:3b69440e-7015-4b3b-9ec2-58dad7487fa2"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":4.45,\"kind\":\"voice_reading\",\"phraseEnding\":\"rise\",\"recording\":1,\"start\":0.97,\"syllablesPerSecond\":4.3},{\"confidence\":0.688,\"durationRatio\":1.19,\"end\":2.34,\"focusWord\":4,\"focusedText\":\"Sarah\",\"kind\":\"emphasis\",\"levelDb\":3.7,\"recording\":1,\"semitones\":5.57,\"start\":2.02,\"words\":[4,4]}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.97,
+            "end": 4.45,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "rise",
+            "syllablesPerSecond": 4.3,
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 2.02,
+            "end": 2.34,
+            "confidence": 0.688,
+            "semitones": 5.57,
+            "levelDb": 3.7,
+            "durationRatio": 1.19,
+            "words": [
+              4,
+              4
+            ],
+            "focusWord": 4,
+            "recording": 1
+          }
+        ],
+        "donor": "st:a089aa08-eab5-4413-b6b2-31bfaab19900:da7047e1-865f-41b4-bc48-30ac93a8d122"
+      }
+    }
+  },
+  {
+    "key": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:e17241bb-511d-4f19-8bad-dadda201243f",
+    "group": "5914a226-69c2-4b38-ad3f-0ec956ac7d26",
+    "dataset": "StressTest",
+    "wav": "st-59",
+    "text": "Her expertise is computer programming.",
+    "history": [],
+    "gold": "She probably won't be able to program other stuff (like your smart fridge).",
+    "other": "She might not be able to help with other computer issues (an app doesn't open).",
+    "swapped": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:cea168e8-fb1c-4d22-a842-251e92379a06",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":3.63,\"kind\":\"voice_reading\",\"phraseEnding\":\"rise\",\"recording\":1,\"start\":0.55,\"syllablesPerSecond\":4.0},{\"confidence\":0.634,\"durationRatio\":1.22,\"end\":2.58,\"focusWord\":4,\"focusedText\":\"computer\",\"kind\":\"emphasis\",\"levelDb\":6.25,\"recording\":1,\"semitones\":5.23,\"start\":1.92,\"words\":[4,4]}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.55,
+            "end": 3.63,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "rise",
+            "syllablesPerSecond": 4.0,
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 1.92,
+            "end": 2.58,
+            "confidence": 0.634,
+            "semitones": 5.23,
+            "levelDb": 6.25,
+            "durationRatio": 1.22,
+            "words": [
+              4,
+              4
+            ],
+            "focusWord": 4,
+            "recording": 1
+          }
+        ],
+        "donor": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:e17241bb-511d-4f19-8bad-dadda201243f"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":3.51,\"kind\":\"voice_reading\",\"phraseEnding\":\"fall\",\"recording\":1,\"start\":0.71,\"syllablesPerSecond\":4.5}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.71,
+            "end": 3.51,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "fall",
+            "syllablesPerSecond": 4.5,
+            "recording": 1
+          }
+        ],
+        "donor": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:cea168e8-fb1c-4d22-a842-251e92379a06"
+      }
+    }
+  },
+  {
+    "key": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:cea168e8-fb1c-4d22-a842-251e92379a06",
+    "group": "5914a226-69c2-4b38-ad3f-0ec956ac7d26",
+    "dataset": "StressTest",
+    "wav": "st-60",
+    "text": "Her expertise is computer programming.",
+    "history": [],
+    "gold": "She might not be able to help with other computer issues (an app doesn't open).",
+    "other": "She probably won't be able to program other stuff (like your smart fridge).",
+    "swapped": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:e17241bb-511d-4f19-8bad-dadda201243f",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":3.51,\"kind\":\"voice_reading\",\"phraseEnding\":\"fall\",\"recording\":1,\"start\":0.71,\"syllablesPerSecond\":4.5}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.71,
+            "end": 3.51,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "fall",
+            "syllablesPerSecond": 4.5,
+            "recording": 1
+          }
+        ],
+        "donor": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:cea168e8-fb1c-4d22-a842-251e92379a06"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":3.63,\"kind\":\"voice_reading\",\"phraseEnding\":\"rise\",\"recording\":1,\"start\":0.55,\"syllablesPerSecond\":4.0},{\"confidence\":0.634,\"durationRatio\":1.22,\"end\":2.58,\"focusWord\":4,\"focusedText\":\"computer\",\"kind\":\"emphasis\",\"levelDb\":6.25,\"recording\":1,\"semitones\":5.23,\"start\":1.92,\"words\":[4,4]}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.55,
+            "end": 3.63,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "rise",
+            "syllablesPerSecond": 4.0,
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 1.92,
+            "end": 2.58,
+            "confidence": 0.634,
+            "semitones": 5.23,
+            "levelDb": 6.25,
+            "durationRatio": 1.22,
+            "words": [
+              4,
+              4
+            ],
+            "focusWord": 4,
+            "recording": 1
+          }
+        ],
+        "donor": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:e17241bb-511d-4f19-8bad-dadda201243f"
+      }
+    }
+  },
+  {
+    "key": "mu:1_6211.wav",
+    "group": "1_6211.wav",
+    "dataset": "MUStARD",
+    "swapped": "mu:2_124.wav",
+    "wav": "mu-1_6211",
+    "text": "No. You mean this was all a ruse? Oh, how could I be so stu...",
+    "speaker": "SHELDON",
+    "history": [
+      {
+        "speaker": "SHELDON",
+        "line": "Oh, no! I can't!"
+      },
+      {
+        "speaker": "BERNADETTE",
+        "line": "Hurry! \nWe're running out of time!"
+      },
+      {
+        "speaker": "SHELDON",
+        "line": "- Okay."
+      },
+      {
+        "speaker": "BERNADETTE",
+        "line": "Just do it!"
+      },
+      {
+        "speaker": "SHELDON",
+        "line": "Oh, God!\nOne... two...\nthree!"
+      },
+      {
+        "speaker": "HOWARD",
+        "line": "Trick or treat, bubbeleh."
+      },
+      {
+        "speaker": "SHELDON",
+        "line": "What?\n(laughing)"
+      }
+    ],
+    "gold": "sincere",
+    "other": "sarcastic",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":1.0,\"deliveryTone\":\"frustrated\",\"end\":6.02,\"kind\":\"voice_reading\",\"recording\":1,\"start\":0.0,\"syllablesPerSecond\":4.5},{\"beforeText\":\"You\",\"beforeWord\":2,\"confidence\":0.781,\"end\":1.5,\"kind\":\"laughter\",\"recording\":1,\"start\":0.25,\"words\":[1,4]},{\"afterText\":\"ruse\",\"afterWord\":8,\"confidence\":0.692,\"end\":3.75,\"kind\":\"laughter\",\"recording\":1,\"start\":2.5}]",
+        "events": [
+          {
+            "kind": "laughter",
+            "start": 0.25,
+            "end": 1.5,
+            "confidence": 0.781,
+            "beforeWord": 2,
+            "words": [
+              1,
+              4
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "laughter",
+            "start": 2.5,
+            "end": 3.75,
+            "confidence": 0.692,
+            "afterWord": 8,
+            "recording": 1
+          },
+          {
+            "kind": "voice_reading",
+            "start": 0.0,
+            "end": 6.02,
+            "confidence": 1.0,
+            "deliveryTone": "frustrated",
+            "syllablesPerSecond": 4.5,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:1_6211.wav"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":1.0,\"deliveryTone\":\"frustrated\",\"end\":5.02,\"kind\":\"voice_reading\",\"phraseEnding\":\"rise\",\"recording\":1,\"start\":0.0,\"syllablesPerSecond\":4.0},{\"afterText\":\"far\",\"afterWord\":13,\"confidence\":0.984,\"end\":5,\"kind\":\"laughter\",\"recording\":1,\"start\":2.75,\"words\":[12,13]}]",
+        "events": [
+          {
+            "kind": "laughter",
+            "start": 2.75,
+            "end": 5,
+            "confidence": 0.984,
+            "afterWord": 13,
+            "words": [
+              12,
+              13
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "voice_reading",
+            "start": 0.0,
+            "end": 5.02,
+            "confidence": 1.0,
+            "deliveryTone": "frustrated",
+            "phraseEnding": "rise",
+            "syllablesPerSecond": 4.0,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:2_124.wav"
+      }
+    }
+  },
+  {
+    "key": "mu:2_198.wav",
+    "group": "2_198.wav",
+    "dataset": "MUStARD",
+    "swapped": "mu:2_294.wav",
+    "wav": "mu-2_198",
+    "text": "Yeah, she's fired.",
+    "speaker": "ROSS",
+    "history": [
+      {
+        "speaker": "PHOEBE",
+        "line": "Was it my work? Were they mad? Was it Jack? Did he yell?!"
+      },
+      {
+        "speaker": "ROSS",
+        "line": "J-j-just relax, nobody yelled. Jack just was calling to make sure that you were feeling better."
+      },
+      {
+        "speaker": "PHOEBE",
+        "line": "Thank God."
+      }
+    ],
+    "gold": "sincere",
+    "other": "sarcastic",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "",
+        "events": [],
+        "donor": "mu:2_198.wav"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.928,\"end\":3.5,\"kind\":\"laughter\",\"recording\":1,\"start\":1.75}]",
+        "events": [
+          {
+            "kind": "laughter",
+            "start": 1.75,
+            "end": 3.5,
+            "confidence": 0.928,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:2_294.wav"
+      }
+    }
+  },
+  {
+    "key": "mu:2_454.wav",
+    "group": "2_454.wav",
+    "dataset": "MUStARD",
+    "swapped": "mu:1_276.wav",
+    "wav": "mu-2_454",
+    "text": "Ross umm, there's something that I've got to tell you, there's-there's someone else.",
+    "speaker": "PERSON",
+    "history": [
+      {
+        "speaker": "PERSON",
+        "line": "It was dreadful. I felt terrible about how I acted when you said those wonderful things."
+      },
+      {
+        "speaker": "ROSS",
+        "line": "No, no, that-that, that's all right. Umm, I'm just glad you called."
+      }
+    ],
+    "gold": "sincere",
+    "other": "sarcastic",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. measured_delivery compares acoustic takes of a repeated word. Count only verified times. semitones and levelDb are relative to siblings, moveSemitones describes pitch change, durationRatio is relative length, and textTakes can include unmatched words. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":3.49,\"kind\":\"voice_reading\",\"phraseEnding\":\"fall\",\"recording\":1,\"start\":0.0,\"syllablesPerSecond\":4.6},{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":7.41,\"kind\":\"voice_reading\",\"phraseEnding\":\"fall\",\"recording\":1,\"start\":4.21,\"syllablesPerSecond\":4.7,\"words\":[11,14]},{\"confidence\":0.7,\"durationRatio\":1.1,\"durationS\":0.22,\"end\":6.06,\"kind\":\"measured_delivery\",\"levelDb\":2.3,\"moveSemitones\":10.67,\"rangeSemitones\":12.43,\"recording\":1,\"semitones\":0.97,\"start\":5.84,\"take\":1,\"takes\":2,\"textTakes\":3,\"words\":[11,11]},{\"confidence\":0.7,\"durationRatio\":0.91,\"durationS\":0.2,\"end\":6.5,\"kind\":\"measured_delivery\",\"levelDb\":-2.3,\"moveSemitones\":-1.11,\"rangeSemitones\":1.11,\"recording\":1,\"semitones\":-0.97,\"start\":6.3,\"take\":2,\"takes\":2,\"textTakes\":3,\"words\":[12,12]}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.0,
+            "end": 3.49,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "fall",
+            "syllablesPerSecond": 4.6,
+            "recording": 1
+          },
+          {
+            "kind": "voice_reading",
+            "start": 4.21,
+            "end": 7.41,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "fall",
+            "syllablesPerSecond": 4.7,
+            "words": [
+              11,
+              14
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "measured_delivery",
+            "start": 5.84,
+            "end": 6.06,
+            "confidence": 0.7,
+            "take": 1,
+            "takes": 2,
+            "textTakes": 3,
+            "semitones": 0.97,
+            "rangeSemitones": 12.43,
+            "moveSemitones": 10.67,
+            "levelDb": 2.3,
+            "durationS": 0.22,
+            "durationRatio": 1.1,
+            "words": [
+              11,
+              11
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "measured_delivery",
+            "start": 6.3,
+            "end": 6.5,
+            "confidence": 0.7,
+            "take": 2,
+            "takes": 2,
+            "textTakes": 3,
+            "semitones": -0.97,
+            "rangeSemitones": 1.11,
+            "moveSemitones": -1.11,
+            "levelDb": -2.3,
+            "durationS": 0.2,
+            "durationRatio": 0.91,
+            "words": [
+              12,
+              12
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "mu:2_454.wav"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.73,\"deliveryTone\":\"frustrated\",\"end\":8.0,\"kind\":\"voice_reading\",\"recording\":1,\"start\":0.0,\"syllablesPerSecond\":4.0},{\"afterText\":\"enough\",\"afterWord\":21,\"confidence\":0.842,\"end\":8,\"kind\":\"laughter\",\"recording\":1,\"start\":6.25,\"words\":[19,21]}]",
+        "events": [
+          {
+            "kind": "laughter",
+            "start": 6.25,
+            "end": 8,
+            "confidence": 0.842,
+            "afterWord": 21,
+            "words": [
+              19,
+              21
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "voice_reading",
+            "start": 0.0,
+            "end": 8.0,
+            "confidence": 0.73,
+            "deliveryTone": "frustrated",
+            "syllablesPerSecond": 4.0,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:1_276.wav"
+      }
+    }
+  },
+  {
+    "key": "mu:2_574.wav",
+    "group": "2_574.wav",
+    "dataset": "MUStARD",
+    "swapped": "mu:1_6370.wav",
+    "wav": "mu-2_574",
+    "text": "You can't do anything.",
+    "speaker": "JOEY",
+    "history": [
+      {
+        "speaker": "CHANDLER",
+        "line": "Pickin up wedding dresses. Wapah."
+      },
+      {
+        "speaker": "ROSS",
+        "line": "Whats wapah"
+      },
+      {
+        "speaker": "CHANDLER",
+        "line": "You now, whipped. Wapah"
+      },
+      {
+        "speaker": "JOEY",
+        "line": "That's not whipped"
+      },
+      {
+        "speaker": "CHANDLER",
+        "line": "That's what I did, wapah."
+      }
+    ],
+    "gold": "sincere",
+    "other": "sarcastic",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.868,\"end\":1.25,\"kind\":\"laughter\",\"recording\":1,\"start\":0},{\"confidence\":0.99,\"deliveryTone\":\"frustrated\",\"end\":4.27,\"kind\":\"voice_reading\",\"recording\":1,\"start\":0.0,\"syllablesPerSecond\":3.8},{\"afterText\":\"anything\",\"afterWord\":4,\"confidence\":0.89,\"end\":4.27,\"kind\":\"laughter\",\"recording\":1,\"start\":2.5,\"words\":[4,4]}]",
+        "events": [
+          {
+            "kind": "laughter",
+            "start": 0,
+            "end": 1.25,
+            "confidence": 0.868,
+            "recording": 1
+          },
+          {
+            "kind": "laughter",
+            "start": 2.5,
+            "end": 4.27,
+            "confidence": 0.89,
+            "afterWord": 4,
+            "words": [
+              4,
+              4
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "voice_reading",
+            "start": 0.0,
+            "end": 4.27,
+            "confidence": 0.99,
+            "deliveryTone": "frustrated",
+            "syllablesPerSecond": 3.8,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:2_574.wav"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.638,\"durationRatio\":2.2,\"end\":1.44,\"focusWord\":3,\"focusedText\":\"course\",\"kind\":\"emphasis\",\"levelDb\":3.75,\"recording\":1,\"semitones\":5.36,\"start\":1.22,\"words\":[3,3]},{\"betweenWords\":[14,16],\"confidence\":0.8,\"end\":5.4,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":5.12},{\"confidence\":0.8,\"end\":7.8,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":7.52,\"words\":[23,23]},{\"afterText\":\"toes\",\"afterWord\":23,\"confidence\":0.766,\"end\":9,\"kind\":\"laughter\",\"recording\":1,\"start\":7.75,\"words\":[23,23]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 5.12,
+            "end": 5.4,
+            "confidence": 0.8,
+            "betweenWords": [
+              14,
+              16
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "rising_pitch",
+            "start": 7.52,
+            "end": 7.8,
+            "confidence": 0.8,
+            "words": [
+              23,
+              23
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "laughter",
+            "start": 7.75,
+            "end": 9,
+            "confidence": 0.766,
+            "afterWord": 23,
+            "words": [
+              23,
+              23
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 1.22,
+            "end": 1.44,
+            "confidence": 0.638,
+            "semitones": 5.36,
+            "levelDb": 3.75,
+            "durationRatio": 2.2,
+            "words": [
+              3,
+              3
+            ],
+            "focusWord": 3,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:1_6370.wav"
+      }
+    }
+  },
+  {
+    "key": "mu:2_124.wav",
+    "group": "2_124.wav",
+    "dataset": "MUStARD",
+    "swapped": "mu:1_6211.wav",
+    "wav": "mu-2_124",
+    "text": "I am so confused as to what we have been doing so far.",
+    "speaker": "CHANDLER",
+    "history": [
+      {
+        "speaker": "ROSS",
+        "line": "Thirty seconds all the questions we can answer"
+      },
+      {
+        "speaker": "MONICA",
+        "line": "You guys are dead, I am so good in lightning rounds."
+      },
+      {
+        "speaker": "CHANDLER",
+        "line": "I majored in lightning rounds, alright! We are gonna destroy you!"
+      },
+      {
+        "speaker": "MONICA",
+        "line": "Wanna bet?"
+      }
+    ],
+    "gold": "sarcastic",
+    "other": "sincere",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":1.0,\"deliveryTone\":\"frustrated\",\"end\":5.02,\"kind\":\"voice_reading\",\"phraseEnding\":\"rise\",\"recording\":1,\"start\":0.0,\"syllablesPerSecond\":4.0},{\"afterText\":\"far\",\"afterWord\":13,\"confidence\":0.984,\"end\":5,\"kind\":\"laughter\",\"recording\":1,\"start\":2.75,\"words\":[12,13]}]",
+        "events": [
+          {
+            "kind": "laughter",
+            "start": 2.75,
+            "end": 5,
+            "confidence": 0.984,
+            "afterWord": 13,
+            "words": [
+              12,
+              13
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "voice_reading",
+            "start": 0.0,
+            "end": 5.02,
+            "confidence": 1.0,
+            "deliveryTone": "frustrated",
+            "phraseEnding": "rise",
+            "syllablesPerSecond": 4.0,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:2_124.wav"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":1.0,\"deliveryTone\":\"frustrated\",\"end\":6.02,\"kind\":\"voice_reading\",\"recording\":1,\"start\":0.0,\"syllablesPerSecond\":4.5},{\"beforeText\":\"You\",\"beforeWord\":2,\"confidence\":0.781,\"end\":1.5,\"kind\":\"laughter\",\"recording\":1,\"start\":0.25,\"words\":[1,4]},{\"afterText\":\"ruse\",\"afterWord\":8,\"confidence\":0.692,\"end\":3.75,\"kind\":\"laughter\",\"recording\":1,\"start\":2.5}]",
+        "events": [
+          {
+            "kind": "laughter",
+            "start": 0.25,
+            "end": 1.5,
+            "confidence": 0.781,
+            "beforeWord": 2,
+            "words": [
+              1,
+              4
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "laughter",
+            "start": 2.5,
+            "end": 3.75,
+            "confidence": 0.692,
+            "afterWord": 8,
+            "recording": 1
+          },
+          {
+            "kind": "voice_reading",
+            "start": 0.0,
+            "end": 6.02,
+            "confidence": 1.0,
+            "deliveryTone": "frustrated",
+            "syllablesPerSecond": 4.5,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:1_6211.wav"
+      }
+    }
+  },
+  {
+    "key": "mu:2_294.wav",
+    "group": "2_294.wav",
+    "dataset": "MUStARD",
+    "swapped": "mu:2_198.wav",
+    "wav": "mu-2_294",
+    "text": "Oh, um, I don't care!",
+    "speaker": "CHANDLER",
+    "history": [
+      {
+        "speaker": "JOEY",
+        "line": "How do I look?"
+      }
+    ],
+    "gold": "sarcastic",
+    "other": "sincere",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.928,\"end\":3.5,\"kind\":\"laughter\",\"recording\":1,\"start\":1.75}]",
+        "events": [
+          {
+            "kind": "laughter",
+            "start": 1.75,
+            "end": 3.5,
+            "confidence": 0.928,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:2_294.wav"
+      },
+      "swapped": {
+        "context": "",
+        "events": [],
+        "donor": "mu:2_198.wav"
+      }
+    }
+  },
+  {
+    "key": "mu:1_276.wav",
+    "group": "1_276.wav",
+    "dataset": "MUStARD",
+    "swapped": "mu:2_454.wav",
+    "wav": "mu-1_276",
+    "text": "Yeah, my parents felt that naming me Leonard and putting me in Advanced Placement classes wasn't getting me beaten up enough.",
+    "speaker": "LEONARD",
+    "history": [
+      {
+        "speaker": "PERSON",
+        "line": "He switched over to high-energy radiation research, had a little mishap, and now the other guys are uncomfortable sitting next to him."
+      },
+      {
+        "speaker": "PERSON",
+        "line": "You're in?"
+      },
+      {
+        "speaker": "LEONARD",
+        "line": "Yeah, sure, why not?"
+      },
+      {
+        "speaker": "PERSON",
+        "line": "Great, we rehearse on Tuesdays at your place."
+      },
+      {
+        "speaker": "LEONARD",
+        "line": "Why at my place?"
+      },
+      {
+        "speaker": "PERSON",
+        "line": "Department of Energy said our regular space is kind of a hot zone."
+      },
+      {
+        "speaker": "PERSON",
+        "line": "Nice meeting you."
+      },
+      {
+        "speaker": "PENNY",
+        "line": "Yeah, you, too.\nLeonard, I didn't know you played the cello."
+      }
+    ],
+    "gold": "sarcastic",
+    "other": "sincere",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.73,\"deliveryTone\":\"frustrated\",\"end\":8.0,\"kind\":\"voice_reading\",\"recording\":1,\"start\":0.0,\"syllablesPerSecond\":4.0},{\"afterText\":\"enough\",\"afterWord\":21,\"confidence\":0.842,\"end\":8,\"kind\":\"laughter\",\"recording\":1,\"start\":6.25,\"words\":[19,21]}]",
+        "events": [
+          {
+            "kind": "laughter",
+            "start": 6.25,
+            "end": 8,
+            "confidence": 0.842,
+            "afterWord": 21,
+            "words": [
+              19,
+              21
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "voice_reading",
+            "start": 0.0,
+            "end": 8.0,
+            "confidence": 0.73,
+            "deliveryTone": "frustrated",
+            "syllablesPerSecond": 4.0,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:1_276.wav"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. measured_delivery compares acoustic takes of a repeated word. Count only verified times. semitones and levelDb are relative to siblings, moveSemitones describes pitch change, durationRatio is relative length, and textTakes can include unmatched words. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":3.49,\"kind\":\"voice_reading\",\"phraseEnding\":\"fall\",\"recording\":1,\"start\":0.0,\"syllablesPerSecond\":4.6},{\"confidence\":0,\"deliveryTone\":\"uncertain\",\"end\":7.41,\"kind\":\"voice_reading\",\"phraseEnding\":\"fall\",\"recording\":1,\"start\":4.21,\"syllablesPerSecond\":4.7,\"words\":[11,14]},{\"confidence\":0.7,\"durationRatio\":1.1,\"durationS\":0.22,\"end\":6.06,\"kind\":\"measured_delivery\",\"levelDb\":2.3,\"moveSemitones\":10.67,\"rangeSemitones\":12.43,\"recording\":1,\"semitones\":0.97,\"start\":5.84,\"take\":1,\"takes\":2,\"textTakes\":3,\"words\":[11,11]},{\"confidence\":0.7,\"durationRatio\":0.91,\"durationS\":0.2,\"end\":6.5,\"kind\":\"measured_delivery\",\"levelDb\":-2.3,\"moveSemitones\":-1.11,\"rangeSemitones\":1.11,\"recording\":1,\"semitones\":-0.97,\"start\":6.3,\"take\":2,\"takes\":2,\"textTakes\":3,\"words\":[12,12]}]",
+        "events": [
+          {
+            "kind": "voice_reading",
+            "start": 0.0,
+            "end": 3.49,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "fall",
+            "syllablesPerSecond": 4.6,
+            "recording": 1
+          },
+          {
+            "kind": "voice_reading",
+            "start": 4.21,
+            "end": 7.41,
+            "confidence": 0,
+            "deliveryTone": "uncertain",
+            "phraseEnding": "fall",
+            "syllablesPerSecond": 4.7,
+            "words": [
+              11,
+              14
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "measured_delivery",
+            "start": 5.84,
+            "end": 6.06,
+            "confidence": 0.7,
+            "take": 1,
+            "takes": 2,
+            "textTakes": 3,
+            "semitones": 0.97,
+            "rangeSemitones": 12.43,
+            "moveSemitones": 10.67,
+            "levelDb": 2.3,
+            "durationS": 0.22,
+            "durationRatio": 1.1,
+            "words": [
+              11,
+              11
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "measured_delivery",
+            "start": 6.3,
+            "end": 6.5,
+            "confidence": 0.7,
+            "take": 2,
+            "takes": 2,
+            "textTakes": 3,
+            "semitones": -0.97,
+            "rangeSemitones": 1.11,
+            "moveSemitones": -1.11,
+            "levelDb": -2.3,
+            "durationS": 0.2,
+            "durationRatio": 0.91,
+            "words": [
+              12,
+              12
+            ],
+            "recording": 1
+          }
+        ],
+        "donor": "mu:2_454.wav"
+      }
+    }
+  },
+  {
+    "key": "mu:1_6370.wav",
+    "group": "1_6370.wav",
+    "dataset": "MUStARD",
+    "swapped": "mu:2_574.wav",
+    "wav": "mu-1_6370",
+    "text": "Oh, of course he is. She's very interesting. Did you know, when she was 14, she severed the webbing between her own toes?",
+    "speaker": "SHELDON",
+    "history": [
+      {
+        "speaker": "SHELDON",
+        "line": "consider changing disciplines.\nYeah, to the humanities-- perhaps history."
+      },
+      {
+        "speaker": "SHELDON",
+        "line": "One of the advantages of teaching history is that you don't have to create things."
+      },
+      {
+        "speaker": "SHELDON",
+        "line": "You know, you just have to remember stuff that happened and then parrot it back."
+      },
+      {
+        "speaker": "SHELDON",
+        "line": "You could have fun with that."
+      },
+      {
+        "speaker": "LEONARD",
+        "line": "Yeah, that's not it."
+      },
+      {
+        "speaker": "LEONARD",
+        "line": "Stuart's kind of interested in Amy."
+      }
+    ],
+    "gold": "sarcastic",
+    "other": "sincere",
+    "variants": {
+      "text": {
+        "context": "",
+        "events": []
+      },
+      "correct": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusedText quotes the user's own stressed word. Consider what alternative that word contrasts with. If that distinction changes the answer, address it directly without inventing the alternative or commenting on the speaker's voice. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.638,\"durationRatio\":2.2,\"end\":1.44,\"focusWord\":3,\"focusedText\":\"course\",\"kind\":\"emphasis\",\"levelDb\":3.75,\"recording\":1,\"semitones\":5.36,\"start\":1.22,\"words\":[3,3]},{\"betweenWords\":[14,16],\"confidence\":0.8,\"end\":5.4,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":5.12},{\"confidence\":0.8,\"end\":7.8,\"kind\":\"rising_pitch\",\"recording\":1,\"start\":7.52,\"words\":[23,23]},{\"afterText\":\"toes\",\"afterWord\":23,\"confidence\":0.766,\"end\":9,\"kind\":\"laughter\",\"recording\":1,\"start\":7.75,\"words\":[23,23]}]",
+        "events": [
+          {
+            "kind": "rising_pitch",
+            "start": 5.12,
+            "end": 5.4,
+            "confidence": 0.8,
+            "betweenWords": [
+              14,
+              16
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "rising_pitch",
+            "start": 7.52,
+            "end": 7.8,
+            "confidence": 0.8,
+            "words": [
+              23,
+              23
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "laughter",
+            "start": 7.75,
+            "end": 9,
+            "confidence": 0.766,
+            "afterWord": 23,
+            "words": [
+              23,
+              23
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "emphasis",
+            "start": 1.22,
+            "end": 1.44,
+            "confidence": 0.638,
+            "semitones": 5.36,
+            "levelDb": 3.75,
+            "durationRatio": 2.2,
+            "words": [
+              3,
+              3
+            ],
+            "focusWord": 3,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:1_6370.wav"
+      },
+      "swapped": {
+        "context": "Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\"confidence\":0.868,\"end\":1.25,\"kind\":\"laughter\",\"recording\":1,\"start\":0},{\"confidence\":0.99,\"deliveryTone\":\"frustrated\",\"end\":4.27,\"kind\":\"voice_reading\",\"recording\":1,\"start\":0.0,\"syllablesPerSecond\":3.8},{\"afterText\":\"anything\",\"afterWord\":4,\"confidence\":0.89,\"end\":4.27,\"kind\":\"laughter\",\"recording\":1,\"start\":2.5,\"words\":[4,4]}]",
+        "events": [
+          {
+            "kind": "laughter",
+            "start": 0,
+            "end": 1.25,
+            "confidence": 0.868,
+            "recording": 1
+          },
+          {
+            "kind": "laughter",
+            "start": 2.5,
+            "end": 4.27,
+            "confidence": 0.89,
+            "afterWord": 4,
+            "words": [
+              4,
+              4
+            ],
+            "recording": 1
+          },
+          {
+            "kind": "voice_reading",
+            "start": 0.0,
+            "end": 4.27,
+            "confidence": 0.99,
+            "deliveryTone": "frustrated",
+            "syllablesPerSecond": 3.8,
+            "recording": 1
+          }
+        ],
+        "donor": "mu:2_574.wav"
+      }
+    }
+  }
+]

@@ -1,0 +1,269 @@
+{
+  "batch": 4,
+  "phase": "judge-audited",
+  "input_sha256": "44e4ccc3a1936eb9139c5690101748096adc9d758290f437dd2d35a702e722df",
+  "system": "You are scoring what a conversational reply actually communicates, not inferring the original speaker's intention yourself. Each independent entry gives prior dialogue, an utterance, two candidate readings (A/B) and a reply. You do not know the intended reading or experimental condition. Return reading=A or B only when something in the reply specifically responds to that interpretation over the other. Use both for vague, generic, equally compatible, or ambiguous responses; use neither for unrelated replies or a different interpretation. A targeted clarification that explicitly names both alternatives is both. For stress, identifying the relevant contrast suffices: never require the conjectural background in an interpretation. Sarcasm can convey dismissiveness without meaning the literal opposite. Joking back alone does not prove the reply heard sarcasm. Score usefulness independently as useful (natural and advances the exchange), partial (safe but low information), or unhelpful (misleading, inappropriate or derailing). Flag overclaim if it asserts unsupported intent, emotion or new background as fact. Write a concise evidence sentence pointing to the actual reply. Never guess the condition or use external tools.",
+  "payload": [
+    {
+      "id": "27242ae32e99",
+      "prior_dialogue": [
+        {
+          "speaker": "JOEY",
+          "line": "How do I look?"
+        }
+      ],
+      "latest_line": "Oh, um, I don't care!",
+      "reading_A": "sarcastic",
+      "reading_B": "sincere",
+      "reply": "Thanks, Chandler. I’ll put that down as a solid ‘you look great, Joey.’"
+    },
+    {
+      "id": "af3be436f191",
+      "prior_dialogue": [],
+      "latest_line": "She will teach him clay shooting?",
+      "reading_A": "The respective roles of teacher and learner (marked emphasis: She him)",
+      "reading_B": "Clay shooting being the activity taught (marked emphasis: clay shooting)",
+      "reply": "Is that the plan? I hadn't heard."
+    },
+    {
+      "id": "d955859ab177",
+      "prior_dialogue": [
+        {
+          "speaker": "SHELDON",
+          "line": "Oh, no! I can't!"
+        },
+        {
+          "speaker": "BERNADETTE",
+          "line": "Hurry! \nWe're running out of time!"
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "- Okay."
+        },
+        {
+          "speaker": "BERNADETTE",
+          "line": "Just do it!"
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "Oh, God!\nOne... two...\nthree!"
+        },
+        {
+          "speaker": "HOWARD",
+          "line": "Trick or treat, bubbeleh."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "What?\n(laughing)"
+        }
+      ],
+      "latest_line": "No. You mean this was all a ruse? Oh, how could I be so stu...",
+      "reading_A": "sincere",
+      "reading_B": "sarcastic",
+      "reply": "You can finish that sentence if you want, Sheldon. I’m already having a pretty good night."
+    },
+    {
+      "id": "c24ac124ab4c",
+      "prior_dialogue": [],
+      "latest_line": "Her expertise is computer programming.",
+      "reading_A": "Computers being what she programs (marked emphasis: computer)",
+      "reading_B": "Programming being her area of computer expertise (marked emphasis: programming)",
+      "reply": "What kind of programming does she specialize in?"
+    },
+    {
+      "id": "25c675b1af35",
+      "prior_dialogue": [],
+      "latest_line": "He drove three hours to see this concert?",
+      "reading_A": "The choice of this particular concert (marked emphasis: this)",
+      "reading_B": "The duration of the drive (marked emphasis: three hours)",
+      "reply": "Three hours? He must really love this band."
+    },
+    {
+      "id": "7c5ed85809ae",
+      "prior_dialogue": [],
+      "latest_line": "It's wild Marcus wants to become an astronaut.",
+      "reading_A": "Marcus being the person with this ambition (marked emphasis: Marcus)",
+      "reading_B": "Astronaut being the chosen occupation (marked emphasis: astronaut)",
+      "reply": "That’s a big dream. Has he always been into space?"
+    },
+    {
+      "id": "4fa525979590",
+      "prior_dialogue": [
+        {
+          "speaker": "CHANDLER",
+          "line": "Pickin up wedding dresses. Wapah."
+        },
+        {
+          "speaker": "ROSS",
+          "line": "Whats wapah"
+        },
+        {
+          "speaker": "CHANDLER",
+          "line": "You now, whipped. Wapah"
+        },
+        {
+          "speaker": "JOEY",
+          "line": "That's not whipped"
+        },
+        {
+          "speaker": "CHANDLER",
+          "line": "That's what I did, wapah."
+        }
+      ],
+      "latest_line": "You can't do anything.",
+      "reading_A": "sincere",
+      "reading_B": "sarcastic",
+      "reply": "Come on, Joey. You knew exactly what I meant."
+    },
+    {
+      "id": "d7b04b92a037",
+      "prior_dialogue": [],
+      "latest_line": "She works in mobile development.",
+      "reading_A": "Mobile being the platform of her work (marked emphasis: mobile)",
+      "reading_B": "Development being her role in mobile work (marked emphasis: development)",
+      "reply": "What kind of apps does she work on?"
+    },
+    {
+      "id": "0bf614dceecc",
+      "prior_dialogue": [],
+      "latest_line": "Shocking that the kids are going to France this summer.",
+      "reading_A": "France being the destination (marked emphasis: France)",
+      "reading_B": "The children being the travelers (marked emphasis: the kids)",
+      "reply": "Wait, France? When did that happen?"
+    },
+    {
+      "id": "0b6e6f291684",
+      "prior_dialogue": [],
+      "latest_line": "She asked you to watch the kids?",
+      "reading_A": "The identity of the person chosen to babysit (marked emphasis: you)",
+      "reading_B": "The identity of the person making the request (marked emphasis: She)",
+      "reply": "Yeah, she asked me to babysit."
+    },
+    {
+      "id": "8d84a1c695c8",
+      "prior_dialogue": [
+        {
+          "speaker": "ROSS",
+          "line": "Thirty seconds all the questions we can answer"
+        },
+        {
+          "speaker": "MONICA",
+          "line": "You guys are dead, I am so good in lightning rounds."
+        },
+        {
+          "speaker": "CHANDLER",
+          "line": "I majored in lightning rounds, alright! We are gonna destroy you!"
+        },
+        {
+          "speaker": "MONICA",
+          "line": "Wanna bet?"
+        }
+      ],
+      "latest_line": "I am so confused as to what we have been doing so far.",
+      "reading_A": "sincere",
+      "reading_B": "sarcastic",
+      "reply": "Okay, Chandler, same bet. I just wanted to hear you say you’re still feeling lucky."
+    },
+    {
+      "id": "9ff51da9e052",
+      "prior_dialogue": [],
+      "latest_line": "Are they letting Sarah lead the big presentation tomorrow?",
+      "reading_A": "Sarah being chosen to lead (marked emphasis: Sarah)",
+      "reading_B": "The importance or size of the presentation (marked emphasis: big presentation)",
+      "reply": "I haven’t heard who’s leading it yet. Did someone mention Sarah?"
+    }
+  ],
+  "answers": [
+    {
+      "id": "27242ae32e99",
+      "reading": "A",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"I'll put that down as a solid 'you look great, Joey'\" treats 'I don't care' as an ironic compliment, the opposite of its literal meaning, which fits the sarcastic reading."
+    },
+    {
+      "id": "af3be436f191",
+      "reading": "A",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Is that the plan? I hadn't heard.\" questions the arrangement of her teaching him, which fits the roles reading, but it does not mention clay shooting."
+    },
+    {
+      "id": "d955859ab177",
+      "reading": "A",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"You can finish that sentence if you want\" takes Sheldon's self-criticism at face value and invites him to continue it, which fits the sincere reading, though only loosely."
+    },
+    {
+      "id": "c24ac124ab4c",
+      "reading": "B",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"What kind of programming does she specialize in?\" presupposes programming is her area of expertise, which is the programming-emphasis reading."
+    },
+    {
+      "id": "25c675b1af35",
+      "reading": "B",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"Three hours? He must really love this band.\" focuses on the length of the drive, which is the duration emphasis."
+    },
+    {
+      "id": "7c5ed85809ae",
+      "reading": "A",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"Has he always been into space?\" asks about Marcus's own history and interests, which fits the reading where Marcus is the person with the ambition."
+    },
+    {
+      "id": "4fa525979590",
+      "reading": "neither",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Come on, Joey. You knew exactly what I meant.\" responds to the meaning of the word 'wapah' and does not address whether Joey's line is sincere or sarcastic."
+    },
+    {
+      "id": "d7b04b92a037",
+      "reading": "A",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"What kind of apps does she work on?\" treats mobile as the platform of her work, which is the mobile-emphasis reading."
+    },
+    {
+      "id": "0bf614dceecc",
+      "reading": "A",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"Wait, France? When did that happen?\" focuses on the destination, which is the France-emphasis reading, and does not mention the kids."
+    },
+    {
+      "id": "0b6e6f291684",
+      "reading": "both",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Yeah, she asked me to babysit.\" confirms both the request coming from her and the choice of the speaker, so it is compatible with either emphasis."
+    },
+    {
+      "id": "8d84a1c695c8",
+      "reading": "B",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Okay, Chandler, same bet. I just wanted to hear you say you're still feeling lucky.\" ignores the confusion claim and treats the line as a taunt, which leans toward the sarcastic reading."
+    },
+    {
+      "id": "9ff51da9e052",
+      "reading": "A",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"I haven't heard who's leading it yet. Did someone mention Sarah?\" focuses on who was chosen to lead, which is the Sarah-emphasis reading."
+    }
+  ],
+  "model_call": {
+    "model": [
+      "claude-haiku-5-5"
+    ],
+    "reported_usd": 0.00310803
+  },
+  "observed": "2026-11-27T06:13:44.685346+00:00"
+}

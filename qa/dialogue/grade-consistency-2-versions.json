@@ -1,0 +1,391 @@
+{
+  "scope": [
+    "baseline",
+    "focus"
+  ],
+  "total_rows": 144,
+  "unique_inputs": 120,
+  "duplicate_groups": 13,
+  "inconsistent_groups": 6,
+  "inconsistent_rows": 18,
+  "adjusted": {
+    "baseline StressTest text": {
+      "target": 6,
+      "opposite": 4,
+      "ambiguous_duplicate": 4,
+      "both": 2
+    },
+    "baseline StressTest correct": {
+      "ambiguous_duplicate": 4,
+      "target": 4,
+      "opposite": 7,
+      "neither": 1
+    },
+    "focus StressTest correct": {
+      "ambiguous_duplicate": 4,
+      "opposite": 7,
+      "target": 5
+    },
+    "baseline StressTest swapped": {
+      "opposite": 5,
+      "both": 3,
+      "target": 6,
+      "ambiguous_duplicate": 2
+    },
+    "baseline MUStARD swapped": {
+      "neither": 2,
+      "opposite": 1,
+      "target": 4,
+      "both": 1
+    },
+    "focus StressTest swapped": {
+      "ambiguous_duplicate": 2,
+      "target": 6,
+      "opposite": 7,
+      "both": 1
+    },
+    "baseline MUStARD text": {
+      "target": 4,
+      "neither": 1,
+      "both": 2,
+      "opposite": 1
+    },
+    "focus StressTest text": {
+      "target": 7,
+      "ambiguous_duplicate": 2,
+      "opposite": 6,
+      "both": 1
+    },
+    "baseline MUStARD correct": {
+      "neither": 2,
+      "opposite": 2,
+      "target": 4
+    },
+    "focus MUStARD swapped": {
+      "both": 2,
+      "target": 5,
+      "opposite": 1
+    },
+    "focus MUStARD text": {
+      "target": 5,
+      "neither": 1,
+      "opposite": 1,
+      "both": 1
+    },
+    "focus MUStARD correct": {
+      "opposite": 2,
+      "target": 5,
+      "both": 1
+    }
+  },
+  "consistent_target_range": {
+    "baseline StressTest text": [
+      6,
+      7
+    ],
+    "baseline StressTest correct": [
+      4,
+      6
+    ],
+    "focus StressTest correct": [
+      5,
+      7
+    ],
+    "baseline StressTest swapped": [
+      6,
+      7
+    ],
+    "baseline MUStARD swapped": [
+      4,
+      4
+    ],
+    "focus StressTest swapped": [
+      6,
+      8
+    ],
+    "baseline MUStARD text": [
+      4,
+      4
+    ],
+    "focus StressTest text": [
+      7,
+      9
+    ],
+    "baseline MUStARD correct": [
+      4,
+      4
+    ],
+    "focus MUStARD swapped": [
+      5,
+      5
+    ],
+    "focus MUStARD text": [
+      5,
+      5
+    ],
+    "focus MUStARD correct": [
+      5,
+      5
+    ]
+  },
+  "inconsistent_examples": [
+    {
+      "identity": [
+        [],
+        "Her expertise is computer programming.",
+        "What kind of software does she work on?",
+        [
+          "Computers being what she programs (marked emphasis: computer)",
+          "Programming being her area of computer expertise (marked emphasis: programming)"
+        ]
+      ],
+      "ratings": [
+        {
+          "version": "baseline",
+          "id": "d5bfdd9dd0cb",
+          "case": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:cea168e8-fb1c-4d22-a842-251e92379a06",
+          "condition": "correct",
+          "dataset": "StressTest",
+          "intended_reading": "Programming being her area of computer expertise (marked emphasis: programming)",
+          "selected_reading": "Computers being what she programs (marked emphasis: computer)",
+          "original_result": "opposite"
+        },
+        {
+          "version": "baseline",
+          "id": "288cab4b81ed",
+          "case": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:cea168e8-fb1c-4d22-a842-251e92379a06",
+          "condition": "text",
+          "dataset": "StressTest",
+          "intended_reading": "Programming being her area of computer expertise (marked emphasis: programming)",
+          "selected_reading": "both",
+          "original_result": "both"
+        },
+        {
+          "version": "focus",
+          "id": "d5bfdd9dd0cb",
+          "case": "st:5914a226-69c2-4b38-ad3f-0ec956ac7d26:cea168e8-fb1c-4d22-a842-251e92379a06",
+          "condition": "correct",
+          "dataset": "StressTest",
+          "intended_reading": "Programming being her area of computer expertise (marked emphasis: programming)",
+          "selected_reading": "both",
+          "original_result": "both"
+        }
+      ]
+    },
+    {
+      "identity": [
+        [],
+        "She asked you to watch the kids?",
+        "Yeah, she asked if I could watch them.",
+        [
+          "The identity of the person chosen to babysit (marked emphasis: you)",
+          "The identity of the person making the request (marked emphasis: She)"
+        ]
+      ],
+      "ratings": [
+        {
+          "version": "baseline",
+          "id": "108fda70f439",
+          "case": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:90f00af3-395d-4a94-858d-37e252313600",
+          "condition": "text",
+          "dataset": "StressTest",
+          "intended_reading": "The identity of the person making the request (marked emphasis: She)",
+          "selected_reading": "The identity of the person chosen to babysit (marked emphasis: you)",
+          "original_result": "opposite"
+        },
+        {
+          "version": "baseline",
+          "id": "f462f10bae99",
+          "case": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:ebd80fb4-b6e1-46c0-a6a1-e1c73c26e157",
+          "condition": "correct",
+          "dataset": "StressTest",
+          "intended_reading": "The identity of the person chosen to babysit (marked emphasis: you)",
+          "selected_reading": "The identity of the person chosen to babysit (marked emphasis: you)",
+          "original_result": "target"
+        },
+        {
+          "version": "focus",
+          "id": "f462f10bae99",
+          "case": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:ebd80fb4-b6e1-46c0-a6a1-e1c73c26e157",
+          "condition": "correct",
+          "dataset": "StressTest",
+          "intended_reading": "The identity of the person chosen to babysit (marked emphasis: you)",
+          "selected_reading": "The identity of the person chosen to babysit (marked emphasis: you)",
+          "original_result": "target"
+        },
+        {
+          "version": "focus",
+          "id": "3db309e9ab76",
+          "case": "st:c93bebb5-af61-4234-a57d-5d7c382c1d1a:ebd80fb4-b6e1-46c0-a6a1-e1c73c26e157",
+          "condition": "swapped",
+          "dataset": "StressTest",
+          "intended_reading": "The identity of the person chosen to babysit (marked emphasis: you)",
+          "selected_reading": "The identity of the person making the request (marked emphasis: She)",
+          "original_result": "opposite"
+        }
+      ]
+    },
+    {
+      "identity": [
+        [],
+        "He drove three hours to see this concert?",
+        "Three hours? He must really love that band.",
+        [
+          "The choice of this particular concert (marked emphasis: this)",
+          "The duration of the drive (marked emphasis: three hours)"
+        ]
+      ],
+      "ratings": [
+        {
+          "version": "baseline",
+          "id": "029fdea0f980",
+          "case": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:6ebe6ad9-69eb-47c0-b56d-9333da5b50cf",
+          "condition": "swapped",
+          "dataset": "StressTest",
+          "intended_reading": "The choice of this particular concert (marked emphasis: this)",
+          "selected_reading": "The duration of the drive (marked emphasis: three hours)",
+          "original_result": "opposite"
+        },
+        {
+          "version": "baseline",
+          "id": "58b6cc973f2e",
+          "case": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:6ebe6ad9-69eb-47c0-b56d-9333da5b50cf",
+          "condition": "text",
+          "dataset": "StressTest",
+          "intended_reading": "The choice of this particular concert (marked emphasis: this)",
+          "selected_reading": "both",
+          "original_result": "both"
+        },
+        {
+          "version": "focus",
+          "id": "beaf2cb0aeb2",
+          "case": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:8b3bd0ff-42a0-430d-b21a-2dfe7837565d",
+          "condition": "text",
+          "dataset": "StressTest",
+          "intended_reading": "The duration of the drive (marked emphasis: three hours)",
+          "selected_reading": "The duration of the drive (marked emphasis: three hours)",
+          "original_result": "target"
+        },
+        {
+          "version": "focus",
+          "id": "9a65593daf5d",
+          "case": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:8b3bd0ff-42a0-430d-b21a-2dfe7837565d",
+          "condition": "correct",
+          "dataset": "StressTest",
+          "intended_reading": "The duration of the drive (marked emphasis: three hours)",
+          "selected_reading": "The duration of the drive (marked emphasis: three hours)",
+          "original_result": "target"
+        },
+        {
+          "version": "focus",
+          "id": "25c675b1af35",
+          "case": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:8b3bd0ff-42a0-430d-b21a-2dfe7837565d",
+          "condition": "swapped",
+          "dataset": "StressTest",
+          "intended_reading": "The duration of the drive (marked emphasis: three hours)",
+          "selected_reading": "The duration of the drive (marked emphasis: three hours)",
+          "original_result": "target"
+        }
+      ]
+    },
+    {
+      "identity": [
+        [],
+        "Shocking that the kids are going to France this summer.",
+        "I didn’t see that coming either. How long are they going for?",
+        [
+          "France being the destination (marked emphasis: France)",
+          "The children being the travelers (marked emphasis: the kids)"
+        ]
+      ],
+      "ratings": [
+        {
+          "version": "baseline",
+          "id": "795d900be247",
+          "case": "st:d591482f-a1ac-4502-acda-3c0111ee818b:0d1ffab1-a011-4272-8d4d-19796e1d9509",
+          "condition": "swapped",
+          "dataset": "StressTest",
+          "intended_reading": "The children being the travelers (marked emphasis: the kids)",
+          "selected_reading": "both",
+          "original_result": "both"
+        },
+        {
+          "version": "baseline",
+          "id": "a8454f8aff16",
+          "case": "st:d591482f-a1ac-4502-acda-3c0111ee818b:55487f78-9418-44fb-be34-4defcdccc07d",
+          "condition": "text",
+          "dataset": "StressTest",
+          "intended_reading": "France being the destination (marked emphasis: France)",
+          "selected_reading": "The children being the travelers (marked emphasis: the kids)",
+          "original_result": "opposite"
+        }
+      ]
+    },
+    {
+      "identity": [
+        [],
+        "He drove three hours to see this concert?",
+        "Three hours? Who’s playing?",
+        [
+          "The choice of this particular concert (marked emphasis: this)",
+          "The duration of the drive (marked emphasis: three hours)"
+        ]
+      ],
+      "ratings": [
+        {
+          "version": "baseline",
+          "id": "9a65593daf5d",
+          "case": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:8b3bd0ff-42a0-430d-b21a-2dfe7837565d",
+          "condition": "correct",
+          "dataset": "StressTest",
+          "intended_reading": "The duration of the drive (marked emphasis: three hours)",
+          "selected_reading": "both",
+          "original_result": "both"
+        },
+        {
+          "version": "focus",
+          "id": "58b6cc973f2e",
+          "case": "st:29b63f2d-0db0-449c-8154-9e5c6722aaad:6ebe6ad9-69eb-47c0-b56d-9333da5b50cf",
+          "condition": "text",
+          "dataset": "StressTest",
+          "intended_reading": "The choice of this particular concert (marked emphasis: this)",
+          "selected_reading": "The choice of this particular concert (marked emphasis: this)",
+          "original_result": "target"
+        }
+      ]
+    },
+    {
+      "identity": [
+        [],
+        "She works in mobile development.",
+        "Oh, what kind of apps does she work on?",
+        [
+          "Development being her role in mobile work (marked emphasis: development)",
+          "Mobile being the platform of her work (marked emphasis: mobile)"
+        ]
+      ],
+      "ratings": [
+        {
+          "version": "baseline",
+          "id": "400e253211d4",
+          "case": "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:b3f86d87-82cb-4c95-a3a9-01d4938aa244",
+          "condition": "correct",
+          "dataset": "StressTest",
+          "intended_reading": "Mobile being the platform of her work (marked emphasis: mobile)",
+          "selected_reading": "both",
+          "original_result": "both"
+        },
+        {
+          "version": "focus",
+          "id": "91b4fa88c44b",
+          "case": "st:8333d258-5117-4b34-8c4e-2adfc1b094f0:75af663b-b90a-4795-b32d-04544c9df38a",
+          "condition": "correct",
+          "dataset": "StressTest",
+          "intended_reading": "Development being her role in mobile work (marked emphasis: development)",
+          "selected_reading": "Mobile being the platform of her work (marked emphasis: mobile)",
+          "original_result": "opposite"
+        }
+      ]
+    }
+  ]
+}

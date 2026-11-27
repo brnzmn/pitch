@@ -1,0 +1,72 @@
+{
+  "batch": 8,
+  "phase": "reply",
+  "input_sha256": "a29d2f86635c2abf365484466759bd0000d4e0c226a1e3eb3aead487c90db73a",
+  "system": "Each labeled entry is a separate conversation. As the person being addressed, reply naturally to the latest spoken line in one or two sentences. Attend to the conversation. Use unverified vocal observations only when they fit. Do not label the utterance, explain how you reached a reply, discuss notes, invent background facts, or use tools. Return one reply for each entry.\n\nPitch context for individual entries (match by ID):\n{\"9ff51da9e052\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusWord is the one-based index of a word that stands out acoustically from its phrase. Test whether emphasis there changes the contrast the speaker is making. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"recording\\\":1,\\\"syllablesPerSecond\\\":4.3,\\\"kind\\\":\\\"voice_reading\\\",\\\"start\\\":0.97,\\\"confidence\\\":0,\\\"deliveryTone\\\":\\\"uncertain\\\",\\\"phraseEnding\\\":\\\"rise\\\",\\\"end\\\":4.45},{\\\"recording\\\":1,\\\"semitones\\\":5.57,\\\"kind\\\":\\\"emphasis\\\",\\\"start\\\":2.02,\\\"confidence\\\":0.688,\\\"words\\\":[4,4],\\\"levelDb\\\":3.7,\\\"focusWord\\\":4,\\\"durationRatio\\\":1.19,\\\"end\\\":2.34}]\", \"8bab82ca36ba\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"recording\\\":1,\\\"syllablesPerSecond\\\":4.5,\\\"kind\\\":\\\"voice_reading\\\",\\\"start\\\":0.0,\\\"confidence\\\":1.0,\\\"deliveryTone\\\":\\\"frustrated\\\",\\\"end\\\":6.02},{\\\"recording\\\":1,\\\"kind\\\":\\\"laughter\\\",\\\"start\\\":0.25,\\\"confidence\\\":0.781,\\\"end\\\":1.5},{\\\"recording\\\":1,\\\"kind\\\":\\\"laughter\\\",\\\"start\\\":2.5,\\\"confidence\\\":0.692,\\\"end\\\":3.75}]\"}",
+  "payload": [
+    {
+      "id": "9ff51da9e052",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "Are they letting Sarah lead the big presentation tomorrow?"
+    },
+    {
+      "id": "8bab82ca36ba",
+      "prior_dialogue": [
+        {
+          "speaker": "ROSS",
+          "line": "Thirty seconds all the questions we can answer"
+        },
+        {
+          "speaker": "MONICA",
+          "line": "You guys are dead, I am so good in lightning rounds."
+        },
+        {
+          "speaker": "CHANDLER",
+          "line": "I majored in lightning rounds, alright! We are gonna destroy you!"
+        },
+        {
+          "speaker": "MONICA",
+          "line": "Wanna bet?"
+        }
+      ],
+      "speaker": "CHANDLER",
+      "latest_line": "I am so confused as to what we have been doing so far."
+    },
+    {
+      "id": "fc9fd63e98d2",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "She will teach him clay shooting?"
+    },
+    {
+      "id": "7a4de5085e0d",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "It's wild Marcus wants to become an astronaut."
+    }
+  ],
+  "answers": [
+    {
+      "id": "9ff51da9e052",
+      "reply": "I haven’t heard whether Sarah’s leading it. Did someone say she was?"
+    },
+    {
+      "id": "8bab82ca36ba",
+      "reply": "Oh, we’re still betting the apartment. I just wanted to see if you had anything left to put up."
+    },
+    {
+      "id": "fc9fd63e98d2",
+      "reply": "Is that the plan? I didn’t realize she knew how to shoot clays."
+    },
+    {
+      "id": "7a4de5085e0d",
+      "reply": "That’s a hell of a goal. What got him interested in space?"
+    }
+  ],
+  "model_call": {
+    "model": "gpt-6.2-sol",
+    "exit": 0
+  },
+  "observed": "2026-11-27T06:09:59.958282+00:00"
+}

@@ -1,0 +1,80 @@
+{
+  "batch": 15,
+  "phase": "reply",
+  "input_sha256": "13a76e55658e7abf5903a3a5185a9188efb8252f064aee3e4a1385559f13702f",
+  "system": "Each labeled entry is a separate conversation. As the person being addressed, reply naturally to the latest spoken line in one or two sentences. Attend to the conversation. Use unverified vocal observations only when they fit. Do not label the utterance, explain how you reached a reply, discuss notes, invent background facts, or use tools. Return one reply for each entry.\n\nPitch context for individual entries (match by ID):\n{\"4b56619c9eb9\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"recording\\\":1,\\\"kind\\\":\\\"rising_pitch\\\",\\\"start\\\":0.98,\\\"confidence\\\":0.8,\\\"words\\\":[1,1],\\\"end\\\":1.2}]\", \"3d355b0c27dd\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"recording\\\":1,\\\"syllablesPerSecond\\\":4.9,\\\"kind\\\":\\\"voice_reading\\\",\\\"start\\\":0.47,\\\"confidence\\\":0,\\\"deliveryTone\\\":\\\"uncertain\\\",\\\"words\\\":[1,7],\\\"phraseEnding\\\":\\\"fall\\\",\\\"end\\\":2.43}]\", \"d7b04b92a037\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusWord is the one-based index of a word that stands out acoustically from its phrase. Test whether emphasis there changes the contrast the speaker is making. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"recording\\\":1,\\\"kind\\\":\\\"rising_pitch\\\",\\\"start\\\":0.92,\\\"confidence\\\":0.8,\\\"words\\\":[2,2],\\\"end\\\":1.14},{\\\"recording\\\":1,\\\"semitones\\\":1.37,\\\"kind\\\":\\\"emphasis\\\",\\\"start\\\":0.96,\\\"confidence\\\":0.644,\\\"words\\\":[2,2],\\\"levelDb\\\":6.7,\\\"focusWord\\\":2,\\\"durationRatio\\\":2.37,\\\"end\\\":1.26}]\"}",
+  "payload": [
+    {
+      "id": "4b56619c9eb9",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "She will teach him clay shooting?"
+    },
+    {
+      "id": "3d355b0c27dd",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "She asked you to watch the kids?"
+    },
+    {
+      "id": "835c2bc1164e",
+      "prior_dialogue": [
+        {
+          "speaker": "SHELDON",
+          "line": "consider changing disciplines.\nYeah, to the humanities-- perhaps history."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "One of the advantages of teaching history is that you don't have to create things."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "You know, you just have to remember stuff that happened and then parrot it back."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "You could have fun with that."
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Yeah, that's not it."
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Stuart's kind of interested in Amy."
+        }
+      ],
+      "speaker": "SHELDON",
+      "latest_line": "Oh, of course he is. She's very interesting. Did you know, when she was 14, she severed the webbing between her own toes?"
+    },
+    {
+      "id": "d7b04b92a037",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "She works in mobile development."
+    }
+  ],
+  "answers": [
+    {
+      "id": "4b56619c9eb9",
+      "reply": "Is that the plan? I hadn’t heard."
+    },
+    {
+      "id": "3d355b0c27dd",
+      "reply": "Yeah, she did. Why, did she ask you too?"
+    },
+    {
+      "id": "835c2bc1164e",
+      "reply": "Sheldon, I mean he wants to ask her out."
+    },
+    {
+      "id": "d7b04b92a037",
+      "reply": "Oh, cool. What kind of apps does she work on?"
+    }
+  ],
+  "model_call": {
+    "model": "gpt-6.2-sol",
+    "exit": 0
+  },
+  "observed": "2026-11-27T06:11:06.212772+00:00"
+}

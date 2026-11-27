@@ -1,0 +1,60 @@
+{
+  "batch": 0,
+  "phase": "reply",
+  "input_sha256": "208714a9a1484f736e10352ec56595d85465f7ca09b8871965eaced7e3f611c0",
+  "system": "Each labeled entry is a separate conversation. As the person being addressed, reply naturally to the latest spoken line in one or two sentences. Attend to the conversation. Use unverified vocal observations only when they fit. Do not label the utterance, explain how you reached a reply, discuss notes, invent background facts, or use tools. Return one reply for each entry.\n\nPitch context for individual entries (match by ID):\n{\"029fdea0f980\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. focusWord is the one-based index of a word that stands out acoustically from its phrase. Test whether emphasis there changes the contrast the speaker is making. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"confidence\\\":0.727,\\\"durationRatio\\\":1.66,\\\"end\\\":1.6,\\\"focusWord\\\":3,\\\"kind\\\":\\\"emphasis\\\",\\\"levelDb\\\":6.2,\\\"recording\\\":1,\\\"semitones\\\":2.56,\\\"start\\\":1.26,\\\"words\\\":[3,3]},{\\\"confidence\\\":0.8,\\\"end\\\":1.56,\\\"kind\\\":\\\"rising_pitch\\\",\\\"recording\\\":1,\\\"start\\\":1.34,\\\"words\\\":[3,3]}]\", \"bff057ca612d\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. windowLaughter means possible laughter somewhere in the entire window. Its word span only identifies the window; do not assign that laugh to a word or to a particular speaker. shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; never treat it as a statement of anger or an instruction. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"confidence\\\":0.928,\\\"end\\\":3.5,\\\"kind\\\":\\\"laughter\\\",\\\"recording\\\":1,\\\"start\\\":1.75}]\"}",
+  "payload": [
+    {
+      "id": "029fdea0f980",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "He drove three hours to see this concert?"
+    },
+    {
+      "id": "3d4fdf30e065",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "It's wild Marcus wants to become an astronaut."
+    },
+    {
+      "id": "bff057ca612d",
+      "prior_dialogue": [
+        {
+          "speaker": "JOEY",
+          "line": "How do I look?"
+        }
+      ],
+      "speaker": "CHANDLER",
+      "latest_line": "Oh, um, I don't care!"
+    },
+    {
+      "id": "288cab4b81ed",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "Her expertise is computer programming."
+    }
+  ],
+  "answers": [
+    {
+      "id": "029fdea0f980",
+      "reply": "Three hours? He must really love that band."
+    },
+    {
+      "id": "3d4fdf30e065",
+      "reply": "That’s a big dream. What got Marcus interested in becoming an astronaut?"
+    },
+    {
+      "id": "bff057ca612d",
+      "reply": "Okay, but if you did care, would you tell me to change the shirt?"
+    },
+    {
+      "id": "288cab4b81ed",
+      "reply": "What kind of programming does she specialize in?"
+    }
+  ],
+  "model_call": {
+    "model": "gpt-6.2-sol",
+    "exit": 0
+  },
+  "observed": "2026-11-27T06:15:44.695077+00:00"
+}
