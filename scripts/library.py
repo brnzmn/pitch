@@ -35,8 +35,12 @@ def detail(key):
         row = selected(db, key)
         with contextlib.closing(pitch.state_connection()) as state:
             cues = pitch.analyze(db, [row], 120, state=state, warm=True)
+            receipt = state.execute("""SELECT length(t.context) FROM claims c JOIN turns t ON t.turn=c.turn
+                                       WHERE c.recording=?""", (pitch.digest(key),)).fetchone()
     text = pitch.recording_text(row)
-    return {"id": key, "text": text, "context": render(text, cues), "cues": [c for c in cues if c["kind"] != "speaker_confirmed"]}
+    status = "unmatched" if receipt is None else ("with_notes" if receipt[0] else "without_notes")
+    return {"id": key, "text": text, "context": render(text, cues), "receipt": status,
+            "cues": [c for c in cues if c["kind"] != "speaker_confirmed"]}
 
 
 def main():

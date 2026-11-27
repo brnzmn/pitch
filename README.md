@@ -5,7 +5,7 @@ Pitch lets a Codex reply take account of how you said something in Wispr Flow. I
 ## Use it
 
 1. Focus the **Codex** message box. On Baran’s Mac, hold **left Control + left Command**, speak, release both keys and send the pasted text within 90 seconds of finishing. This is the configured Wispr push-to-talk shortcut. The Codex microphone button uses a separate dictation path. You can join consecutive Wispr dictations. If you edit the words, or two recordings could match, Pitch leaves the chat alone.
-2. Open **Pitch** from your Applications folder to inspect a take. Select a dictation and choose **Open waveform** to listen to any detected passage. **Copy prompt** puts the transcript and its visible voice notes on your clipboard.
+2. Open **Pitch** from your Applications folder to inspect a take. Select a dictation to see whether Pitch matched it on Send and whether the submission included voice notes. Choose **Open waveform** to listen to a detected passage. **Copy prompt** puts the transcript and its visible voice notes on your clipboard.
 3. If a reading misses the point, **What I meant** records your own interpretation for that passage or for the whole take. The label applies when you revisit that recording. You can change or remove it. The app never submits a message for you.
 
 A laugh after “sheesh” can change how to take the following compliment. A laugh alone leaves several readings open. The receiving assistant gets the location of a cue and the dialogue it already has. Your own explanation takes precedence.
@@ -39,5 +39,6 @@ This installs the local application, pinned models, a background worker and the 
 
 - [Acoustic tests](docs/team/independent-qa.md) include ordinary/shouted pairs and gain-only controls. [Laughed speech](qa/laughed-words/report.md) compares laughter during and between words against transcripts annotated by listeners.
 - [Real Codex replies](docs/team/host-eval.md) include correctly placed and deliberately misplaced laughter, as well as transcripts with no cue.
+- [Acting on deliberate stress](qa/focus-workflow/report.md) tested unseen recordings where a collaborator had asked which word to check. [Ordinary dialogue](docs/team/dialogue-qa.md) tested how the assistant responded without being prompted to explain the delivery.
 - [Native app acceptance](docs/team/native-qa.md) and [simulated sessions](docs/team/simulations.md) cover different parts of the user experience.
 - [Product and team research](docs/team/research.md), [the run journal](docs/team/journal.md) and [the reusable team playbook](docs/team/playbook.md) record who owned a decision, who tested it, and what the team changed after a failure.

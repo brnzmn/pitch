@@ -26,6 +26,16 @@ struct Detail: Decodable {
     let text: String
     let context: String
     let cues: [Cue]
+    let receipt: String?
+
+    var receiptDescription: String? {
+        switch receipt {
+        case "with_notes": return "Pitch matched this dictation on Send. The submission included voice notes."
+        case "without_notes": return "Pitch matched this dictation on Send and found no cues to attach."
+        case "unmatched": return "No automatic Codex match recorded for this dictation."
+        default: return nil
+        }
+    }
     struct Cue: Decodable {
         let kind: String
         let start: Double
@@ -452,6 +462,9 @@ struct PitchWindow: View {
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel(Text(transcript))
                             .frame(maxWidth: .infinity, alignment: .leading)
+                        if let receipt = detail.receiptDescription {
+                            Text(receipt).font(.caption).foregroundStyle(.secondary)
+                        }
                         Divider().padding(.vertical, 5)
                         HStack {
                             Text("Delivery").font(.headline)

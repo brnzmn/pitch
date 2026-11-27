@@ -1,0 +1,33 @@
+{
+  "time_checked_utc": "2026-11-27T06:27:50.562672+00:00",
+  "desktop_build": "Codex Desktop/0.171.0-alpha.13 (Mac OS 27.0.0; arm64) dumb (pitch_verifier; 0.1.0)",
+  "plugin_version": "0.3.1",
+  "hook": "userPromptSubmit",
+  "trust": "trusted",
+  "regular_codex_profile": true,
+  "fresh_isolated_fixture_histories": true,
+  "recordings": {
+    "laugh_after_morning": {
+      "hookRan": true,
+      "laughterDelivered": true,
+      "modelAnswer": "Laughter, about 2.5\u20135 seconds, after \u201cmorning.\u201d",
+      "receiptPassed": true
+    },
+    "stress_kids": {
+      "hookRan": true,
+      "focusDelivered": [
+        "kids"
+      ],
+      "modelAnswer": "kids",
+      "receiptPassed": true
+    },
+    "stress_france": {
+      "hookRan": true,
+      "focusDelivered": [
+        "france"
+      ],
+      "modelAnswer": "France",
+      "receiptPassed": true
+    }
+  }
+}
