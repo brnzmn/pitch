@@ -100,3 +100,36 @@ Preregistered verdicts. Uncalibrated: C0, L1-L2, G1-G3 and S2 pass; S1 (0/21) an
 1. Out of the box (no calibration file), shout recall is 0/21. Either ship with calibration as a required onboarding step, or make the uncalibrated detector fire on real shouts.
 2. Calibrated shout must not be a level meter. Ordinary speech made louder trips it: same-speaker reference, +12 dB gave 8/16, and SNE gain-only gave 5/21. The calibrated decision needs to depend on more than loudness relative to the reference, such as spectral tilt or F1/F0 shift. Retest on sealed cohort B only after a changed binary, once.
 3. A mismatched reference (wrong speaker or microphone) raises shout false positives on ordinary speech to 9/16. Calibration should be per microphone, or invalidated when the input device changes.
+
+### Run 2: production CLI, binary sha256 `278bac1e0060c29e033c87bc558696e16a9aba2a3516f620ce6e4c143f65e996` (2026-11-27, 05:41-05:44 UTC)
+
+Sealed cohort B (Spk13-20) was run once, with 20 usable pairs. Spk14_s6 and Spk19_s5 were skipped because the source shouted take clips; 3 pairs were attenuated together; gain-only added +6.5 to +19.2 dB. Criteria are unchanged from preregistration, and nothing was tuned. Modes:
+- **Same-mic calibrated:** `PITCH_NEUTRAL_REFERENCE` = the speaker's own reserved normal sentence.
+- **Uncalibrated:** `PITCH_NEUTRAL_REFERENCE=""`.
+- **Product default (observation):** variable unset, so the binary used the auto-created mic reference already in `~/Library/Application Support/Pitch/calibration/normal.wav`. For SNE speakers that is a different speaker and microphone.
+
+Ordinary-speech G controls were run with a cross-speaker reference (Spk13 s3) and with a same-speaker reference (that LibriSpeech speaker's last dev-clean-2 utterance). The CLI now also emits a `voiced` frame list on every clip; C0 still passes.
+
+| Criterion | Same-mic calibrated | Uncalibrated | Product default |
+|---|---|---|---|
+| S1 shout recall >= 80% | **FAIL 9/20 (45%, CI 0.26-0.66)** | **FAIL 0/20** | 5/20 |
+| S2 normal twin FP <= 10% | PASS 0/20 | PASS 0/20 | 0/20 |
+| S3 paired >= 75% | **FAIL 9/20** | **FAIL 0/20** | 5/20 |
+| SNE gain-only flagged (no threshold) | 0/20 | 0/20 | 0/20 |
+| G1 peak-normalised ordinary, shout = 0/16 | PASS 0/16 same-speaker; FAIL 1/16 cross-speaker | PASS 0/16 | FAIL 2/16 |
+| G2 +12 dB ordinary, shout <= 1/16 | PASS 0/16 same-speaker; PASS 1/16 cross | PASS 0/16 | PASS 1/16 |
+| Plain ordinary speech, shout (no threshold) | 0/16 same-speaker; 1/16 cross | 0/16 | 2/16 |
+| L1 laughter >= 12/16 | PASS 16/16 | PASS 16/16 | 16/16 |
+| L2 / G3 laughter FP | PASS 0/16, 0/32 | PASS | 0 |
+| C0 contract (uncalibrated, 64 clips) | | PASS | |
+| Digital zero, -60 dBFS noise | no cues | no cues | no cues |
+
+Calibrated shout recall per speaker: Spk13 0/3, Spk14 2/2, Spk15 3/3, Spk16 0/3, Spk17 2/3, Spk18 0/1, Spk19 1/2, Spk20 1/3. Emphasis still fires on 4/16 plain read sentences (observation only). The cohort A shakedown on this binary is not held-out evidence: calibrated recall 10/21, normal FP 1/21, gain-only 1/21, same-speaker G controls 0/16 on all three.
+
+**Verdict, run 2: does not pass.** The loudness-meter failure from run 1 is fixed: gain-only goes from 5/21 to 0/20, and same-speaker calibrated G1/G2 from 5/16 and 8/16 to 0/16 and 0/16. The fix cost recall. Calibrated shout recall is 45% (run 1: 90% on cohort A), far below the preregistered 80%, and uncalibrated recall is still 0%. With the product-default reference (wrong speaker and microphone), 2/16 ordinary sentences are flagged as shouts. Laughter, contract and hook-side behaviour are unaffected.
+
+**Remaining failures to track**
+1. S1/S3 calibrated: shout recall 45% on held-out speakers, with three of eight speakers at 0. The fix for the gain false positives overshot.
+2. S1/S3 uncalibrated: still 0%. This is moot only if the auto mic reference is guaranteed to exist before the first shout.
+3. Mismatched reference (product default on another voice or microphone): 2/16 ordinary sentences flagged as shouts, and G1 fails. The auto reference must match the person and microphone that are dictating.
+4. No held-out shout material remains (see `qa/reserved.md`). A run 3 needs a newly sourced corpus.
