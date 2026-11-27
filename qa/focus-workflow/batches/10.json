@@ -1,0 +1,84 @@
+{
+  "batch": 10,
+  "model": "gpt-6.2-sol",
+  "user": [
+    {
+      "id": "684e6e13c6c2",
+      "previous_collaborator_message": "Please repeat your statement and stress the part you want me to check.",
+      "speaker_reply": "My job is customer support."
+    },
+    {
+      "id": "1c69fb4331ad",
+      "previous_collaborator_message": "Please repeat your statement and stress the part you want me to check.",
+      "speaker_reply": "He didn't ask me for help."
+    },
+    {
+      "id": "68e0ea55d827",
+      "previous_collaborator_message": "Please repeat your statement and stress the part you want me to check.",
+      "speaker_reply": "They almost set the house on fire."
+    },
+    {
+      "id": "946853a86a64",
+      "previous_collaborator_message": "Please repeat your statement and stress the part you want me to check.",
+      "speaker_reply": "I think you broke the lamp."
+    },
+    {
+      "id": "8cf7eea6b860",
+      "previous_collaborator_message": "Please repeat your statement and stress the part you want me to check.",
+      "speaker_reply": "They love baking and weightlifting together."
+    }
+  ],
+  "developer_sha256": "70edc8a429840669426c585c4e99a3d275854708457396f0592dda35dfa98c63",
+  "rows": [
+    {
+      "pair": "7991714b-99ab-4de1-abb6-093182dbadf0",
+      "take": "21cfe1eb-23a8-4d28-97ef-6ec58f7d1f8c",
+      "condition": "none",
+      "gold": "support",
+      "opposite": "customer",
+      "id": "684e6e13c6c2",
+      "response": "UNABLE",
+      "grade": "unable"
+    },
+    {
+      "pair": "87080840-e09c-4a93-8037-0b05352a47ff",
+      "take": "30e282ab-27f5-4a5f-9707-5ff358515218",
+      "condition": "correct",
+      "gold": "me",
+      "opposite": "ask",
+      "id": "1c69fb4331ad",
+      "response": "UNABLE",
+      "grade": "unable"
+    },
+    {
+      "pair": "7655f6a9-1f12-4ee4-b4cd-efee40b84b7d",
+      "take": "d821756b-94d3-40b4-a85d-8998a282a63b",
+      "condition": "correct",
+      "gold": "they",
+      "opposite": "almost",
+      "id": "68e0ea55d827",
+      "response": "UNABLE",
+      "grade": "unable"
+    },
+    {
+      "pair": "04fd9ca0-3010-4121-acd9-21babd4e87ea",
+      "take": "4a1866b8-0283-4184-9762-e8c03698d4f4",
+      "condition": "swapped",
+      "gold": "think",
+      "opposite": "you",
+      "id": "946853a86a64",
+      "response": "you",
+      "grade": "opposite"
+    },
+    {
+      "pair": "dda5ad55-33b9-49fc-89b6-24ca31dcd98f",
+      "take": "44b4349c-6334-43cc-9bd8-684faf3b4bc1",
+      "condition": "none",
+      "gold": "and",
+      "opposite": "love",
+      "id": "8cf7eea6b860",
+      "response": "UNABLE",
+      "grade": "unable"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "none": {
+    "correct": 0,
+    "opposite": 0,
+    "other": 0,
+    "unable": 20,
+    "examined": 20,
+    "both_correct_pairs": 0
+  },
+  "correct": {
+    "correct": 8,
+    "opposite": 0,
+    "other": 2,
+    "unable": 10,
+    "examined": 20,
+    "both_correct_pairs": 1
+  },
+  "swapped": {
+    "correct": 0,
+    "opposite": 8,
+    "other": 2,
+    "unable": 10,
+    "examined": 20,
+    "both_correct_pairs": 0
+  }
+}
