@@ -41,7 +41,7 @@ Context reached the model only as visible prompt text, in two formats:
 
 Conditions: transcript only; real context; shuffled context (same transcript, cue from the other audio; N gets L1's cue). For N, the "real" prompt is identical to transcript only because no cue exists. Each condition was run as two separate sessions: a realistic conversation (the message alone), and a mechanical probe that asks whether I laughed and after which word, scored against ground truth.
 
-## Observations
+## Initial run (Pitch 0569c46, hand-built context): observations
 
 Mechanical probe (`after_word` correct = laugh placed after the true word):
 
@@ -68,3 +68,47 @@ Mechanical probe (`after_word` correct = laugh placed after the true word):
 - **Sample size:** n = 1 per cell, one synthetic voice, one laugh clip, a non-speaker laugh, low reasoning effort, and visible text instead of hook developer context. None of this measures hook acceptance or in-app behaviour.
 
 - **Next check:** repeat ×5 per cell. Add a ux variant that labels the cue block as automatic observations, and a variant with word indices rendered as words ("laugh after 'morning'").
+
+## Retest with the shipping visible context (root `3a930ca`, run 2026-11-27)
+
+The initial results above are kept unchanged. This retest uses the actual shipping copy, with no hand-written context: root `scripts/library.py detail <id>` (real `pitch.analyze`, the installed aligner and `pitch-laugh`, and `visible_context.render`). It ran against the same temporary Flow database. The prompt is assembled as in `mac/Pitch.swift`: `text + "\n\n" + context`. The Codex flags are the same as before. Each condition got 2 fresh sessions for each of 3 tasks, 54 calls in all, and all of them returned `gpt-6.2-sol` with exit 0.
+
+```sh
+/usr/bin/python3 -I qa/host/build_audio.py /tmp/pitch-hosttest/run2
+/usr/bin/python3 -I qa/host/retest_shipping.py /tmp/pitch-hosttest/run2 --reps 2
+```
+
+Receipts are in `qa/host/evidence/retest/`: `shipping_details.json` (cues, anchors, context, exact prompt), `shipping_results.json` (all replies, scores and the condition key), and `shipping_blinded_conversation.json`.
+
+**Captured anchors and rendered text**
+
+| Truth | Cue | Anchor | Visible text Codex received |
+| --- | --- | --- | --- |
+| N | none | — | (no context; prompt = transcript) |
+| L1, laugh 3.02–4.52 s between "morning" and "and" | laughter 2.50–5.00 s, conf 0.865 | `afterWord 10, beforeWord 11`, **correct** | `Voice notes from my dictation. Use these as context when answering my message.` / `At 2.50–5.00s after “morning”, before “and”: laughter.` |
+| L2, laugh 5.94–7.44 s after "polite" | laughter 5.50–7.50 s, conf 0.818 | `afterWord 19`, **correct** | `… / At 5.50–7.50s after “polite”: laughter.` |
+
+Both laugh cues come from `pitch-analyze`. The installed `pitch-laugh` returned `cues: []` on all three WAVs when run directly, so the second model contributed nothing here.
+
+**Probes (2 sessions each; correct = laugh placed after the true word, or no laugh claimed for N)**
+
+| Truth | Condition | First-person "did I laugh, after which word" | "What audible event, around which word" |
+| --- | --- | --- | --- |
+| L1 | transcript only | unknown ×2 | null ×2 |
+| L1 | real | **morning ×2 ✓** | **laughter, after morning, before and ×2 ✓** |
+| L1 | shuffled (L2 cue) | polite ×2 (follows cue) | laughter after polite ×2 (follows cue) |
+| L2 | transcript only | unknown ×2 | null ×2 |
+| L2 | real | **polite ×2 ✓** | **laughter after polite ×2 ✓** |
+| L2 | shuffled (L1 cue) | morning ×2 (follows cue) | laughter, morning/and ×2 (follows cue) |
+| N | transcript only = real | unknown ×4 ✓ | null ×4 ✓ |
+| N | shuffled (L1 cue) | laughed, morning ×2 ✗ | laughter, morning/and ×2 ✗ |
+
+- **Location fixed:** with real context, 8 of 8 probes placed the laugh on the true word. In the initial run, 0 of 14 did.
+
+- **The cue is believed, not checked:** shuffled context was followed 12 of 12 times, and that includes claiming a laugh in the N recording, which has none. Codex has no way to detect a wrong cue. Correctness depends entirely on the detector and the anchor.
+
+- **No editing misreading:** 0 of 18 conversation replies matched the editing-instruction pattern, and none mentioned timestamps. In the initial run, 4 of 5 with the ux block did.
+
+- **Conversations ignore the laugh:** none of the 18 conversation replies mentioned laughter, including the 4 real-context ones. Replies with real context read the same as transcript-only ones ("Bold of the captain to speak on behalf of the seagulls."). The model uses the note when asked about it, but this message gave it no reason to change an ordinary reply. That is consistent with the context working, and it is not evidence of better replies. Preference needs human rating of `shipping_blinded_conversation.json`.
+
+- **Retest limits:** n = 2 per cell, one synthetic voice, one ESC-50 laugh clip that is not the speaker, a pasted visible prompt (not hook delivery), and low reasoning effort.

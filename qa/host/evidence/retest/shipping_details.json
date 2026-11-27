@@ -1,0 +1,92 @@
+{
+  "root_rev": "3a930ca",
+  "details": {
+    "N": {
+      "id": "hosttest-N",
+      "text": "I booked the ferry to Marlow Island for Saturday morning, and the captain promised the seagulls would stay polite.",
+      "context": "",
+      "cues": [],
+      "anchors": [],
+      "prompt": "I booked the ferry to Marlow Island for Saturday morning, and the captain promised the seagulls would stay polite."
+    },
+    "L1": {
+      "id": "hosttest-L1",
+      "text": "I booked the ferry to Marlow Island for Saturday morning, and the captain promised the seagulls would stay polite.",
+      "context": "Voice notes from my dictation. Use these as context when answering my message.\nAt 2.50–5.00s after “morning”, before “and”: laughter.",
+      "cues": [
+        {
+          "kind": "laughter",
+          "start": 2.5,
+          "end": 5,
+          "confidence": 0.865,
+          "afterWord": 10,
+          "beforeWord": 11,
+          "words": [
+            10,
+            12
+          ],
+          "recording": 1
+        }
+      ],
+      "anchors": [
+        {
+          "kind": "laughter",
+          "start": 2.5,
+          "end": 5,
+          "confidence": 0.865,
+          "words": [
+            10,
+            12
+          ],
+          "betweenWords": null,
+          "afterWord": 10,
+          "beforeWord": 11,
+          "afterWord_text": "morning",
+          "beforeWord_text": "and",
+          "words_text": "morning and the",
+          "anchor_correct": true
+        }
+      ],
+      "prompt": "I booked the ferry to Marlow Island for Saturday morning, and the captain promised the seagulls would stay polite.\n\nVoice notes from my dictation. Use these as context when answering my message.\nAt 2.50–5.00s after “morning”, before “and”: laughter."
+    },
+    "L2": {
+      "id": "hosttest-L2",
+      "text": "I booked the ferry to Marlow Island for Saturday morning, and the captain promised the seagulls would stay polite.",
+      "context": "Voice notes from my dictation. Use these as context when answering my message.\nAt 5.50–7.50s after “polite”: laughter.",
+      "cues": [
+        {
+          "kind": "laughter",
+          "start": 5.5,
+          "end": 7.5,
+          "confidence": 0.818,
+          "afterWord": 19,
+          "words": [
+            19,
+            19
+          ],
+          "recording": 1
+        }
+      ],
+      "anchors": [
+        {
+          "kind": "laughter",
+          "start": 5.5,
+          "end": 7.5,
+          "confidence": 0.818,
+          "words": [
+            19,
+            19
+          ],
+          "betweenWords": null,
+          "afterWord": 19,
+          "beforeWord": null,
+          "afterWord_text": "polite",
+          "beforeWord_text": null,
+          "words_text": "polite",
+          "anchor_correct": true
+        }
+      ],
+      "prompt": "I booked the ferry to Marlow Island for Saturday morning, and the captain promised the seagulls would stay polite.\n\nVoice notes from my dictation. Use these as context when answering my message.\nAt 5.50–7.50s after “polite”: laughter."
+    }
+  }
+}
