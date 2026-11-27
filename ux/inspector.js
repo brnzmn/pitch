@@ -16,7 +16,8 @@ const cueNames = new Map(Object.entries({
   rising_pitch: 'Rising pitch',
   emphasis: 'Emphasis',
   pause: 'Pause',
-  measured_delivery: 'Repeated word'
+  measured_delivery: 'Repeated word',
+  voice_reading: 'Phrase delivery estimate'
 }));
 
 let duration = 0;
@@ -68,6 +69,25 @@ function measurement(cue, includeTextCount = true) {
   return compare + '\n' + within + missed;
 }
 
+const voiceTones = new Set(['positive', 'neutral', 'frustrated', 'sad', 'uncertain']);
+const endings = new Map([['rise', 'Pitch rises at the end.'], ['fall', 'Pitch falls at the end.'],
+  ['level', 'Pitch stays level at the end.']]);
+
+function voiceReading(cue) {
+  const phrases = [cue.deliveryTone === 'uncertain' ? 'The model is unsure of the tone of this phrase.' :
+    'The model estimates a ' + cue.deliveryTone + ' tone in this phrase.'];
+  if (endings.has(cue.phraseEnding)) phrases.push(endings.get(cue.phraseEnding));
+  if (cue.syllablesPerSecond !== undefined) phrases.push('Pace is about ' + cue.syllablesPerSecond.toFixed(1) + ' syllables per second.');
+  if (cue.ironyScore !== undefined) phrases.push('Possible irony, model score ' + cue.ironyScore.toFixed(2) + '.');
+  return phrases.join(' ');
+}
+
+function deliveryDescription(cue, includeTextCount = true) {
+  if (cue.kind === 'voice_reading') return voiceReading(cue);
+  if (cue.kind === 'measured_delivery') return measurement(cue, includeTextCount);
+  return '';
+}
+
 function renderPreview() {
   const text = transcript.value;
   const preview = byId('preview-text');
@@ -76,10 +96,12 @@ function renderPreview() {
   const context = byId('preview-context');
   const enriched = document.querySelector('input[name="mode"]:checked').value === 'enriched';
   context.hidden = !enriched || !text || cues.length === 0;
-  context.textContent = cues.length ? 'Delivery in this recording\n' + cues.map(cue =>
-    stamp(cue.start) + '–' + stamp(cue.end) + '  ' + cueTitle(cue, text === sourceTranscript ? text : '') +
-    (cue.kind === 'measured_delivery' ? '\n' + measurement(cue, text === sourceTranscript) : '')
-  ).join('\n') : '';
+  context.textContent = cues.length ? 'Delivery in this recording\n' + cues.map(cue => {
+    const sameText = text === sourceTranscript;
+    const title = stamp(cue.start) + '–' + stamp(cue.end) + '  ' + cueTitle(cue, sameText ? text : '');
+    const description = deliveryDescription(cue, sameText);
+    return description ? title + '\n' + description : title;
+  }).join('\n') : '';
 }
 
 function paint() {
@@ -213,6 +235,12 @@ function validateAnalysis(report, actualDuration) {
         !Number.isFinite(cue.confidence) || cue.confidence < 0 || cue.confidence > 1) {
       throw new Error('A cue has an invalid kind, time range or score. Check the analyzer output.');
     }
+    if (cue.kind === 'voice_reading' && (
+      !voiceTones.has(cue.deliveryTone) ||
+      (cue.phraseEnding !== undefined && !endings.has(cue.phraseEnding)) ||
+      (cue.syllablesPerSecond !== undefined && (!Number.isFinite(cue.syllablesPerSecond) || cue.syllablesPerSecond < 0)) ||
+      (cue.ironyScore !== undefined && (!Number.isFinite(cue.ironyScore) || cue.ironyScore < 0 || cue.ironyScore > 1))
+    )) throw new Error('A phrase estimate has an invalid tone, ending, pace or score. Check the analyzer output.');
     if (cue.kind === 'measured_delivery') {
       const ordinals = [cue.take, cue.takes, cue.textTakes];
       const measures = [cue.semitones, cue.levelDb, cue.rangeSemitones, cue.moveSemitones, cue.durationS, cue.durationRatio];
@@ -241,7 +269,8 @@ function renderCues() {
     time.textContent = range;
     const score = document.createElement('span');
     score.className = 'score';
-    score.textContent = cue.kind === 'measured_delivery' ? measurement(cue) : 'Analyzer score ' + cue.confidence.toFixed(2);
+    score.textContent = deliveryDescription(cue) || 'Analyzer score ' + cue.confidence.toFixed(2);
+    button.setAttribute('aria-description', score.textContent);
     button.append(label, time, score);
     button.addEventListener('click', () => {
       const previous = cueList.querySelector('[aria-current]');
