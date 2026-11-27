@@ -1,0 +1,134 @@
+{
+  "selection": "speaker-disjoint; 5% FPR cap per source and gain condition",
+  "selected": "fusion",
+  "candidates": [
+    {
+      "features": "acoustic",
+      "threshold": 0.8925019775045795,
+      "mean_shout_recall": 0.8350301659125189,
+      "windows": 1458,
+      "development_speakers": 21,
+      "counts": {
+        "avid/clean": {
+          "tp": 45,
+          "pos": 65,
+          "fp": 2,
+          "neg": 65
+        },
+        "avid/limited": {
+          "tp": 42,
+          "pos": 65,
+          "fp": 3,
+          "neg": 65
+        },
+        "risc/clean": {
+          "tp": 155,
+          "pos": 156,
+          "fp": 0,
+          "neg": 156
+        },
+        "risc/limited": {
+          "tp": 155,
+          "pos": 156,
+          "fp": 0,
+          "neg": 156
+        },
+        "sne/clean": {
+          "tp": 70,
+          "pos": 102,
+          "fp": 5,
+          "neg": 114
+        },
+        "sne/limited": {
+          "tp": 68,
+          "pos": 102,
+          "fp": 5,
+          "neg": 114
+        }
+      }
+    },
+    {
+      "features": "fusion",
+      "threshold": 0.7308116978988279,
+      "mean_shout_recall": 0.9110105580693817,
+      "windows": 1458,
+      "development_speakers": 21,
+      "counts": {
+        "avid/clean": {
+          "tp": 53,
+          "pos": 65,
+          "fp": 0,
+          "neg": 65
+        },
+        "avid/limited": {
+          "tp": 51,
+          "pos": 65,
+          "fp": 1,
+          "neg": 65
+        },
+        "risc/clean": {
+          "tp": 155,
+          "pos": 156,
+          "fp": 0,
+          "neg": 156
+        },
+        "risc/limited": {
+          "tp": 155,
+          "pos": 156,
+          "fp": 1,
+          "neg": 156
+        },
+        "sne/clean": {
+          "tp": 86,
+          "pos": 102,
+          "fp": 5,
+          "neg": 114
+        },
+        "sne/limited": {
+          "tp": 83,
+          "pos": 102,
+          "fp": 5,
+          "neg": 114
+        }
+      }
+    }
+  ],
+  "held_out_phrases": {
+    "avid/clean": {
+      "tp": 57,
+      "pos": 65,
+      "fp": 0,
+      "neg": 65
+    },
+    "avid/limited": {
+      "tp": 52,
+      "pos": 65,
+      "fp": 1,
+      "neg": 65
+    },
+    "risc/clean": {
+      "tp": 155,
+      "pos": 156,
+      "fp": 0,
+      "neg": 156
+    },
+    "risc/limited": {
+      "tp": 155,
+      "pos": 156,
+      "fp": 0,
+      "neg": 156
+    },
+    "sne/clean": {
+      "tp": 98,
+      "pos": 102,
+      "fp": 0,
+      "neg": 114
+    },
+    "sne/limited": {
+      "tp": 96,
+      "pos": 102,
+      "fp": 2,
+      "neg": 114
+    }
+  }
+}
