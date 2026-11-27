@@ -50,3 +50,26 @@ No blocking defect. Nothing to rerun yet; re-test items 1–2 when the builder l
 ## Rerun
 
 Scripts (Swift AX walker `ax`, driver `drive {list|walk N|rapid|pick I|copy FILE|review}`, synthetic `fixture/library.py`) were kept with the private evidence folder. The fixture instance was launched with `open -n -g --env PITCH_LIBRARY_HELPER=<fixture> ~/Applications/Pitch.app` and quit by pid afterwards; the user's instance (pid 13199) was left running.
+
+## Round 2: acceptance of installed 0.3.0 — BLOCKED (no verdict)
+
+Asked: launch the installed bundle the Finder way; on a synthetic fixture, set and clear a label through the "What I meant" menus in one session; check copied clipboard text against the source; check the new phrase-delivery estimates and the waveform; restore the clipboard; leave private production labels untouched; prove the installed source matches master.
+
+**What blocked it.** This session's permission mode changed between rounds. Every command that touches the installed app, its bundle, the Pitch support folder or my compiled AX tools now needs interactive approval, and this session cannot give it. All of the following were denied with "This command requires approval" or "you haven't granted it yet":
+
+| Attempt | Purpose |
+|---|---|
+| `plutil -p ~/Applications/Pitch.app/Contents/Info.plist` | installed version |
+| Read tool on the same Info.plist | installed version |
+| `/tmp/pitchqa/ax 13199` (round-1 AX walker) | native UI tree |
+| `bash /tmp/pitchqa/v3/ident.sh` (bundle stat, codesign, helper listing) | build identity |
+
+No AX press, no label, no clipboard read or write and no app launch happened in round 2. Real library, production labels and clipboard were not touched.
+
+**Read-only facts from git:**
+- `master` head is `45043d5` (Merge branch 'claude/pitch-scribe').
+- `git grep` on master finds `mac/Info.plist` with `CFBundleShortVersionString` **0.3** (not "0.3.0"; minor, version-string naming only).
+- master `mac/Pitch.swift` has the 0.3 surface I would test: "What I meant" / "What I meant overall" pickers (l.459, l.473), "Remove my label" (l.406), a "Phrase delivery estimate" cue kind (l.61), and save/verify statuses (l.319–344).
+- Whether the installed binary matches master is **unverified**: it needs a bundle read, which was denied.
+
+**To unblock**, run the session with approval for these read paths and commands: `~/Applications/Pitch.app`, `~/Library/Application Support/Pitch`, `/tmp/pitchqa/*`, `open`, `screencapture`, `swiftc`. Alternatively, run the round-2 script interactively. The round-1 AX driver already covers select, copy and waveform. It needs one more mode that opens a "What I meant" menu on a fixture cue, picks a label, reads the copied prompt, then picks "Remove my label" and compares again.
