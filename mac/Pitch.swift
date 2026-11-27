@@ -41,6 +41,10 @@ struct Detail: Decodable {
         let moveSemitones: Double?
         let durationS: Double?
         let durationRatio: Double?
+        let deliveryTone: String?
+        let phraseEnding: String?
+        let syllablesPerSecond: Double?
+        let ironyScore: Double?
 
         func label(tokens: [String]) -> String {
             var anchor = ""
@@ -54,11 +58,27 @@ struct Detail: Decodable {
                 return (anchor.isEmpty ? "Repeated word" : anchor) + " · take \(take) of \(takes)"
             }
             let name = ["shout": "Shouted voice", "laughter": "Laughter", "rising_pitch": "Rising pitch",
-                        "emphasis": "Emphasis", "pause": "Pause"][kind] ?? kind.replacingOccurrences(of: "_", with: " ")
+                        "emphasis": "Emphasis", "pause": "Pause", "voice_reading": "Phrase delivery estimate"][kind] ?? kind.replacingOccurrences(of: "_", with: " ")
             return name + (anchor.isEmpty ? "" : " · " + anchor)
         }
 
         var measurement: String? {
+            if kind == "voice_reading" {
+                let tone = deliveryTone ?? "uncertain"
+                var phrases = [["positive", "neutral", "frustrated", "sad"].contains(tone) ?
+                    "The model estimates a \(tone) tone in this phrase." :
+                    "The model is unsure of the tone of this phrase."]
+                let endings = ["rise": "Pitch rises at the end.", "fall": "Pitch falls at the end.",
+                               "level": "Pitch stays level at the end."]
+                if let phraseEnding, let description = endings[phraseEnding] { phrases.append(description) }
+                if let syllablesPerSecond {
+                    phrases.append(String(format: "Pace is about %.1f syllables per second.", syllablesPerSecond))
+                }
+                if let ironyScore {
+                    phrases.append(String(format: "Possible irony, model score %.2f.", ironyScore))
+                }
+                return phrases.joined(separator: " ")
+            }
             guard kind == "measured_delivery", let semitones, let levelDb, let rangeSemitones,
                   let moveSemitones, let durationS, let durationRatio else { return nil }
             let comparison = String(format: "Compared with other takes, pitch is %+.1f semitones, level %+.1f dB, duration %.2f×.", semitones, levelDb, durationRatio)
