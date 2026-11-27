@@ -1,0 +1,196 @@
+{
+  "salt": "Pitch/explicit-check-one-word/2026-11-27/v1",
+  "parquet_sha256": "204d9a605ecd94d4913158d4264ff149fdab4de5ae532e5c3a65034bee9a4e96",
+  "previous_holdout_sha256": "cb547591e8ec6c64cc6e103ab90cb441f3946e31cbc10b922b9b113a07f6d51e",
+  "excluded_pair_ids": [
+    "091e7d29-c696-4f22-b2be-c9ae2763fb15",
+    "09c6217a-e9b0-42f3-978e-64a10f1543f5",
+    "14dfdaf6-5dbc-48c3-bc99-dd0f5bc773ee",
+    "1f8bbe0a-acbd-4803-b159-2f9ac657f107",
+    "23d0702c-a52e-46a0-b136-d883b0086dd1",
+    "29b63f2d-0db0-449c-8154-9e5c6722aaad",
+    "3dd5c4ce-78ed-4145-b80e-ada3f2d40b13",
+    "46218369-e3d5-41e1-bf68-ae183b6cb8aa",
+    "50d0ae80-b5bb-43f8-a43f-134f8c4b0ac4",
+    "5914a226-69c2-4b38-ad3f-0ec956ac7d26",
+    "5ac7fe5a-b90f-4630-90b2-09b4e02c00e6",
+    "8333d258-5117-4b34-8c4e-2adfc1b094f0",
+    "9494ba6c-8f14-44c2-af78-0e532839ac90",
+    "9680d2b0-c6c2-42be-ac97-daf1784089cb",
+    "a089aa08-eab5-4413-b6b2-31bfaab19900",
+    "a25a9e14-f7c1-4589-9e62-fe834fa4fbac",
+    "bf0c507d-d604-47ce-a153-73ee3faa5e7a",
+    "c93bebb5-af61-4234-a57d-5d7c382c1d1a",
+    "cb9dbc50-4d5f-4026-8c8a-76ec425b60ff",
+    "d006c2ee-e1a1-47e7-b078-dc7b17dbdcfb",
+    "d591482f-a1ac-4502-acda-3c0111ee818b",
+    "d787311b-6725-4e2d-88ae-37914cdacb30",
+    "d7f539e7-d2ce-4358-8905-2499a56a7a27",
+    "eb60b7e9-46d2-4fee-972d-dfe5ed2108fe",
+    "eeef64e3-651e-4554-8b58-244d2aac4d82",
+    "f22cb028-982c-4615-9ac0-b4f4add38eef"
+  ],
+  "eligible_pairs": 35,
+  "pairs": [
+    {
+      "pair": "ff299cf8-1699-42de-b685-4f9beb6f33a7",
+      "text": "You didn't fix the problem.",
+      "takes": [
+        {
+          "row": 39,
+          "key": "e67c0fd9-aa90-4362-a371-1d9589961f3b",
+          "gold": "fix"
+        },
+        {
+          "row": 40,
+          "key": "361a39e2-1649-4bfd-b891-a9ea480ba7f9",
+          "gold": "you"
+        }
+      ]
+    },
+    {
+      "pair": "04fd9ca0-3010-4121-acd9-21babd4e87ea",
+      "text": "I think you broke the lamp.",
+      "takes": [
+        {
+          "row": 46,
+          "key": "4a1866b8-0283-4184-9762-e8c03698d4f4",
+          "gold": "think"
+        },
+        {
+          "row": 47,
+          "key": "6a75ca77-d08f-4a15-bcba-31699386c8c1",
+          "gold": "you"
+        }
+      ]
+    },
+    {
+      "pair": "7655f6a9-1f12-4ee4-b4cd-efee40b84b7d",
+      "text": "They almost set the house on fire.",
+      "takes": [
+        {
+          "row": 110,
+          "key": "d821756b-94d3-40b4-a85d-8998a282a63b",
+          "gold": "they"
+        },
+        {
+          "row": 111,
+          "key": "ae2bb91b-7ab7-482c-bade-77d7325ed8cf",
+          "gold": "almost"
+        }
+      ]
+    },
+    {
+      "pair": "7991714b-99ab-4de1-abb6-093182dbadf0",
+      "text": "My job is customer support.",
+      "takes": [
+        {
+          "row": 69,
+          "key": "9959fbc0-dda5-485e-bb9c-60e04c9a43c3",
+          "gold": "customer"
+        },
+        {
+          "row": 70,
+          "key": "21cfe1eb-23a8-4d28-97ef-6ec58f7d1f8c",
+          "gold": "support"
+        }
+      ]
+    },
+    {
+      "pair": "87080840-e09c-4a93-8037-0b05352a47ff",
+      "text": "He didn't ask me for help.",
+      "takes": [
+        {
+          "row": 37,
+          "key": "cd562d91-079b-4ac6-b8f1-9d0a64432524",
+          "gold": "ask"
+        },
+        {
+          "row": 38,
+          "key": "30e282ab-27f5-4a5f-9707-5ff358515218",
+          "gold": "me"
+        }
+      ]
+    },
+    {
+      "pair": "48060049-9ec7-45ed-a4ff-a69bc97c6a78",
+      "text": "I work in front-end development.",
+      "takes": [
+        {
+          "row": 83,
+          "key": "83102b54-6c0d-4fc4-8d58-2d3f9ad041ec",
+          "gold": "front-end"
+        },
+        {
+          "row": 84,
+          "key": "95afda81-34f8-4686-b592-851cab8ed37f",
+          "gold": "development"
+        }
+      ]
+    },
+    {
+      "pair": "dda5ad55-33b9-49fc-89b6-24ca31dcd98f",
+      "text": "They love baking and weightlifting together.",
+      "takes": [
+        {
+          "row": 194,
+          "key": "24f18f6c-6858-419d-b077-f00a735192eb",
+          "gold": "love"
+        },
+        {
+          "row": 195,
+          "key": "44b4349c-6334-43cc-9bd8-684faf3b4bc1",
+          "gold": "and"
+        }
+      ]
+    },
+    {
+      "pair": "60d89be0-845a-4953-b183-ffb8e6c88716",
+      "text": "I just took this book.",
+      "takes": [
+        {
+          "row": 12,
+          "key": "546b740f-e045-4cfb-ac16-44b69cc4e856",
+          "gold": "just"
+        },
+        {
+          "row": 13,
+          "key": "211e796a-ff83-45b1-abbf-1ad8e7e647ca",
+          "gold": "this"
+        }
+      ]
+    },
+    {
+      "pair": "885addd5-1acb-41ea-92a7-dd8d7fe018b8",
+      "text": "We barely touched the cake.",
+      "takes": [
+        {
+          "row": 188,
+          "key": "2a992870-db43-4eff-97b3-5ff04101d53b",
+          "gold": "barely"
+        },
+        {
+          "row": 189,
+          "key": "7c575af2-10d5-47ba-ade2-fd4b02b19e93",
+          "gold": "cake"
+        }
+      ]
+    },
+    {
+      "pair": "9ec68fc9-4bd1-47e0-bfdb-e5c9da5c5bd4",
+      "text": "He always forgets his keys.",
+      "takes": [
+        {
+          "row": 141,
+          "key": "854b7fe8-f29a-4099-b5ed-183d5c627f1e",
+          "gold": "always"
+        },
+        {
+          "row": 142,
+          "key": "b947bda7-5fc0-4de5-a76d-8f639f1dc22c",
+          "gold": "his"
+        }
+      ]
+    }
+  ]
+}
