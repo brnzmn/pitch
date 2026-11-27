@@ -1,6 +1,6 @@
 # Product team operations playbook (product-agnostic)
 
-Draft v0.2. v0.1 2026-11-27T05:20:12Z; v0.2 2026-11-27T05:58Z (UTC, from `date -u`). Distilled from the Pitch run; contains no product-specific data.
+Draft v0.2. v0.1 2026-11-27T05:20:12Z; v0.2 2026-11-27T05:57:52Z (UTC, from `date -u`). Distilled from the Pitch run; contains no product-specific data.
 Fill `<…>` fields per product. Sources listed at the end.
 
 ## 1. Run order

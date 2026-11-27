@@ -198,7 +198,9 @@ Evidence read: `git log 368314f..master` (master `ecbb998`, 79 files changed), `
 ### Transfer rehearsal
 Results are recorded in the next entry, once the run returns and has been verified.
 
-## 2026-11-27T05:58:11Z — Transfer rehearsal of the generic playbook
+## 2026-11-27T05:58:03Z — Transfer rehearsal of the generic playbook
+
+(Corrected stamp: the first version of this heading was not taken from `date -u`.)
 
 - **What actually ran [observed]:**
   - One fresh Claude Haiku subagent, with no conversation context.
