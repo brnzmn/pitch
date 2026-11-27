@@ -4,6 +4,7 @@ from datetime import datetime, timezone, timedelta
 import json
 import os
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import tempfile
@@ -15,6 +16,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("fixture", type=Path, help="Flow-format speech fixture produced by build_audio.py")
     p.add_argument("--id", default="hosttest-L1")
+    p.add_argument("--expect-focus", help="Verify exact stressed-word receipt on a public recorded take")
     args = p.parse_args()
     with sqlite3.connect(args.fixture.resolve().as_uri() + "?mode=ro", uri=True) as source:
         row = source.execute("SELECT duration,formattedText,audio FROM History WHERE transcriptEntityId=?", (args.id,)).fetchone()
@@ -35,6 +37,10 @@ def main():
         policy = ("Audio-context integration test. Answer from the delivery context attached to the next message. "
                   "Reply with just the type of sound, the approximate time, and the nearest preceding word if known. "
                   "If no audio context was attached, reply exactly NO-CUE. Do not call any tools.")
+        if args.expect_focus:
+            policy = ("I am testing my dictation. Tell me which exact word stands out acoustically "
+                      "in my next message. Reply with that single word, or UNKNOWN if there is no such "
+                      "evidence. Do not call any tools.")
         out = base / "answer.txt"
         run = subprocess.run([DESKTOP, "exec", "--ephemeral","--skip-git-repo-check", "--ignore-rules",
                               "-s","read-only","-c","developer_instructions="+json.dumps(policy),
@@ -49,8 +55,14 @@ def main():
             rows = db.execute("SELECT context FROM turns").fetchall()
         has_laughter = len(rows) == 1 and '"kind":"laughter"' in rows[0][0]
         verified = has_laughter and ("laugh" in answer.lower() or "chuckl" in answer.lower())
-        print(json.dumps({"hookRan":bool(rows),"laughterDelivered":has_laughter,
-                          "modelAnswer":answer,"receiptPassed":verified}))
+        evidence = {"laughterDelivered":has_laughter}
+        if args.expect_focus:
+            words = re.findall(r'"focusedText":("(?:[^"\\]|\\.)*")', rows[0][0]) if len(rows) == 1 else []
+            focused = [json.loads(word).casefold() for word in words]
+            expected = args.expect_focus.casefold()
+            verified = expected in focused and answer.casefold().strip(" .!\"'\n") == expected
+            evidence = {"focusDelivered": focused}
+        print(json.dumps({"hookRan":bool(rows),**evidence,"modelAnswer":answer,"receiptPassed":verified}))
         if not verified:
             raise SystemExit(1)
 
