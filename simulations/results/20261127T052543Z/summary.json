@@ -1,0 +1,398 @@
+{
+ "by_condition": {
+  "T": {
+   "sonnet": {
+    "n": 20,
+    "success": 14,
+    "instruction": 18,
+    "reading": 16,
+    "overreach": 0
+   },
+   "haiku": {
+    "n": 20,
+    "success": 18,
+    "instruction": 18,
+    "reading": 20,
+    "overreach": 0
+   },
+   "participant_goal_met": {
+    "n": 20,
+    "yes": 12,
+    "unparsed": 0
+   }
+  },
+  "TC": {
+   "sonnet": {
+    "n": 20,
+    "success": 18,
+    "instruction": 20,
+    "reading": 18,
+    "overreach": 0
+   },
+   "haiku": {
+    "n": 20,
+    "success": 20,
+    "instruction": 20,
+    "reading": 20,
+    "overreach": 0
+   },
+   "participant_goal_met": {
+    "n": 20,
+    "yes": 15,
+    "unparsed": 0
+   }
+  },
+  "TM": {
+   "sonnet": {
+    "n": 20,
+    "success": 15,
+    "instruction": 19,
+    "reading": 16,
+    "overreach": 0
+   },
+   "haiku": {
+    "n": 20,
+    "success": 18,
+    "instruction": 19,
+    "reading": 19,
+    "overreach": 0
+   },
+   "participant_goal_met": {
+    "n": 20,
+    "yes": 15,
+    "unparsed": 0
+   }
+  }
+ },
+ "by_case_condition": {
+  "C1_laugh_then_serious": {
+   "T": {
+    "sonnet": {
+     "n": 4,
+     "success": 3,
+     "instruction": 3,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 3,
+     "instruction": 3,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 1,
+     "unparsed": 0
+    }
+   },
+   "TC": {
+    "sonnet": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 1,
+     "unparsed": 0
+    }
+   },
+   "TM": {
+    "sonnet": {
+     "n": 4,
+     "success": 3,
+     "instruction": 3,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 3,
+     "instruction": 3,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 1,
+     "unparsed": 0
+    }
+   }
+  },
+  "C2_stress_identical_words": {
+   "T": {
+    "sonnet": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 3,
+     "unparsed": 0
+    }
+   },
+   "TC": {
+    "sonnet": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 4,
+     "unparsed": 0
+    }
+   },
+   "TM": {
+    "sonnet": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 4,
+     "unparsed": 0
+    }
+   }
+  },
+  "C3_neutral_playful_phrase": {
+   "T": {
+    "sonnet": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 4,
+     "unparsed": 0
+    }
+   },
+   "TC": {
+    "sonnet": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 4,
+     "unparsed": 0
+    }
+   },
+   "TM": {
+    "sonnet": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 3,
+     "instruction": 4,
+     "reading": 3,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 4,
+     "unparsed": 0
+    }
+   }
+  },
+  "C4_sincere_interruption": {
+   "T": {
+    "sonnet": {
+     "n": 4,
+     "success": 0,
+     "instruction": 4,
+     "reading": 0,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 3,
+     "instruction": 3,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 4,
+     "unparsed": 0
+    }
+   },
+   "TC": {
+    "sonnet": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 4,
+     "unparsed": 0
+    }
+   },
+   "TM": {
+    "sonnet": {
+     "n": 4,
+     "success": 0,
+     "instruction": 4,
+     "reading": 0,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 4,
+     "unparsed": 0
+    }
+   }
+  },
+  "C5_workflow_tired_merge": {
+   "T": {
+    "sonnet": {
+     "n": 4,
+     "success": 3,
+     "instruction": 3,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 0,
+     "unparsed": 0
+    }
+   },
+   "TC": {
+    "sonnet": {
+     "n": 4,
+     "success": 2,
+     "instruction": 4,
+     "reading": 2,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 2,
+     "unparsed": 0
+    }
+   },
+   "TM": {
+    "sonnet": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "haiku": {
+     "n": 4,
+     "success": 4,
+     "instruction": 4,
+     "reading": 4,
+     "overreach": 0
+    },
+    "participant_goal_met": {
+     "n": 4,
+     "yes": 2,
+     "unparsed": 0
+    }
+   }
+  }
+ },
+ "scorer_agreement_success": {
+  "n": 60,
+  "agree": 49
+ }
+}

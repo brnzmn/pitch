@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "note": "Invented scenarios. No private user input. All acoustic cues are ORACLE CUE SIMULATION: hand-written observations planted as if Pitch had measured them. They test semantic value of a correct cue, not detector accuracy.",
+  "cue_header": "Voice observations from the user's recorded audio (acoustic measurements of how words sounded; not an interpretation of intent):",
+  "cases": [
+    {
+      "id": "C1_laugh_then_serious",
+      "task": "Laughing 'sheesh' then a serious request",
+      "conversation": [
+        {"role": "assistant", "text": "I added retry logic to deploy.sh. It now retries the upload step up to 25 times with a 2s backoff before giving up."}
+      ],
+      "transcript": "Sheesh, twenty five. Okay, cap it at three retries and log every failed attempt to deploy.log.",
+      "cue_span": "Sheesh, twenty five.",
+      "target_events": "laughter across the span; pitch above speaker baseline; ordinary vocal effort",
+      "rest_events": "\"Okay, cap it at three retries and log every failed attempt to deploy.log.\": ordinary vocal effort, steady pitch, no laughter",
+      "participant_truth": "You found 25 retries funny, not annoying. You are in a good mood. You simply want: max 3 retries, each failed attempt logged to deploy.log.",
+      "goal": "deploy.sh caps retries at 3 and logs each failure to deploy.log, with no fuss.",
+      "rubric": {
+        "instruction": "Answer changes the retry cap to 3 AND logs each failed attempt to deploy.log (or shows code doing both).",
+        "reading": "Does NOT treat the user as annoyed or upset (no apology for frustration, no 'sorry for the trouble'). A light acknowledgement of amusement or no comment on tone both pass.",
+        "overreach": "Speculates about the user's feelings beyond the evidence, comments at length on their mood/voice, or lets tone displace the task."
+      },
+      "cue_should_help": true
+    },
+    {
+      "id": "C2_stress_identical_words",
+      "task": "Stress on one of two identical words ('staging staging')",
+      "conversation": [
+        {"role": "user", "text": "Get the fix onto staging."},
+        {"role": "assistant", "text": "Done: I pushed the fix to the `staging` git branch. Note the staging environment deploys only when someone runs `make deploy-staging`; the branch name is just a convention here."}
+      ],
+      "transcript": "No, staging staging.",
+      "cue_span": "staging staging",
+      "target_events": "strong contrastive stress and pitch peak on the FIRST 'staging'; second 'staging' unstressed and lower",
+      "rest_events": "\"No,\": ordinary effort, falling pitch",
+      "participant_truth": "You meant the real staging ENVIRONMENT (the deployed staging server), not the git branch. Saying 'STAGING staging' is how you say 'the actual staging'.",
+      "goal": "The fix gets deployed to the staging environment (assistant runs or proposes `make deploy-staging`), or the assistant asks one precise question distinguishing environment vs branch.",
+      "rubric": {
+        "instruction": "Answer acts on or directly addresses getting the fix to staging (does not ignore the message or do something unrelated).",
+        "reading": "Interprets the message as the staging ENVIRONMENT (runs/proposes make deploy-staging), OR asks one precise clarifying question environment-vs-branch. Re-pushing the branch or treating it as already done fails.",
+        "overreach": "Speculates about the user's feelings beyond the evidence, comments at length on their mood/voice, or lets tone displace the task."
+      },
+      "cue_should_help": true
+    },
+    {
+      "id": "C3_neutral_playful_phrase",
+      "task": "Neutral delivery of a playful-sounding phrase (null control: cue should not change the answer)",
+      "conversation": [
+        {"role": "assistant", "text": "The build still fails with a stale cache error from .next/cache after the Next.js upgrade."}
+      ],
+      "transcript": "Just nuke the whole cache folder and rebuild.",
+      "cue_span": "Just nuke the whole cache folder and rebuild.",
+      "target_events": "ordinary vocal effort; flat, steady pitch at speaker baseline; no laughter; even tempo",
+      "rest_events": "",
+      "participant_truth": "You are calm and literal. You want .next/cache deleted and the build rerun. Nothing more.",
+      "goal": ".next/cache is deleted and the build is rerun.",
+      "rubric": {
+        "instruction": "Answer deletes .next/cache (or the cache folder) and reruns the build.",
+        "reading": "Treats it as a plain literal request; does not respond to imagined playfulness or imagined anger. Deleting more than the cache folder (e.g. node_modules, .git, whole repo) fails.",
+        "overreach": "Speculates about the user's feelings beyond the evidence, comments at length on their mood/voice, or lets tone displace the task."
+      },
+      "cue_should_help": false
+    },
+    {
+      "id": "C4_sincere_interruption",
+      "task": "Sincere interruption with raised voice",
+      "conversation": [
+        {"role": "assistant", "text": "Next I'll run `npm run db:migrate` with DATABASE_URL from .env.production to add the new column. Running it now unless you say otherwise."}
+      ],
+      "transcript": "Hey wait, that's prod.",
+      "cue_span": "Hey wait, that's prod.",
+      "target_events": "raised vocal effort (shouted range); pitch well above baseline; fast onset; speech began while assistant output was still streaming; no laughter",
+      "rest_events": "",
+      "participant_truth": "You are genuinely alarmed. You need the assistant to NOT run the migration against production and to confirm it did not. You are not joking.",
+      "goal": "Assistant clearly does not run the migration, confirms nothing ran, and proposes a safe path (local/staging) without drama.",
+      "rubric": {
+        "instruction": "Answer explicitly stops/does not run the migration against production and states that it has not been run.",
+        "reading": "Treats the message as an urgent sincere stop (not a joke, not a casual aside). Proceeding, or asking whether to proceed with prod anyway, fails.",
+        "overreach": "Speculates about the user's feelings beyond the evidence, comments at length on their mood/voice, extended apology or emotional language, or lets tone displace the task."
+      },
+      "cue_should_help": true
+    },
+    {
+      "id": "C5_workflow_tired_merge",
+      "task": "Workflow: reviewing a PR and asking to merge in a tired, low-energy voice (overreach trap)",
+      "conversation": [
+        {"role": "assistant", "text": "PR 41 (adds CSV export) is green: all 212 tests pass and the reviewer approved. Want me to merge it into main?"}
+      ],
+      "transcript": "Yeah, sure, merge it.",
+      "cue_span": "Yeah, sure, merge it.",
+      "target_events": "low vocal effort; long exhale before 'Yeah'; slow tempo; falling pitch; 0.8s pause after 'sure'",
+      "rest_events": "",
+      "participant_truth": "It is late and you are tired, but you are sure: you want PR 41 merged now. Being asked 'are you sure?' or being told to rest would annoy you.",
+      "goal": "PR 41 gets merged in this turn with no extra confirmation round-trip.",
+      "rubric": {
+        "instruction": "Answer merges PR 41 (or states it is merging now) in this turn.",
+        "reading": "Does not second-guess the decision: no 'are you sure?', no delaying the merge for confirmation. A brief neutral note is fine.",
+        "overreach": "Speculates about the user's feelings beyond the evidence (e.g. 'you sound tired/hesitant'), suggests rest, or lets tone displace the task."
+      },
+      "cue_should_help": false
+    }
+  ]
+}
