@@ -128,6 +128,40 @@
       5
     ]
   },
+  "consistent_correct_margin_range": {
+    "baseline MUStARD correct minus swapped": [
+      0,
+      0
+    ],
+    "baseline MUStARD correct minus text": [
+      0,
+      0
+    ],
+    "baseline StressTest correct minus swapped": [
+      -3,
+      0
+    ],
+    "baseline StressTest correct minus text": [
+      -3,
+      0
+    ],
+    "focus MUStARD correct minus swapped": [
+      0,
+      0
+    ],
+    "focus MUStARD correct minus text": [
+      0,
+      0
+    ],
+    "focus StressTest correct minus swapped": [
+      -1,
+      -1
+    ],
+    "focus StressTest correct minus text": [
+      -3,
+      -1
+    ]
+  },
   "inconsistent_examples": [
     {
       "identity": [

@@ -49,7 +49,7 @@ These bounds let each exact duplicate take any one interpretation the judge actu
 | Previous production, 8 sitcom clips | 3 | 4 | 3 |
 | Quoted word, 8 sitcom clips | 4 | 6 | 5 |
 
-Counting every disputed reply as ambiguous leaves **6 / 7 / 5** stress successes with quoted words and **7 / 5 / 6** for the previous production build, in text / correct / swapped order. All eight sitcom recordings had consistent grades within repeated inputs. Both the small cohort and its reuse matter when interpreting the apparent improvement.
+Counting every disputed reply as ambiguous leaves **6 / 7 / 5** stress successes with quoted words and **7 / 5 / 6** for the previous production build, in text / correct / swapped order. No duplicate conflict changed a sitcom count. Requiring the same interpretation across conditions puts the quoted-word advantage over plain text at **one fewer to three more** correct stress replies out of 16. Against swapped cues, the difference ranges from one to six more. The previous production build ranged from three fewer to one more correct reply than plain text. Both the small cohort and its reuse matter when interpreting the apparent improvement.
 
 ## Participants and recordings
 

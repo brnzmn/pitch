@@ -33,6 +33,7 @@ def main(root,versions):
             result="ambiguous_duplicate" if identity in conflicts else r["original_result"]
             adjusted[" ".join([r["version"],r["dataset"],r["condition"]])][result]+=1
     ranges=defaultdict(lambda: [0,0])
+    margins=defaultdict(lambda: [0,0])
     for rows in groups.values():
         choices={r["selected_reading"] for r in rows}
         partitions=defaultdict(list)
@@ -42,9 +43,19 @@ def main(root,versions):
             hits=[sum(r["intended_reading"]==choice for r in trial_rows) for choice in choices]
             ranges[part][0]+=min(hits)
             ranges[part][1]+=max(hits)
+        for version,dataset in {(r["version"],r["dataset"]) for r in rows}:
+            sample=[r for r in rows if r["version"]==version and r["dataset"]==dataset]
+            for comparator in ("text","swapped"):
+                effects=[]
+                for choice in choices:
+                    hits=Counter(r["condition"] for r in sample if r["intended_reading"]==choice)
+                    effects.append(hits["correct"]-hits[comparator])
+                margin=margins[f"{version} {dataset} correct minus {comparator}"]
+                margin[0]+=min(effects)
+                margin[1]+=max(effects)
     out={"scope":versions,"total_rows":sum(map(len,groups.values())),"unique_inputs":len(groups),"duplicate_groups":len(duplicates),
          "inconsistent_groups":len(conflicts),"inconsistent_rows":sum(map(len,conflicts.values())),
-         "adjusted":dict(adjusted),"consistent_target_range":dict(ranges),"inconsistent_examples":[{"identity":json.loads(k),"ratings":rows} for k,rows in conflicts.items()]}
+         "adjusted":dict(adjusted),"consistent_target_range":dict(ranges),"consistent_correct_margin_range":dict(sorted(margins.items())),"inconsistent_examples":[{"identity":json.loads(k),"ratings":rows} for k,rows in conflicts.items()]}
     save(root/("grade-consistency-"+str(len(versions))+"-versions.json"),out)
     print(out['total_rows'],'ratings,',len(duplicates),'duplicate groups,',len(conflicts),'conflicting,',out['inconsistent_rows'],'affected rows')
 if __name__=="__main__":
