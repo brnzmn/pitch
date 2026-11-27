@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 \"$PLUGIN_ROOT/pitch.py\" hook",
+            "timeout": 12,
+            "statusMessage": "Checking dictated delivery"
+          }
+        ]
+      }
+    ]
+  }
+}
