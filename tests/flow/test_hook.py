@@ -108,6 +108,17 @@ class HookTest(unittest.TestCase):
         self.assertIn('"start":0.25',context)
         self.assertNotIn('"words":',context)
 
+    def test_disagreeing_word_is_bracketed_only_by_verified_flanks(self):
+        self.row("first","Laughing in a sheesh type of manner.")
+        words = ["laughing", "in", "a", "shs", "type", "of", "manner"]
+        self.script(self.aligner, {"words": [{"word": word, "start": i / 10, "end": (i + 1) / 10}
+                                            for i, word in enumerate(words)]})
+        self.script(self.analyzer, {"duration": 1,"cues": [
+            {"kind": "shout", "start": .31, "end": .38, "confidence": .75}]})
+        context = self.hook("Laughing in a sheesh type of manner.")
+        self.assertIn('"betweenWords":[3,5]', context)
+        self.assertNotIn('"words":', context)
+
     def test_disabled_alignment_still_returns_time_ranges(self):
         self.row("first","Use it.")
         self.env["PITCH_ALIGNER"] = str(self.base/"missing")
