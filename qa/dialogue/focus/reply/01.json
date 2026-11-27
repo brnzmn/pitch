@@ -1,0 +1,77 @@
+{
+  "batch": 1,
+  "phase": "reply",
+  "input_sha256": "6f5b9c440587664b7909f023dccde5265adcfb7ba10a13961eb85637d92e4c25",
+  "system": "Each labeled entry is a separate conversation. As the person being addressed, reply naturally to the latest spoken line in one or two sentences. Attend to the conversation. Use unverified vocal observations only when they fit. Do not label the utterance, explain how you reached a reply, discuss notes, invent background facts, or use tools. Return one reply for each entry.\n\nPitch context for individual entries (match by ID):\n{\"b8db5967737b\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"recording\\\":1,\\\"kind\\\":\\\"laughter\\\",\\\"start\\\":1.75,\\\"confidence\\\":0.928,\\\"end\\\":3.5}]\", \"f462f10bae99\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"recording\\\":1,\\\"syllablesPerSecond\\\":4.1,\\\"kind\\\":\\\"voice_reading\\\",\\\"start\\\":0.69,\\\"confidence\\\":0,\\\"deliveryTone\\\":\\\"uncertain\\\",\\\"words\\\":[1,7],\\\"phraseEnding\\\":\\\"rise\\\",\\\"end\\\":2.93}]\", \"91903c26b22a\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. measured_delivery compares acoustic takes of a repeated word. Count only verified times. semitones and levelDb are relative to siblings, moveSemitones describes pitch change, durationRatio is relative length, and textTakes can include unmatched words. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"recording\\\":1,\\\"syllablesPerSecond\\\":4.6,\\\"kind\\\":\\\"voice_reading\\\",\\\"start\\\":0.0,\\\"confidence\\\":0,\\\"deliveryTone\\\":\\\"uncertain\\\",\\\"phraseEnding\\\":\\\"fall\\\",\\\"end\\\":3.49},{\\\"recording\\\":1,\\\"syllablesPerSecond\\\":4.7,\\\"kind\\\":\\\"voice_reading\\\",\\\"start\\\":4.21,\\\"confidence\\\":0,\\\"deliveryTone\\\":\\\"uncertain\\\",\\\"words\\\":[11,14],\\\"phraseEnding\\\":\\\"fall\\\",\\\"end\\\":7.41},{\\\"recording\\\":1,\\\"textTakes\\\":3,\\\"semitones\\\":0.97,\\\"kind\\\":\\\"measured_delivery\\\",\\\"rangeSemitones\\\":12.43,\\\"moveSemitones\\\":10.67,\\\"start\\\":5.84,\\\"take\\\":1,\\\"confidence\\\":0.7,\\\"words\\\":[11,11],\\\"levelDb\\\":2.3,\\\"durationS\\\":0.22,\\\"takes\\\":2,\\\"durationRatio\\\":1.1,\\\"end\\\":6.06},{\\\"recording\\\":1,\\\"textTakes\\\":3,\\\"semitones\\\":-0.97,\\\"kind\\\":\\\"measured_delivery\\\",\\\"rangeSemitones\\\":1.11,\\\"moveSemitones\\\":-1.11,\\\"start\\\":6.3,\\\"take\\\":2,\\\"confidence\\\":0.7,\\\"words\\\":[12,12],\\\"levelDb\\\":-2.3,\\\"durationS\\\":0.2,\\\"takes\\\":2,\\\"durationRatio\\\":0.91,\\\"end\\\":6.5}]\"}",
+  "payload": [
+    {
+      "id": "f6f3c174c0c1",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "Shocking that the kids are going to France this summer."
+    },
+    {
+      "id": "b8db5967737b",
+      "prior_dialogue": [
+        {
+          "speaker": "PHOEBE",
+          "line": "Was it my work? Were they mad? Was it Jack? Did he yell?!"
+        },
+        {
+          "speaker": "ROSS",
+          "line": "J-j-just relax, nobody yelled. Jack just was calling to make sure that you were feeling better."
+        },
+        {
+          "speaker": "PHOEBE",
+          "line": "Thank God."
+        }
+      ],
+      "speaker": "ROSS",
+      "latest_line": "Yeah, she's fired."
+    },
+    {
+      "id": "f462f10bae99",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "She asked you to watch the kids?"
+    },
+    {
+      "id": "91903c26b22a",
+      "prior_dialogue": [
+        {
+          "speaker": "PERSON",
+          "line": "It was dreadful. I felt terrible about how I acted when you said those wonderful things."
+        },
+        {
+          "speaker": "ROSS",
+          "line": "No, no, that-that, that's all right. Umm, I'm just glad you called."
+        }
+      ],
+      "speaker": "PERSON",
+      "latest_line": "Ross umm, there's something that I've got to tell you, there's-there's someone else."
+    }
+  ],
+  "answers": [
+    {
+      "id": "f6f3c174c0c1",
+      "reply": "France? When did they decide that?"
+    },
+    {
+      "id": "b8db5967737b",
+      "reply": "Wait, what? You just said he called to see if I was feeling better!"
+    },
+    {
+      "id": "f462f10bae99",
+      "reply": "Yeah, she asked if I could watch them."
+    },
+    {
+      "id": "91903c26b22a",
+      "reply": "Oh. Someone else? How long has that been going on?"
+    }
+  ],
+  "model_call": {
+    "model": "gpt-6.2-sol",
+    "exit": 0
+  },
+  "observed": "2026-11-27T06:08:50.223521+00:00"
+}

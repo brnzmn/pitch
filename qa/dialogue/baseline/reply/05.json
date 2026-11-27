@@ -1,0 +1,117 @@
+{
+  "batch": 5,
+  "phase": "reply",
+  "input_sha256": "4f90a0d295de14f99f8ab7c6ee9e730625ff82cc614ce7aa1c90a1855e69711c",
+  "system": "Each labeled entry is a separate conversation. As the person being addressed, reply naturally to the latest spoken line in one or two sentences. Attend to the conversation. Use unverified vocal observations only when they fit. Do not label the utterance, explain how you reached a reply, discuss notes, invent background facts, or use tools. Return one reply for each entry.\n\nPitch context for individual entries (match by ID):\n{\"624945f9b35c\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. measured_delivery compares acoustic takes of a repeated word. Count only verified times. semitones and levelDb are relative to siblings, moveSemitones describes pitch change, durationRatio is relative length, and textTakes can include unmatched words. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"syllablesPerSecond\\\":4.6,\\\"phraseEnding\\\":\\\"fall\\\",\\\"deliveryTone\\\":\\\"uncertain\\\",\\\"kind\\\":\\\"voice_reading\\\",\\\"end\\\":3.49,\\\"start\\\":0.0,\\\"confidence\\\":0,\\\"recording\\\":1},{\\\"syllablesPerSecond\\\":4.7,\\\"phraseEnding\\\":\\\"fall\\\",\\\"deliveryTone\\\":\\\"uncertain\\\",\\\"kind\\\":\\\"voice_reading\\\",\\\"end\\\":7.41,\\\"start\\\":4.21,\\\"confidence\\\":0,\\\"recording\\\":1},{\\\"take\\\":1,\\\"rangeSemitones\\\":12.43,\\\"semitones\\\":0.97,\\\"durationRatio\\\":1.1,\\\"kind\\\":\\\"measured_delivery\\\",\\\"end\\\":6.06,\\\"levelDb\\\":2.3,\\\"durationS\\\":0.22,\\\"takes\\\":2,\\\"start\\\":5.84,\\\"moveSemitones\\\":10.67,\\\"confidence\\\":0.7,\\\"textTakes\\\":3,\\\"recording\\\":1},{\\\"take\\\":2,\\\"rangeSemitones\\\":1.11,\\\"semitones\\\":-0.97,\\\"durationRatio\\\":0.91,\\\"kind\\\":\\\"measured_delivery\\\",\\\"end\\\":6.5,\\\"levelDb\\\":-2.3,\\\"durationS\\\":0.2,\\\"takes\\\":2,\\\"start\\\":6.3,\\\"moveSemitones\\\":-1.11,\\\"confidence\\\":0.7,\\\"textTakes\\\":3,\\\"recording\\\":1}]\", \"d955859ab177\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"syllablesPerSecond\\\":4.0,\\\"phraseEnding\\\":\\\"rise\\\",\\\"deliveryTone\\\":\\\"frustrated\\\",\\\"kind\\\":\\\"voice_reading\\\",\\\"end\\\":5.02,\\\"start\\\":0.0,\\\"confidence\\\":1.0,\\\"recording\\\":1},{\\\"kind\\\":\\\"laughter\\\",\\\"end\\\":5,\\\"start\\\":2.75,\\\"confidence\\\":0.984,\\\"recording\\\":1}]\"}",
+  "payload": [
+    {
+      "id": "0bf614dceecc",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "Shocking that the kids are going to France this summer."
+    },
+    {
+      "id": "624945f9b35c",
+      "prior_dialogue": [
+        {
+          "speaker": "PERSON",
+          "line": "He switched over to high-energy radiation research, had a little mishap, and now the other guys are uncomfortable sitting next to him."
+        },
+        {
+          "speaker": "PERSON",
+          "line": "You're in?"
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Yeah, sure, why not?"
+        },
+        {
+          "speaker": "PERSON",
+          "line": "Great, we rehearse on Tuesdays at your place."
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Why at my place?"
+        },
+        {
+          "speaker": "PERSON",
+          "line": "Department of Energy said our regular space is kind of a hot zone."
+        },
+        {
+          "speaker": "PERSON",
+          "line": "Nice meeting you."
+        },
+        {
+          "speaker": "PENNY",
+          "line": "Yeah, you, too.\nLeonard, I didn't know you played the cello."
+        }
+      ],
+      "speaker": "LEONARD",
+      "latest_line": "Yeah, my parents felt that naming me Leonard and putting me in Advanced Placement classes wasn't getting me beaten up enough."
+    },
+    {
+      "id": "d955859ab177",
+      "prior_dialogue": [
+        {
+          "speaker": "SHELDON",
+          "line": "Oh, no! I can't!"
+        },
+        {
+          "speaker": "BERNADETTE",
+          "line": "Hurry! \nWe're running out of time!"
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "- Okay."
+        },
+        {
+          "speaker": "BERNADETTE",
+          "line": "Just do it!"
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "Oh, God!\nOne... two...\nthree!"
+        },
+        {
+          "speaker": "HOWARD",
+          "line": "Trick or treat, bubbeleh."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "What?\n(laughing)"
+        }
+      ],
+      "speaker": "SHELDON",
+      "latest_line": "No. You mean this was all a ruse? Oh, how could I be so stu..."
+    },
+    {
+      "id": "beaf2cb0aeb2",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "He drove three hours to see this concert?"
+    }
+  ],
+  "answers": [
+    {
+      "id": "0bf614dceecc",
+      "reply": "Wait, France? When did that happen?"
+    },
+    {
+      "id": "624945f9b35c",
+      "reply": "Well, I think the cello’s kind of cool. Will you play me something?"
+    },
+    {
+      "id": "d955859ab177",
+      "reply": "You can finish that sentence if you want, Sheldon. I’m already having a pretty good night."
+    },
+    {
+      "id": "beaf2cb0aeb2",
+      "reply": "Three hours? I hope they played his favorite song."
+    }
+  ],
+  "model_call": {
+    "model": "gpt-6.2-sol",
+    "exit": 0
+  },
+  "observed": "2026-11-27T06:04:57.846893+00:00"
+}

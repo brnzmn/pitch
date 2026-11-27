@@ -1,0 +1,13 @@
+{
+  "source_revision": "526bfaf69b68783dcc685558589882fca498c602",
+  "sha256": {
+    "pitch.py": "4042170b9217a4a1f923c6cb641a209af29a40668169c5e42459aa6535fadfa0",
+    "conversation.py": "aa3e39655cdc813d620d326cee6bf68dc9dc6ce6958f6457743a2074fa18e9e4",
+    "holdout.json": "cb547591e8ec6c64cc6e103ab90cb441f3946e31cbc10b922b9b113a07f6d51e",
+    "cues.json": "3b58803c9e0d7a1249d79fba7543701c1c96d73adb43afede41401b9017d005f",
+    "meaning.json": "59452ade346424f3c37653bdcfb938533a362c8ecedb781dba36948ad1152a26",
+    "pitch-align": "2a3758a1bad5b7785d2b83080c3afcf4a384027f2423c3e641fc0938e1d4bcaf"
+  },
+  "cohort_sha256": "bb103431cf5d6b49acf02bacab9ca50d167122ace040e50edbd2a19322fc6ec2",
+  "mode": "shipping voice readings and conservative word anchors"
+}

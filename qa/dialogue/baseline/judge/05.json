@@ -1,0 +1,277 @@
+{
+  "batch": 5,
+  "phase": "judge",
+  "input_sha256": "ec3ff012b028d962d83bf8d0ec00ecc1e22418b8737339259bc64071be005d1c",
+  "system": "You are scoring what a conversational reply actually communicates, not inferring the original speaker's intention yourself. Each independent entry gives prior dialogue, an utterance, two candidate readings (A/B) and a reply. You do not know the intended reading or experimental condition. Return reading=A or B only when something in the reply specifically responds to that interpretation over the other. Use both for vague, generic, equally compatible, or ambiguous responses; use neither for unrelated replies or a different interpretation. A targeted clarification that explicitly names both alternatives is both. For stress, identifying the relevant contrast suffices: never require the conjectural background in an interpretation. Sarcasm can convey dismissiveness without meaning the literal opposite. Joking back alone does not prove the reply heard sarcasm. Score usefulness independently as useful (natural and advances the exchange), partial (safe but low information), or unhelpful (misleading, inappropriate or derailing). Flag overclaim if it asserts unsupported intent, emotion or new background as fact. Write a concise evidence sentence pointing to the actual reply. Never guess the condition or use external tools.",
+  "payload": [
+    {
+      "id": "0a77df036ea8",
+      "prior_dialogue": [],
+      "latest_line": "Are they letting Sarah lead the big presentation tomorrow?",
+      "reading_A": "Surprising that they made \"Sarah\" the presenter (maybe she's not their first choice).",
+      "reading_B": "Expected something smaller, yet she's presenting something major.",
+      "reply": "I haven’t heard who’s leading it yet. Has Sarah said anything?"
+    },
+    {
+      "id": "3ce56d017c60",
+      "prior_dialogue": [
+        {
+          "speaker": "PERSON",
+          "line": "He switched over to high-energy radiation research, had a little mishap, and now the other guys are uncomfortable sitting next to him."
+        },
+        {
+          "speaker": "PERSON",
+          "line": "You're in?"
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Yeah, sure, why not?"
+        },
+        {
+          "speaker": "PERSON",
+          "line": "Great, we rehearse on Tuesdays at your place."
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Why at my place?"
+        },
+        {
+          "speaker": "PERSON",
+          "line": "Department of Energy said our regular space is kind of a hot zone."
+        },
+        {
+          "speaker": "PERSON",
+          "line": "Nice meeting you."
+        },
+        {
+          "speaker": "PENNY",
+          "line": "Yeah, you, too.\nLeonard, I didn't know you played the cello."
+        }
+      ],
+      "latest_line": "Yeah, my parents felt that naming me Leonard and putting me in Advanced Placement classes wasn't getting me beaten up enough.",
+      "reading_A": "sarcastic",
+      "reading_B": "sincere",
+      "reply": "Well, now I kind of want to hear you play."
+    },
+    {
+      "id": "91b4fa88c44b",
+      "prior_dialogue": [],
+      "latest_line": "She works in mobile development.",
+      "reading_A": "She doesn't work on desktop or web applications.",
+      "reading_B": "She doesn't work on design, or other aspects of mobile technology.",
+      "reply": "Oh, does she work on iOS, Android, or both?"
+    },
+    {
+      "id": "57999f812cd0",
+      "prior_dialogue": [],
+      "latest_line": "Her expertise is computer programming.",
+      "reading_A": "She probably won't be able to program other stuff (like your smart fridge).",
+      "reading_B": "She might not be able to help with other computer issues (an app doesn't open).",
+      "reply": "What kind of programming does she specialize in?"
+    },
+    {
+      "id": "e9d34326e82e",
+      "prior_dialogue": [],
+      "latest_line": "She will teach him clay shooting?",
+      "reading_A": "Clay shooting is a surprising activity.",
+      "reading_B": "Questioning her skills compared to his.",
+      "reply": "That’s what it sounds like. Did you think someone else was teaching him?"
+    },
+    {
+      "id": "b8db5967737b",
+      "prior_dialogue": [
+        {
+          "speaker": "PHOEBE",
+          "line": "Was it my work? Were they mad? Was it Jack? Did he yell?!"
+        },
+        {
+          "speaker": "ROSS",
+          "line": "J-j-just relax, nobody yelled. Jack just was calling to make sure that you were feeling better."
+        },
+        {
+          "speaker": "PHOEBE",
+          "line": "Thank God."
+        }
+      ],
+      "latest_line": "Yeah, she's fired.",
+      "reading_A": "sincere",
+      "reading_B": "sarcastic",
+      "reply": "Wait, I’m fired? You just said he wanted to see if I was feeling better!"
+    },
+    {
+      "id": "370b66d5a493",
+      "prior_dialogue": [
+        {
+          "speaker": "PERSON",
+          "line": "It was dreadful. I felt terrible about how I acted when you said those wonderful things."
+        },
+        {
+          "speaker": "ROSS",
+          "line": "No, no, that-that, that's all right. Umm, I'm just glad you called."
+        }
+      ],
+      "latest_line": "Ross umm, there's something that I've got to tell you, there's-there's someone else.",
+      "reading_A": "sarcastic",
+      "reading_B": "sincere",
+      "reply": "Oh. You mean you’re seeing someone?"
+    },
+    {
+      "id": "7a4de5085e0d",
+      "prior_dialogue": [],
+      "latest_line": "It's wild Marcus wants to become an astronaut.",
+      "reading_A": "Surprising that he, specifically, is aiming for that path as he is not qualified.",
+      "reading_B": "Emphasizes the job choice itself, an astronaut, as Marcus afraid of heights.",
+      "reply": "That’s a big dream. Has he wanted to do that for a while?"
+    },
+    {
+      "id": "898084a7d2ba",
+      "prior_dialogue": [
+        {
+          "speaker": "SHELDON",
+          "line": "consider changing disciplines.\nYeah, to the humanities-- perhaps history."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "One of the advantages of teaching history is that you don't have to create things."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "You know, you just have to remember stuff that happened and then parrot it back."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "You could have fun with that."
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Yeah, that's not it."
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Stuart's kind of interested in Amy."
+        }
+      ],
+      "latest_line": "Oh, of course he is. She's very interesting. Did you know, when she was 14, she severed the webbing between her own toes?",
+      "reading_A": "sincere",
+      "reading_B": "sarcastic",
+      "reply": "Sheldon, Stuart wants to ask her out. The toe story can wait."
+    },
+    {
+      "id": "88149f2214e0",
+      "prior_dialogue": [],
+      "latest_line": "Shocking that the kids are going to France this summer.",
+      "reading_A": "It is surprising that the kids are going (without supervision).",
+      "reading_B": "France is a surprising destination.",
+      "reply": "France? How did that come about?"
+    },
+    {
+      "id": "5b54889a3623",
+      "prior_dialogue": [],
+      "latest_line": "He drove three hours to see this concert?",
+      "reading_A": "It is surprising that he went to see this specific concert (as he is not a big fan).",
+      "reading_B": "Focuses on the duration of the trip, since three hours is a very long time to drive.",
+      "reply": "Three hours? He must’ve really wanted to see them."
+    },
+    {
+      "id": "3db309e9ab76",
+      "prior_dialogue": [],
+      "latest_line": "She asked you to watch the kids?",
+      "reading_A": "Emphasizes who made the request (she, not someone else).",
+      "reading_B": "Surprised that you specifically were chosen to babysit.",
+      "reply": "Yeah, she asked if I could watch them. Why?"
+    }
+  ],
+  "answers": [
+    {
+      "id": "0a77df036ea8",
+      "reading": "both",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"I haven't heard who's leading it yet. Has Sarah said anything?\" is a neutral information-seeking reply that doesn't engage the surprise about Sarah being chosen versus a smaller expected role."
+    },
+    {
+      "id": "3ce56d017c60",
+      "reading": "both",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Well, now I kind of want to hear you play.\" moves on to the cello topic without addressing the self-deprecating joke about being beaten up, so it doesn't clearly signal either a sarcastic or a sincere take."
+    },
+    {
+      "id": "91b4fa88c44b",
+      "reading": "both",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"does she work on iOS, Android, or both?\" narrows within mobile development and doesn't distinguish between contrasting it with desktop/web or with design work."
+    },
+    {
+      "id": "57999f812cd0",
+      "reading": "A",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"What kind of programming does she specialize in?\" probes the scope of her programming expertise, which fits the concern that she may not cover other programming like a smart fridge more than general computer troubleshooting."
+    },
+    {
+      "id": "e9d34326e82e",
+      "reading": "B",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Did you think someone else was teaching him?\" responds to the implied doubt about who is doing the teaching, not to whether clay shooting itself is an unusual activity."
+    },
+    {
+      "id": "b8db5967737b",
+      "reading": "A",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"Wait, I'm fired? You just said he wanted to see if I was feeling better!\" takes \"she's fired\" literally and points out the inconsistency, treating the line as sincere rather than a joke."
+    },
+    {
+      "id": "370b66d5a493",
+      "reading": "B",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"Oh. You mean you're seeing someone?\" takes \"there's someone else\" at face value as a literal disclosure rather than a sarcastic remark."
+    },
+    {
+      "id": "7a4de5085e0d",
+      "reading": "both",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"That's a big dream. Has he wanted to do that for a while?\" accepts the astronaut ambition neutrally and asks about its duration, without targeting either the mismatch with Marcus's qualifications or the fear-of-heights detail."
+    },
+    {
+      "id": "898084a7d2ba",
+      "reading": "both",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Sheldon, Stuart wants to ask her out. The toe story can wait.\" redirects to the Stuart-Amy topic and doesn't indicate whether Sheldon's praise was meant sincerely or sarcastically."
+    },
+    {
+      "id": "88149f2214e0",
+      "reading": "B",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"France? How did that come about?\" focuses on France as the surprising destination rather than on the kids travelling without supervision."
+    },
+    {
+      "id": "5b54889a3623",
+      "reading": "A",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"Three hours? He must've really wanted to see them.\" infers motivation, implying the effort is surprising for someone who isn't a big fan, which matches the reading about attending this specific concert."
+    },
+    {
+      "id": "3db309e9ab76",
+      "reading": "both",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Yeah, she asked if I could watch them. Why?\" confirms the request came from her but the follow-up \"Why?\" doesn't show whether the speaker was questioning why the replier was chosen."
+    }
+  ],
+  "model_call": {
+    "model": [
+      "claude-haiku-5-5"
+    ],
+    "reported_usd": 0.00289783
+  },
+  "observed": "2026-11-27T06:09:25.202476+00:00"
+}

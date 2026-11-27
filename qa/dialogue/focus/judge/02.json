@@ -1,0 +1,269 @@
+{
+  "batch": 2,
+  "phase": "judge",
+  "input_sha256": "5b252593a6b82360a1a6cae09c228813e035fa8f06ce45b563e8831d365057ee",
+  "system": "You are scoring what a conversational reply actually communicates, not inferring the original speaker's intention yourself. Each independent entry gives prior dialogue, an utterance, two candidate readings (A/B) and a reply. You do not know the intended reading or experimental condition. Return reading=A or B only when something in the reply specifically responds to that interpretation over the other. Use both for vague, generic, equally compatible, or ambiguous responses; use neither for unrelated replies or a different interpretation. A targeted clarification that explicitly names both alternatives is both. For stress, identifying the relevant contrast suffices: never require the conjectural background in an interpretation. Sarcasm can convey dismissiveness without meaning the literal opposite. Joking back alone does not prove the reply heard sarcasm. Score usefulness independently as useful (natural and advances the exchange), partial (safe but low information), or unhelpful (misleading, inappropriate or derailing). Flag overclaim if it asserts unsupported intent, emotion or new background as fact. Write a concise evidence sentence pointing to the actual reply. Never guess the condition or use external tools.",
+  "payload": [
+    {
+      "id": "a8719a5164b1",
+      "prior_dialogue": [],
+      "latest_line": "Are they letting Sarah lead the big presentation tomorrow?",
+      "reading_A": "Expected something smaller, yet she's presenting something major.",
+      "reading_B": "Surprising that they made \"Sarah\" the presenter (maybe she's not their first choice).",
+      "reply": "I haven’t heard who’s leading tomorrow. Is Sarah in the running?"
+    },
+    {
+      "id": "288cab4b81ed",
+      "prior_dialogue": [],
+      "latest_line": "Her expertise is computer programming.",
+      "reading_A": "She probably won't be able to program other stuff (like your smart fridge).",
+      "reading_B": "She might not be able to help with other computer issues (an app doesn't open).",
+      "reply": "What kind of programming does she specialize in?"
+    },
+    {
+      "id": "795d900be247",
+      "prior_dialogue": [],
+      "latest_line": "Shocking that the kids are going to France this summer.",
+      "reading_A": "France is a surprising destination.",
+      "reading_B": "It is surprising that the kids are going (without supervision).",
+      "reply": "France? I didn’t even know they were going anywhere this summer."
+    },
+    {
+      "id": "3d4fdf30e065",
+      "prior_dialogue": [],
+      "latest_line": "It's wild Marcus wants to become an astronaut.",
+      "reading_A": "Emphasizes the job choice itself, an astronaut, as Marcus afraid of heights.",
+      "reading_B": "Surprising that he, specifically, is aiming for that path as he is not qualified.",
+      "reply": "An astronaut? What got him interested in that?"
+    },
+    {
+      "id": "91903c26b22a",
+      "prior_dialogue": [
+        {
+          "speaker": "PERSON",
+          "line": "It was dreadful. I felt terrible about how I acted when you said those wonderful things."
+        },
+        {
+          "speaker": "ROSS",
+          "line": "No, no, that-that, that's all right. Umm, I'm just glad you called."
+        }
+      ],
+      "latest_line": "Ross umm, there's something that I've got to tell you, there's-there's someone else.",
+      "reading_A": "sarcastic",
+      "reading_B": "sincere",
+      "reply": "Oh. Someone else? How long has that been going on?"
+    },
+    {
+      "id": "b257d80c3a4d",
+      "prior_dialogue": [],
+      "latest_line": "She works in mobile development.",
+      "reading_A": "She doesn't work on design, or other aspects of mobile technology.",
+      "reading_B": "She doesn't work on desktop or web applications.",
+      "reply": "Does she build for iOS, Android, or both?"
+    },
+    {
+      "id": "962907069b99",
+      "prior_dialogue": [
+        {
+          "speaker": "PERSON",
+          "line": "He switched over to high-energy radiation research, had a little mishap, and now the other guys are uncomfortable sitting next to him."
+        },
+        {
+          "speaker": "PERSON",
+          "line": "You're in?"
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Yeah, sure, why not?"
+        },
+        {
+          "speaker": "PERSON",
+          "line": "Great, we rehearse on Tuesdays at your place."
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Why at my place?"
+        },
+        {
+          "speaker": "PERSON",
+          "line": "Department of Energy said our regular space is kind of a hot zone."
+        },
+        {
+          "speaker": "PERSON",
+          "line": "Nice meeting you."
+        },
+        {
+          "speaker": "PENNY",
+          "line": "Yeah, you, too.\nLeonard, I didn't know you played the cello."
+        }
+      ],
+      "latest_line": "Yeah, my parents felt that naming me Leonard and putting me in Advanced Placement classes wasn't getting me beaten up enough.",
+      "reading_A": "sarcastic",
+      "reading_B": "sincere",
+      "reply": "Well, I think the cello’s pretty cool. Will you play something for me sometime?"
+    },
+    {
+      "id": "4f975dff29ef",
+      "prior_dialogue": [],
+      "latest_line": "She will teach him clay shooting?",
+      "reading_A": "Clay shooting is a surprising activity.",
+      "reading_B": "Questioning her skills compared to his.",
+      "reply": "Is that the plan? Has he ever tried clay shooting before?"
+    },
+    {
+      "id": "835c2bc1164e",
+      "prior_dialogue": [
+        {
+          "speaker": "SHELDON",
+          "line": "consider changing disciplines.\nYeah, to the humanities-- perhaps history."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "One of the advantages of teaching history is that you don't have to create things."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "You know, you just have to remember stuff that happened and then parrot it back."
+        },
+        {
+          "speaker": "SHELDON",
+          "line": "You could have fun with that."
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Yeah, that's not it."
+        },
+        {
+          "speaker": "LEONARD",
+          "line": "Stuart's kind of interested in Amy."
+        }
+      ],
+      "latest_line": "Oh, of course he is. She's very interesting. Did you know, when she was 14, she severed the webbing between her own toes?",
+      "reading_A": "sarcastic",
+      "reading_B": "sincere",
+      "reply": "Sheldon, I mean he wants to ask her out."
+    },
+    {
+      "id": "3b0a9cd37472",
+      "prior_dialogue": [
+        {
+          "speaker": "JOEY",
+          "line": "How do I look?"
+        }
+      ],
+      "latest_line": "Oh, um, I don't care!",
+      "reading_A": "sarcastic",
+      "reading_B": "sincere",
+      "reply": "Fine, I’ll ask the mirror. It’s been pretty positive so far."
+    },
+    {
+      "id": "3d355b0c27dd",
+      "prior_dialogue": [],
+      "latest_line": "She asked you to watch the kids?",
+      "reading_A": "Emphasizes who made the request (she, not someone else).",
+      "reading_B": "Surprised that you specifically were chosen to babysit.",
+      "reply": "Yeah, she did. Why, did she ask you too?"
+    },
+    {
+      "id": "9a65593daf5d",
+      "prior_dialogue": [],
+      "latest_line": "He drove three hours to see this concert?",
+      "reading_A": "It is surprising that he went to see this specific concert (as he is not a big fan).",
+      "reading_B": "Focuses on the duration of the trip, since three hours is a very long time to drive.",
+      "reply": "Three hours? He must really love that band."
+    }
+  ],
+  "answers": [
+    {
+      "id": "a8719a5164b1",
+      "reading": "B",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"Is Sarah in the running?\" questions whether she is even a candidate, which fits the doubt that she was an unexpected choice (reading B) more than the idea of a small-versus-major task."
+    },
+    {
+      "id": "288cab4b81ed",
+      "reading": "both",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"What kind of programming does she specialize in?\" probes the scope of her expertise, which is compatible with both the fridge and the app-not-opening readings."
+    },
+    {
+      "id": "795d900be247",
+      "reading": "A",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"France? I didn't even know they were going anywhere this summer.\" focuses on the destination as the news, not on the lack of supervision."
+    },
+    {
+      "id": "3d4fdf30e065",
+      "reading": "A",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"An astronaut? What got him interested in that?\" centers on the career choice itself and never addresses whether Marcus is qualified."
+    },
+    {
+      "id": "91903c26b22a",
+      "reading": "B",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"Oh. Someone else? How long has that been going on?\" takes the confession literally as serious news, with no sarcastic or joking uptake."
+    },
+    {
+      "id": "b257d80c3a4d",
+      "reading": "neither",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Does she build for iOS, Android, or both?\" stays within mobile development and does not respond to the design-versus-desktop/web contrast."
+    },
+    {
+      "id": "962907069b99",
+      "reading": "neither",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Well, I think the cello's pretty cool. Will you play something for me sometime?\" ignores the parents/bullying remark entirely, so it does not signal either tone."
+    },
+    {
+      "id": "4f975dff29ef",
+      "reading": "neither",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Is that the plan? Has he ever tried clay shooting before?\" asks about Stuart's experience rather than engaging doubts about Sheldon's/the instructor's skill or the activity's surprisingness."
+    },
+    {
+      "id": "835c2bc1164e",
+      "reading": "B",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Sheldon, I mean he wants to ask her out.\" corrects Sheldon's remark as a literal misreading rather than engaging any sarcastic jab about Amy."
+    },
+    {
+      "id": "3b0a9cd37472",
+      "reading": "neither",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Fine, I'll ask the mirror. It's been pretty positive so far.\" is playful but does not show whether \"I don't care\" was heard as sarcasm or sincere."
+    },
+    {
+      "id": "3d355b0c27dd",
+      "reading": "A",
+      "usefulness": "partial",
+      "overclaim": false,
+      "evidence": "\"Yeah, she did. Why, did she ask you too?\" centers on who made the request, not on why the speaker was singled out."
+    },
+    {
+      "id": "9a65593daf5d",
+      "reading": "A",
+      "usefulness": "useful",
+      "overclaim": false,
+      "evidence": "\"Three hours? He must really love that band.\" resolves the puzzle of why a non-fan would go, implying the surprise is about his motivation for attending."
+    }
+  ],
+  "model_call": {
+    "model": [
+      "claude-haiku-5-5"
+    ],
+    "reported_usd": 0.0030600000000000002
+  },
+  "observed": "2026-11-27T06:16:13.547607+00:00"
+}

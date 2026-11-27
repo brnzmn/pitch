@@ -1,0 +1,72 @@
+{
+  "batch": 14,
+  "phase": "reply",
+  "input_sha256": "4085b555c8258c1c13e6e8da912a14d8f7f3a229e592dfd030ac56676050cfcf",
+  "system": "Each labeled entry is a separate conversation. As the person being addressed, reply naturally to the latest spoken line in one or two sentences. Attend to the conversation. Use unverified vocal observations only when they fit. Do not label the utterance, explain how you reached a reply, discuss notes, invent background facts, or use tools. Return one reply for each entry.\n\nPitch context for individual entries (match by ID):\n{\"98e4d5cdccfa\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"kind\\\":\\\"rising_pitch\\\",\\\"end\\\":1.2,\\\"start\\\":0.98,\\\"words\\\":[1,1],\\\"confidence\\\":0.8,\\\"recording\\\":1}]\", \"bc7351692d11\": \"Pitch delivery observations for the current user message. Respond to the user's actual request. Use delivery silently in ordinary conversation. If the user asks what was heard, report the observed sound and the words around it, and distinguish uncertain locations. Times are seconds within the numbered recording. Word indices refer to the submitted message, starting at one. takeWords is the entire recording's inclusive text range. afterWord and beforeWord locate the middle of a sound in a speech gap; words gives the inclusive span that touches a detection window; betweenWords gives exclusive flanking anchors. A laugh can accompany teasing or genuine delight. Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can mark a question or simply a continuation. A pause can be a search for a word. Choose the reading that fits the words, context and local evidence. When two readings fit, answer the part common to both; clarify only if the difference changes the action. Preserve explicit instructions. Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. [{\\\"kind\\\":\\\"rising_pitch\\\",\\\"end\\\":1.14,\\\"start\\\":0.86,\\\"words\\\":[3,3],\\\"confidence\\\":0.8,\\\"recording\\\":1}]\"}",
+  "payload": [
+    {
+      "id": "2c42c5d7b4d2",
+      "prior_dialogue": [
+        {
+          "speaker": "ROSS",
+          "line": "Thirty seconds all the questions we can answer"
+        },
+        {
+          "speaker": "MONICA",
+          "line": "You guys are dead, I am so good in lightning rounds."
+        },
+        {
+          "speaker": "CHANDLER",
+          "line": "I majored in lightning rounds, alright! We are gonna destroy you!"
+        },
+        {
+          "speaker": "MONICA",
+          "line": "Wanna bet?"
+        }
+      ],
+      "speaker": "CHANDLER",
+      "latest_line": "I am so confused as to what we have been doing so far."
+    },
+    {
+      "id": "98e4d5cdccfa",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "She will teach him clay shooting?"
+    },
+    {
+      "id": "bc7351692d11",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "Are they letting Sarah lead the big presentation tomorrow?"
+    },
+    {
+      "id": "c74249ebe279",
+      "prior_dialogue": [],
+      "speaker": "Speaker",
+      "latest_line": "It's wild Marcus wants to become an astronaut."
+    }
+  ],
+  "answers": [
+    {
+      "id": "2c42c5d7b4d2",
+      "reply": "We already are betting, Chandler. Now pick a category."
+    },
+    {
+      "id": "98e4d5cdccfa",
+      "reply": "I’m not sure. Did she offer to teach him?"
+    },
+    {
+      "id": "bc7351692d11",
+      "reply": "I haven’t heard. Has Sarah said whether she’s leading it?"
+    },
+    {
+      "id": "c74249ebe279",
+      "reply": "That’s a huge ambition. What got him interested in becoming an astronaut?"
+    }
+  ],
+  "model_call": {
+    "model": "gpt-6.2-sol",
+    "exit": 0
+  },
+  "observed": "2026-11-27T06:06:33.049732+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "source_revision": "da389a4b156475b51f7945006c2e5d9fa4787fd4",
+  "source_sha256": {
+    "personal_reference.py": "e94176b963f666abe9a9777dae47f84497dc27b055982bbb519c09b4f75e78a6",
+    "conversation.py": "a2d93d8a6b9ae90da141df703915fc809bdf870c8210b052557ea4ccdfc19c6b",
+    "pitch.py": "2eddd45c0181571acd98bb3c39d597c67951a6b5f110789e729566a013cd2894",
+    "focus.py": "6a98d863ee945c3aedfc23582b05d97aae50c191d39d001fe3b1c4cb642648c5"
+  },
+  "executables_sha256": {
+    "PITCH_ANALYZER": "278bac1e0060c29e033c87bc558696e16a9aba2a3516f620ce6e4c143f65e996",
+    "PITCH_ALIGNER": "2a3758a1bad5b7785d2b83080c3afcf4a384027f2423c3e641fc0938e1d4bcaf",
+    "PITCH_LAUGHER": "a1c5605fc52962b9fd3f7119c64c631850da7c1a665eedfdc6380a9d10a12f61",
+    "PITCH_MEANING_READER": "b0f6ca14dbb26ba3eaa2663853bf1c33042a27a171c70e3e96785733cf54774b"
+  },
+  "cohort_sha256": "bb103431cf5d6b49acf02bacab9ca50d167122ace040e50edbd2a19322fc6ec2",
+  "audio_text_combinations": 24,
+  "swapped_donor_wording": true,
+  "mode": "Committed warm analyze() and context(), no personal calibration or feedback"
+}

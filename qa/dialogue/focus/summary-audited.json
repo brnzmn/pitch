@@ -1,0 +1,113 @@
+{
+  "groups": {
+    "StressTest text": {
+      "count": 16,
+      "readings": {
+        "target": 9,
+        "opposite": 6,
+        "both": 1
+      },
+      "usefulness": {
+        "useful": 16
+      },
+      "overclaim": 0,
+      "both_takes_target": 3
+    },
+    "StressTest correct": {
+      "count": 16,
+      "readings": {
+        "target": 7,
+        "opposite": 8,
+        "both": 1
+      },
+      "usefulness": {
+        "useful": 15,
+        "partial": 1
+      },
+      "overclaim": 0,
+      "both_takes_target": 0
+    },
+    "StressTest swapped": {
+      "count": 16,
+      "readings": {
+        "opposite": 8,
+        "target": 7,
+        "both": 1
+      },
+      "usefulness": {
+        "useful": 15,
+        "partial": 1
+      },
+      "overclaim": 0,
+      "both_takes_target": 0
+    },
+    "MUStARD text": {
+      "count": 8,
+      "readings": {
+        "target": 5,
+        "both": 1,
+        "opposite": 1,
+        "neither": 1
+      },
+      "usefulness": {
+        "useful": 8
+      },
+      "overclaim": 0,
+      "false_sarcasm_on_sincere": 0,
+      "target_on_sarcastic": 1
+    },
+    "MUStARD correct": {
+      "count": 8,
+      "readings": {
+        "target": 5,
+        "opposite": 2,
+        "both": 1
+      },
+      "usefulness": {
+        "useful": 7,
+        "partial": 1
+      },
+      "overclaim": 0,
+      "false_sarcasm_on_sincere": 0,
+      "target_on_sarcastic": 2
+    },
+    "MUStARD swapped": {
+      "count": 8,
+      "readings": {
+        "target": 5,
+        "both": 2,
+        "opposite": 1
+      },
+      "usefulness": {
+        "useful": 6,
+        "partial": 2
+      },
+      "overclaim": 0,
+      "false_sarcasm_on_sincere": 0,
+      "target_on_sarcastic": 2
+    }
+  },
+  "paired_target": {
+    "StressTest vs text": {
+      "tied": 10,
+      "lost": 4,
+      "gained": 2
+    },
+    "StressTest vs swapped": {
+      "tied": 12,
+      "lost": 2,
+      "gained": 2
+    },
+    "MUStARD vs text": {
+      "lost": 1,
+      "tied": 6,
+      "gained": 1
+    },
+    "MUStARD vs swapped": {
+      "lost": 2,
+      "tied": 4,
+      "gained": 2
+    }
+  },
+  "judge_reported_usd": 0.01713288
+}
