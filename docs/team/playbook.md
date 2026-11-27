@@ -1,6 +1,6 @@
 # Product team operations playbook (product-agnostic)
 
-Draft v0.2. v0.1 2026-11-27T05:20:12Z; v0.2 2026-11-27T05:57:52Z (UTC, from `date -u`). Distilled from the Pitch run; contains no product-specific data.
+Final v1.0. v0.1 2026-11-27T05:20:12Z; v0.2 2026-11-27T05:57:52Z; v1.0 2026-11-27T06:25:35Z (UTC, from `date -u`). Distilled from the Pitch run; contains no product-specific data.
 Fill `<…>` fields per product. Sources listed at the end.
 
 ## 1. Run order
@@ -100,7 +100,39 @@ Only level 5 answers "is it wanted?". State the highest level reached in every r
 - Reporting merge or activation as done when a permission layer blocked it. Record the blocker and the exact remaining step instead.
 - Activating on a shared runtime before the owner gives an informed yes. Explain the trust step, then wait.
 
+## 8. Role roster (fill in at kickoff; check at close)
+
+| Role | Builds | Independent sign-off by | Never does |
+|---|---|---|---|
+| PM | decision log, release go/no-go | the owner's explicit, informed consent for production | grants their own consent |
+| UX/UI | flows, states, copy | UI tester + native-surface QA | closes their own bugs |
+| Input/integration engineers | capture, platform hooks, alignment | QA lane + real-host receipt | counts installation as activation |
+| Interpretation/readout engineers | models or rules that turn signals into meaning | frozen-holdout eval lane | tunes on the holdout |
+| Independent QA/eval | preregistered cases, controls, scorers | evaluator review (section 9) | tests what they built |
+| Simulated users | script piloting, coverage | labelled SIMULATED | stands in for the owner's judgement |
+| Scribe | journal, playbook | reader of the receipts | edits other lanes |
+
+At close, list every lane that is not merged into the main branch, and every claim whose only source is such a lane. Tag those claims as reported.
+
+## 9. Transferable takeaways
+1. **Check what already exists first.** It can remove whole workstreams; in this run it removed a capture path.
+2. **Add new signal only for tasks that ask for it.** Added context changed nothing in a natural reply. It helped in an explicit, scoped check where abstention was allowed. Design the task so that the signal is needed.
+3. **Run shuffled, absent and correct controls on the same input text.** They are the cheapest test of whether a downstream model really uses the signal or simply believes it.
+4. **Allow and count abstention.** "Don't know" from a model is better than a confident wrong answer. Report it as its own column.
+5. **Review the evaluator.** Look for scoring leaks (hidden facts the scorer can see) and judge inconsistency (identical answers scored differently) before trusting a null or a win.
+6. **Treat each of these as its own gate:**
+   - installed;
+   - trusted or activated;
+   - a real end-to-end receipt;
+   - the owner's live check;
+   - the owner's preference.
+
+   A pass at one gate is not a pass at the next. A live check with no input record is not a pass.
+7. **Use the user's own configuration as ground truth** for shortcuts and settings; don't assume platform defaults.
+8. **Synthetic evidence finds bugs; human evidence decides value.** If the human test hasn't run, the release note says so in its first lines.
+
 ## Sources (primary)
+- Pitch run records (worked example): [journal](journal.md), [independent QA](independent-qa.md), [host eval](host-eval.md), [native QA](native-qa.md), [simulations](simulations.md), [research](research.md).
 - Anthropic, "How we built our multi-agent research system" (2025).
 - Anthropic, "Demystifying evals for AI agents".
 - GOV.UK Service Manual, "Using moderated usability testing".

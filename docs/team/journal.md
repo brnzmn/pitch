@@ -221,3 +221,61 @@ Results are recorded in the next entry, once the run returns and has been verifi
   - There was no step for products that cannot recruit humans.
 - **Also added to v0.2:** an evidence ladder, a section on context that a downstream model will trust, and two release anti-patterns.
 - **Not tested:** whether a human team, or a non-Anthropic model, can run the playbook unaided.
+
+## 2026-11-27T06:25:35Z — Release and close of the run
+
+Evidence read:
+- `git merge --ff-only master` fast-forwarded this lane to `c1aca10` (QA run 3 on the frozen effort head).
+- `git log ecbb998..master`: 21 commits, newest last at 07:22 +01:00.
+- `git for-each-ref` plus `merge-base` found three lanes not yet in master: `claude/pitch-landing` (`8892348`), `claude/pitch-voiceeval` (`7c6a242`) and `codex/pitch-focus-workflow-qa` (`f92771d`).
+- The files linked below, read on master.
+
+**This entry ends the timeline. No new experiments are recorded.**
+
+### Release
+- **Installed version 0.3.1 [observed].** Source: `plugin/.codex-plugin/plugin.json` and `mac/Info.plist`.
+- **Production consent [reported].**
+  - Baran said "enable" after a plain-language explanation.
+  - Only the Pitch command was reviewed, through Codex's official hooks screen.
+  - Afterwards, a fresh hooks list showed it trusted, and the regular desktop runtime produced an actual model reply after a morning dictation.
+- **Dictation shortcut [observed].** [README](../../README.md) states left Control + left Command, as read from Baran's own installed Wispr Flow settings [reported].
+- **Codex's built-in dictation [reported].** It supplied no raw recording, so Pitch depends on Flow History.
+- **Latest live done-check: NOT a pass [reported].** The check found no Flow row, so the end-to-end path on Baran's own dictation has no receipt from that check.
+
+### Final evidence
+| Claim | Status | Source |
+|---|---|---|
+| Learned shout detector, frozen head, RISC panel with reference: sensitivity 32/32; false positives on normal speech 2/32 | observed | [independent-qa.md](independent-qa.md) run 3; `qa/evidence/run3-risc-panel-d755db1d.json` |
+| Harvard English ordinary sentences: 4/24 misclassified | observed | [effort.md](../effort.md) external negative control; [audio.md](../audio.md) original rule |
+| RISC is Japanese read speech | observed caveat | independent-qa.md run 3 |
+| Whole-window laughter + events, held-out Buckeye: 43/48 between words, 2/7 while speaking, 0/48 ordinary | **reported**; not in a committed file I found | [laugh/README.md](../../laugh/README.md) has the earlier held-out rows (best 30/48, 1/7, 0/48) |
+| Native app: accessibility permissions let the first screen open; label set/clear and clipboard tested through a real-model + pasteboard fixture; final click in the native GUI **unverified** | observed (commit `49cc5ec`: "native UI unverified") | [native-qa.md](native-qa.md) |
+| Quoted-word renderer, built after correctly stressed audio got the same natural reply as text alone | observed commits `881cf6f`, `da389a4` | [focus.md](../focus.md) |
+| Explicit-check task, 10 untouched same-text pairs: correct cues 8/20 right, 2 wrong, 10 abstained; text alone 20 abstained; swapped cues 0 correct | **reported**; prereg pinned in `f92771d`, not yet in master | `qa/focus-workflow/preregistration.md` on that branch |
+| 24-record dialogue diagnostic: no consistent general advantage, after the reviewer fixed secret-backstory scoring and found an inconsistent judge on identical answers | **reported** | none found in git |
+| Host followed shuffled cues 12/12 (earlier stage) | observed | [host-eval.md](host-eval.md) |
+| Human desirability, blind A/B by Baran | **not run** | independent-qa.md (H1) |
+
+### Final role roster [roles reported; lanes observed]
+| Role | Lanes | Independent sign-off |
+|---|---|---|
+| PM | lead session | release consent asked of Baran, not self-granted |
+| UX/UI | ux, landing | history (UI tester), nativeqa |
+| Audio/ASR integration | speech, flow, align, contour, laughter, focus | qa, hosttest, laughed-word QA |
+| Semantic readout | meaning, feedback | voiceeval (frozen holdout), focus-workflow QA |
+| Independent QA/eval | qa, nativeqa, hosttest, voiceeval, focus-workflow-qa | n/a; did not build what they tested |
+| Simulated users | simulation | labelled simulated; never counted as human evidence |
+| Scribe | scribe | only this file and the playbook |
+
+### What understanding of meaning actually reached
+- The system measures how words were said: effort, laughter location, stress on a specific word, and repetition contours.
+- It places those measurements on verified words. The speaker can confirm intent, and confirmed labels are never used for automatic training.
+- On same-text pairs, the only demonstrated benefit is narrow (reported): an explicit check with quoted words got 8/20 right with correct cues and 0 with swapped cues. The model abstained instead of guessing in 10 cases.
+- In open dialogue there is no consistent advantage (reported).
+- Meaning to the speaker is not yet shown: the human A/B is not run, and the last live check had no Flow row.
+
+### Closing retrospective
+- **Context only works when the task asks for it.** A natural reply ignored correct stress. An explicit, quoted-word check used it, and abstention protected against wrong guesses.
+- **Shuffled and absent controls were the most informative tests of the run.** They exposed "believes any cue" (12/12) early, and confirmed later that swapped cues give 0 correct.
+- **Scoring tools can be wrong too.** The scoring had a defect around a secret backstory, and a judge scored identical answers differently. Review the evaluator before trusting a null or a win.
+- **Consent and receipts are separate gates.** Trust was granted and a real reply received. A later live check still failed to find its input, so done stays open.
