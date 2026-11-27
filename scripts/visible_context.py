@@ -2,7 +2,7 @@
 import re
 
 WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.UNICODE)
-NAMES = {"laughter": "laughter", "shout": "raised voice", "emphasis": "emphasis",
+NAMES = {"speaker_confirmed": "speaker-confirmed meaning", "voice_reading": "voice reading", "laughter": "laughter", "shout": "raised voice", "emphasis": "emphasis",
          "pause": "a pause", "rising_pitch": "rising pitch", "measured_delivery": "a repeated word"}
 
 
@@ -18,7 +18,9 @@ def render(text, cues):
         return "“" + " ".join(excerpt) + "”"
 
     lines = []
-    for cue in sorted(cues, key=lambda c: (c.get("recording", 1), c["start"]))[:24]:
+    # Speaker corrections must remain visible even on a long annotated recording.
+    chosen = sorted(cues, key=lambda c: c["kind"] != "speaker_confirmed")[:24]
+    for cue in sorted(chosen, key=lambda c: (c.get("recording", 1), c["start"])):
         name = NAMES.get(cue["kind"])
         if name is None:
             continue
@@ -45,6 +47,23 @@ def render(text, cues):
             if "semitones" in cue:
                 name += f", {cue['semitones']:+.1f} semitones relative to the other takes"
             name += f", {cue['durationS']:.2f} seconds"
+        if cue["kind"] == "voice_reading":
+            tone = cue.get("deliveryTone")
+            ending = cue.get("phraseEnding")
+            observations = []
+            if tone and tone != "uncertain":
+                observations.append(f"the voice may sound {tone}")
+            if ending in ("rise","fall"):
+                observations.append("the phrase ended with " + ("rising pitch" if ending == "rise" else "falling pitch"))
+            if cue.get("ironyScore", 0) >= .5:
+                observations.append("the delivery may invite a nonliteral reading if it fits the conversation")
+            if not observations:
+                continue
+            name = ", ".join(observations)
+        elif cue["kind"] == "speaker_confirmed":
+            labels = {"playful":"playful or teasing", "appreciation":"sincere appreciation", "correction":"a correction",
+                      "question":"a question", "instruction":"an emphatic instruction", "unsure":"uncertain"}
+            name = "I marked my intended meaning as " + labels[cue["speakerIntent"]]
         lines.append(f"At {cue['start']:.2f}–{cue['end']:.2f}s{location}: {name}.")
     if not lines:
         return ""

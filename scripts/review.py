@@ -27,7 +27,7 @@ def make_review(key, output=None):
         if not audio:
             raise ValueError("Local audio for this take has expired.")
         with contextlib.closing(pitch.state_connection()) as state:
-            cues = pitch.analyze(db, [row], 120, state=state, warm=True)
+            cues = [c for c in pitch.analyze(db, [row], 120, state=state, warm=True) if c["kind"] != "speaker_confirmed"]
     with wave.open(io.BytesIO(audio[0]), "rb") as wav:
         duration = wav.getnframes() / wav.getframerate()
     with tempfile.TemporaryDirectory(prefix="pitch-review-") as work:

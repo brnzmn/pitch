@@ -17,6 +17,7 @@ import time
 import unicodedata
 
 from personal_reference import reference_for
+import conversation
 
 APP = "com.openai.codex"
 SUPPORT = Path.home() / "Library/Application Support"
@@ -30,13 +31,14 @@ HISTORY_FIELDS = "transcriptEntityId, timestamp, app, duration, status, pastedTe
 WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.UNICODE)
 # Repeat-word delivery: measured, never inferred. Only these keys reach the model.
 REPEAT_KIND = "measured_delivery"
+CONVERSATIONAL = {"speaker_confirmed", "voice_reading"}
 CUE_KEYS = {"kind", "start", "end", "confidence", "recording", "words", "betweenWords", "afterWord", "beforeWord", "take", "takes",
-            "textTakes", "semitones", "rangeSemitones", "moveSemitones", "levelDb", "durationS", "durationRatio"}
+            "textTakes", "semitones", "rangeSemitones", "moveSemitones", "levelDb", "durationS", "durationRatio", "speakerIntent", "scope", "onCue", "takeWords", "deliveryTone", "phraseEnding", "ironyScore", "syllablesPerSecond"}
 DEMONSTRATIVES = {"this", "that", "these", "those"}
 FUNCTION_WORDS = set("""a an the and or but if so of to in on at by for from with as is are was were be been am
 do does did have has had i you he she it we they me him her us them my your his its our their what which who how
 why when where not no yes can could will would shall should may might must just than then there here also very
-really like um uh oh okay ok well right""".split())
+between over under about into out really like um uh oh okay ok well right""".split())
 REPEAT_GAP = 4.0
 MAX_VOICED = 100000
 
@@ -341,17 +343,23 @@ def analyze(db, rows, budget, state=None, warm=False):
     aligner = Path(os.environ.get("PITCH_ALIGNER", DEFAULT_ALIGNER))
     laugh_path = os.environ.get("PITCH_LAUGHER", str(SUPPORT / "Pitch/laugh/bin/pitch-laugh"))
     laugher = Path(laugh_path) if laugh_path else None
+    reader_path = os.environ.get("PITCH_MEANING_READER", str(conversation.READER))
+    reader = Path(reader_path) if reader_path else None
     deadline = time.monotonic() + budget
     segments = []
     with tempfile.TemporaryDirectory(prefix="pitch-") as tmp:
         for idx, row in enumerate(rows, 1):
             reference = reference_for(db, row["transcriptEntityId"])
-            key = digest(capture_key(row, analyzer, aligner) + "\n" + reference + str(model_stamp(laugher) if laugher else None) + "7")
+            key = digest(capture_key(row, analyzer, aligner) + "\n" + reference + str(model_stamp(laugher) if laugher else None) + str(model_stamp(reader) if reader else None) + "10")
             text = recording_text(row)
             cached = state.execute("SELECT cues FROM prepared WHERE capture = ?", (key,)).fetchone() if state else None
+            if state and not cached:
+                cached = state.execute("SELECT cues FROM partial_prepared WHERE capture=? AND retry_after>?",
+                                       (key, time.time())).fetchone()
             if cached:
-                segments.append((None, text, json.loads(cached[0]), key, []))
+                segments.append((None, text, json.loads(cached[0]), key, [], True))
                 continue
+            complete = True
             wav = db.execute("SELECT audio FROM History WHERE transcriptEntityId = ? AND length(audio) BETWEEN 44 AND ?",
                              (row["transcriptEntityId"], MAX_BYTES)).fetchone()
             if not wav or not isinstance(wav[0], bytes) or wav[0][:4] != b"RIFF" or wav[0][8:12] != b"WAVE":
@@ -375,12 +383,21 @@ def analyze(db, rows, budget, state=None, warm=False):
                             if not overlaps:
                                 cues.append(event)
                 except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
-                    pass
-            segments.append((path, text, cues, key, voiced_frames(info)))
+                    complete = False
+            if reader and reader.is_file():
+                # Preserve enough synchronous time for alignment. Warming and replay
+                # can cover longer mixed dictations without delaying the host submit.
+                reader_deadline = min(deadline - 1.1, time.monotonic() + (35 if budget > 10 else 1.1))
+                try:
+                    reading = tool_json(reader, path, reader_deadline)
+                    cues.extend(conversation.windows(reading, info["duration"]))
+                except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
+                    complete = False
+            segments.append((path, text, cues, key, voiced_frames(info), complete))
         # Preserve acoustics for all matched recordings before doing optional alignment.
         delivery = []
         offset = 0
-        for idx, (path, text, cues, key, voiced) in enumerate(segments, 1):
+        for idx, (path, text, cues, key, voiced, complete) in enumerate(segments, 1):
             repeats = voiced and repeat_candidate(text)
             if path and (cues or repeats) and aligner.is_file():
                 try:
@@ -392,12 +409,30 @@ def analyze(db, rows, budget, state=None, warm=False):
                         cues.extend(repeat_cues(words, voiced, text))
                     word_positions(words, text, cues, 0)
                 except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
-                    pass
+                    complete = False
             if path and warm:
                 with state:
-                    state.execute("INSERT OR REPLACE INTO prepared VALUES (?, ?)", (key, json.dumps(cues)))
+                    if complete:
+                        state.execute("INSERT OR REPLACE INTO prepared VALUES (?, ?)", (key, json.dumps(cues)))
+                        state.execute("DELETE FROM partial_prepared WHERE capture=?", (key,))
+                    else:
+                        state.execute("INSERT OR REPLACE INTO partial_prepared VALUES (?, ?, ?)",
+                                      (key, json.dumps(cues), time.time() + 20))
+            # Personal confirmation can change after inference; never cache it as a model reading.
+            word_count = len(tokens(text))
+            labels = conversation.confirmed(rows[idx - 1]["transcriptEntityId"], float(rows[idx - 1]["duration"]))
+            for label in labels:
+                if word_count:
+                    label["takeWords"] = [1, word_count]
+                if label["scope"] == "event":
+                    match = next((c for c in cues if c["kind"] == label["onCue"]
+                                  and round(c["start"], 2) == round(label["start"], 2)
+                                  and round(c["end"], 2) == round(label["end"], 2)), None)
+                    if match:
+                        label.update({k: match[k] for k in ("words","betweenWords","afterWord","beforeWord") if k in match})
+            cues.extend(labels)
             for cue in cues:
-                for field in ("words", "betweenWords"):
+                for field in ("words", "betweenWords", "takeWords"):
                     if field in cue:
                         cue[field] = [i + offset for i in cue[field]]
                 for field in ("afterWord", "beforeWord"):
@@ -405,7 +440,7 @@ def analyze(db, rows, budget, state=None, warm=False):
                         cue[field] += offset
                 cue["recording"] = idx
                 delivery.append(cue)
-            offset += len(tokens(text))
+            offset += word_count
     return delivery
 
 
@@ -431,9 +466,12 @@ def emitted(cue):
     for key in CUE_KEYS & cue.keys():
         value = cue[key]
         if key == "kind":
-            if value not in KINDS | {REPEAT_KIND}:
+            if value not in KINDS | {REPEAT_KIND} | CONVERSATIONAL:
                 return None
-        elif key in ("words", "betweenWords"):
+        elif key in ("scope","speakerIntent","deliveryTone","phraseEnding","onCue"):
+            if not conversation.fixed_value(key, value):
+                return None
+        elif key in ("words", "betweenWords", "takeWords"):
             if not (isinstance(value, list) and len(value) == 2 and all(type(i) is int and i > 0 for i in value)):
                 continue
         elif not bounded_number(value) or abs(value) > 10000:
@@ -446,22 +484,26 @@ def context(cues):
     cues = [c for c in map(emitted, cues) if c]
     if not cues:
         return ""
-    events = [c for c in cues if c["kind"] != REPEAT_KIND]
+    confirmed = [c for c in cues if c["kind"] == "speaker_confirmed"]
+    readings = [c for c in cues if c["kind"] == "voice_reading"]
+    events = [c for c in cues if c["kind"] in KINDS]
     repeats = [c for c in cues if c["kind"] == REPEAT_KIND]
-    strongest = sorted(events, key=lambda item: -item["confidence"])[:16] + repeats[:12]
+    strongest = (sorted(events, key=lambda item: -item["confidence"])[:16] + repeats[:12]
+                 + confirmed[:10] + conversation.select_readings(readings))
     strongest.sort(key=lambda item: (item["recording"], item["start"]))
     guide = ("Pitch delivery observations for the current user message. Respond to the user's actual request. "
              "Use delivery silently in ordinary conversation. If the user asks what was heard, report the "
              "observed sound and the words around it, and distinguish uncertain locations. "
              "Times are seconds within the numbered recording. Word indices refer to the submitted message, "
-             "starting at one. afterWord and beforeWord locate the middle of a sound in a speech gap; "
+             "starting at one. takeWords is the entire recording's inclusive text range. "
+             "afterWord and beforeWord locate the middle of a sound in a speech gap; "
              "words gives the inclusive span that touches a detection window; betweenWords gives "
              "exclusive flanking anchors. A laugh can accompany teasing or genuine delight. ")
     if repeats:
         guide += ("measured_delivery compares acoustic takes of a repeated word. Count only verified times. "
                   "semitones and levelDb are relative to siblings, moveSemitones describes pitch change, "
                   "durationRatio is relative length, and textTakes can include unmatched words. ")
-    return guide + json.dumps(strongest, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
+    return guide + conversation.POLICY + json.dumps(strongest, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
 
 
 def state_connection():
@@ -472,6 +514,7 @@ def state_connection():
     db.execute("CREATE TABLE IF NOT EXISTS claims (recording TEXT PRIMARY KEY, turn TEXT NOT NULL)")
     db.execute("CREATE TABLE IF NOT EXISTS turns (turn TEXT PRIMARY KEY, prompt TEXT NOT NULL, context TEXT NOT NULL)")
     db.execute("CREATE TABLE IF NOT EXISTS prepared (capture TEXT PRIMARY KEY, cues TEXT NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS partial_prepared (capture TEXT PRIMARY KEY, cues TEXT NOT NULL, retry_after REAL NOT NULL)")
     return db
 
 

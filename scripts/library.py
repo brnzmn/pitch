@@ -36,7 +36,7 @@ def detail(key):
         with contextlib.closing(pitch.state_connection()) as state:
             cues = pitch.analyze(db, [row], 120, state=state, warm=True)
     text = pitch.recording_text(row)
-    return {"id": key, "text": text, "context": render(text, cues), "cues": cues}
+    return {"id": key, "text": text, "context": render(text, cues), "cues": [c for c in cues if c["kind"] != "speaker_confirmed"]}
 
 
 def main():

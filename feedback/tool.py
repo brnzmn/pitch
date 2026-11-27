@@ -30,7 +30,7 @@ INTENTS = {
     "unsure": "Not sure",
 }
 # Cue kinds the analyzer emits; anything else is rejected so labels stay joinable.
-KINDS = ("shout", "laughter", "rising_pitch", "emphasis", "pause", "measured_delivery")
+KINDS = ("shout", "laughter", "rising_pitch", "emphasis", "pause", "measured_delivery", "voice_reading")
 SOURCE = "speaker_confirmed"
 ID_PATTERN = re.compile(r"^[A-Za-z0-9_.:-]{1,128}$")
 MAX_SECONDS = 3600.0
