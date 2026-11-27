@@ -8,6 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "plugin"))
 import pitch
+from visible_context import render
 
 
 def history():
@@ -35,7 +36,7 @@ def detail(key):
         with contextlib.closing(pitch.state_connection()) as state:
             cues = pitch.analyze(db, [row], 120, state=state, warm=True)
     text = pitch.recording_text(row)
-    return {"id": key, "text": text, "context": pitch.context(cues), "cues": cues}
+    return {"id": key, "text": text, "context": render(text, cues), "cues": cues}
 
 
 def main():

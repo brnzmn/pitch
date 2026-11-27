@@ -39,7 +39,7 @@ class HookTest(unittest.TestCase):
         self.script(self.aligner, {"words":[{"word":"this","start":.1,"end":.2},
                                             {"word":"is","start":.24,"end":.42},
                                             {"word":"it","start":.43,"end":.8}]})
-        self.env = {**os.environ, "PLUGIN_ROOT":str(ROOT), "PITCH_FLOW_DB":str(self.flow),
+        self.env = {**os.environ, "PLUGIN_ROOT":str(ROOT), "PITCH_LAUGHER":"", "PITCH_FLOW_DB":str(self.flow),
                     "PITCH_STATE_DIR":str(self.base/"state"), "PITCH_ANALYZER":str(self.analyzer),
                     "PITCH_ALIGNER":str(self.aligner)}
 

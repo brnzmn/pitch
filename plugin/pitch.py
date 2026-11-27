@@ -30,7 +30,7 @@ HISTORY_FIELDS = "transcriptEntityId, timestamp, app, duration, status, pastedTe
 WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.UNICODE)
 # Repeat-word delivery: measured, never inferred. Only these keys reach the model.
 REPEAT_KIND = "measured_delivery"
-CUE_KEYS = {"kind", "start", "end", "confidence", "recording", "words", "betweenWords", "take", "takes",
+CUE_KEYS = {"kind", "start", "end", "confidence", "recording", "words", "betweenWords", "afterWord", "beforeWord", "take", "takes",
             "textTakes", "semitones", "rangeSemitones", "moveSemitones", "levelDb", "durationS", "durationRatio"}
 DEMONSTRATIVES = {"this", "that", "these", "those"}
 FUNCTION_WORDS = set("""a an the and or but if so of to in on at by for from with as is are was were be been am
@@ -261,6 +261,24 @@ def word_positions(words, submitted, cues, offset):
         return [i for i in range(len(haystack) - size + 1) if haystack[i:i + size] == needle]
 
     for cue in cues:
+        if cue["kind"] == "laughter":
+            midpoint = (cue["start"] + cue["end"]) / 2
+            before = [i for i, (_, end) in enumerate(intervals) if end <= midpoint - .08]
+            after = [i for i, (start, _) in enumerate(intervals) if start >= midpoint + .08]
+            if not any(start <= midpoint <= end for start, end in intervals):
+                for side, candidates in (("afterWord", before), ("beforeWord", after)):
+                    if not candidates:
+                        continue
+                    i = candidates[-1] if side == "afterWord" else candidates[0]
+                    delta = midpoint - intervals[i][1] if side == "afterWord" else intervals[i][0] - midpoint
+                    if delta > 1.5:
+                        continue
+                    left = max(0, i - 2) if side == "afterWord" else i
+                    right = i + 1 if side == "afterWord" else min(len(audio_words), i + 3)
+                    anchor = audio_words[left:right]
+                    hits = positions(visible, anchor)
+                    if len(anchor) >= 2 and len(hits) == 1 and len(positions(audio_words, anchor)) == 1:
+                        cue[side] = offset + hits[0] + i - left + 1
         overlap = [i for i, (start, end) in enumerate(intervals)
                    if min(end, cue["end"]) > max(start, cue["start"])]
         if overlap:
@@ -321,12 +339,14 @@ def capture_key(row, analyzer, aligner):
 def analyze(db, rows, budget, state=None, warm=False):
     analyzer = os.environ.get("PITCH_ANALYZER", Path(__file__).parent / "bin/pitch-analyze")
     aligner = Path(os.environ.get("PITCH_ALIGNER", DEFAULT_ALIGNER))
+    laugh_path = os.environ.get("PITCH_LAUGHER", str(SUPPORT / "Pitch/laugh/bin/pitch-laugh"))
+    laugher = Path(laugh_path) if laugh_path else None
     deadline = time.monotonic() + budget
     segments = []
     with tempfile.TemporaryDirectory(prefix="pitch-") as tmp:
         for idx, row in enumerate(rows, 1):
             reference = reference_for(db, row["transcriptEntityId"])
-            key = digest(capture_key(row, analyzer, aligner) + "\n" + reference)
+            key = digest(capture_key(row, analyzer, aligner) + "\n" + reference + str(model_stamp(laugher) if laugher else None) + "6")
             text = recording_text(row)
             cached = state.execute("SELECT cues FROM prepared WHERE capture = ?", (key,)).fetchone() if state else None
             if cached:
@@ -339,7 +359,24 @@ def analyze(db, rows, budget, state=None, warm=False):
             path = Path(tmp) / f"capture-{idx}.wav"
             path.write_bytes(wav[0])
             info = tool_json(analyzer, path, deadline, {**os.environ, "PITCH_NEUTRAL_REFERENCE": reference})
-            segments.append((path, text, clean_cues(info), key, voiced_frames(info)))
+            cues = clean_cues(info)
+            # A second, independently trained event model improves speech-mixed laughs.
+            # Always reserve time for the word aligner and for other submitted takes.
+            if laugher and laugher.is_file() and (warm or budget > 10 or (len(rows) == 1 and info["duration"] <= 8)):
+                extra_deadline = min(deadline - 1.2, time.monotonic() + (45 if budget > 10 else 1.0))
+                try:
+                    extra = tool_json(laugher, path, extra_deadline)
+                    if abs(extra["duration"] - info["duration"]) < .15:
+                        for event in clean_cues(extra):
+                            if event["kind"] != "laughter":
+                                continue
+                            overlaps = any(c["kind"] == "laughter" and
+                                           c["start"] <= event["end"] + .12 and event["start"] <= c["end"] + .12 for c in cues)
+                            if not overlaps:
+                                cues.append(event)
+                except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
+                    pass
+            segments.append((path, text, cues, key, voiced_frames(info)))
         # Preserve acoustics for all matched recordings before doing optional alignment.
         delivery = []
         offset = 0
@@ -360,6 +397,9 @@ def analyze(db, rows, budget, state=None, warm=False):
                 for field in ("words", "betweenWords"):
                     if field in cue:
                         cue[field] = [i + offset for i in cue[field]]
+                for field in ("afterWord", "beforeWord"):
+                    if field in cue:
+                        cue[field] += offset
                 cue["recording"] = idx
                 delivery.append(cue)
             offset += len(tokens(text))
@@ -407,16 +447,18 @@ def context(cues):
     repeats = [c for c in cues if c["kind"] == REPEAT_KIND]
     strongest = sorted(events, key=lambda item: -item["confidence"])[:16] + repeats[:12]
     strongest.sort(key=lambda item: (item["recording"], item["start"]))
-    return ("Pitch observed the following acoustic events in this dictated message. "
-            "Times are seconds within each recording in submission order. Optional words are "
-            "one-based inclusive indices in the submitted message. betweenWords gives exclusive flanking indices when only nearby words agree. "
-            "measured_delivery compares takes of one repeated word the recognizer heard (take of takes; textTakes counts "
-            "it in the text, and a larger count means some takes were not heard as that word): semitones and levelDb are "
-            "relative to the sibling takes, rangeSemitones is the within-word pitch span, moveSemitones the rise (+) or "
-            "fall (-) across the word, durationRatio is relative to siblings. These are measurements, not emotions. "
-            "Use these observations in context. "
-            "A louder voice or a laugh alone does not establish intent or who made the sound. "
-            + json.dumps(strongest, ensure_ascii=True, allow_nan=False, separators=(",", ":")))
+    guide = ("Pitch delivery observations for the current user message. Respond to the user's actual request. "
+             "Use delivery silently in ordinary conversation. If the user asks what was heard, report the "
+             "observed sound and the words around it, and distinguish uncertain locations. "
+             "Times are seconds within the numbered recording. Word indices refer to the submitted message, "
+             "starting at one. afterWord and beforeWord locate the middle of a sound in a speech gap; "
+             "words gives the inclusive span that touches a detection window; betweenWords gives "
+             "exclusive flanking anchors. A laugh can accompany teasing or genuine delight. ")
+    if repeats:
+        guide += ("measured_delivery compares acoustic takes of a repeated word. Count only verified times. "
+                  "semitones and levelDb are relative to siblings, moveSemitones describes pitch change, "
+                  "durationRatio is relative length, and textTakes can include unmatched words. ")
+    return guide + json.dumps(strongest, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
 
 
 def state_connection():
