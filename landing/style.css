@@ -151,7 +151,7 @@ h1 {
 .stage {
   display: grid; grid-template-columns: auto 1fr; align-items: center;
   gap: clamp(18px, 3vw, 40px);
-  margin-top: clamp(28px, 3.4vh, 36px);
+  margin-top: 48px;
 }
 .play {
   --s: clamp(68px, 7vw, 92px);
