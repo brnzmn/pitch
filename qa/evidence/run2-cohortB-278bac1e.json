@@ -1,0 +1,7438 @@
+{
+ "utc": "20261127T054222Z",
+ "binary": "/Users/baranozmen/Documents/ChatGPT/pitch/plugin/bin/pitch-analyze",
+ "binary_sha256": "278bac1e0060c29e033c87bc558696e16a9aba2a3516f620ce6e4c143f65e996",
+ "sne_revision": "7e1f27c5cfa1a1ca175ec73ae2ce8e4b81a98dc7",
+ "cohort": "B",
+ "source_sha256": {
+  "NormalSpeech_Spk13_s3.wav": "9dd1f4033815dcebca7685f88ae8bf6e35fc3fac47d10562e4ff5b29ef670916",
+  "NormalSpeech_Spk13_s4.wav": "fc3943747b09457d0b91eef7f1ad42f8749c8ae4eb46ecc8564538f8d65950e2",
+  "ShoutedSpeech_Spk13_s4.wav": "e1f613b19d46897091dea2cf484839d57beee5bfd4e64d1da33c27cc12472107",
+  "NormalSpeech_Spk13_s5.wav": "74d0446554e9544e273d51df70cecf3b31697ad5fcfe333c0ff127a9f9c403e4",
+  "ShoutedSpeech_Spk13_s5.wav": "3081bad5dc065468cf7330055949bb1f527a6f1c328f3af9f5eda01d665f7999",
+  "NormalSpeech_Spk13_s6.wav": "0ad3764db9eb89642a608b8126f914e5e44fc882e223ba0bc54003df76af7b02",
+  "ShoutedSpeech_Spk13_s6.wav": "e838deebe13894455ee872dd08dad88d01b35201de3ed3d1ab7cd1ab6b286431",
+  "NormalSpeech_Spk14_s3.wav": "6ea61d5739bd81782ed8ea7f9e1ae665f374ab4111800d9822c6c1e721c20caf",
+  "NormalSpeech_Spk14_s4.wav": "863700f9cf23f720a27bbac2899a0f0cfa5a1f171aeb7fc780b6a845dae55656",
+  "ShoutedSpeech_Spk14_s4.wav": "f4d8f3c0bf0670b646eff89b154f950f343ae04f767db8e696db2a0626507ccc",
+  "NormalSpeech_Spk14_s5.wav": "2937988f0fd24c78f56971a53155d2ebf2d73f28f0541c85c6c9685e3c87d3c2",
+  "ShoutedSpeech_Spk14_s5.wav": "c991efe2f5d983bbe88ce8082e054661f7ca6a2f40b3b0a61ac48d4f97bd2368",
+  "NormalSpeech_Spk14_s6.wav": "82d7eb91de7d6f4a858b3c9f7906d7928dfaa34769fb0e6da64d999cd9882135",
+  "ShoutedSpeech_Spk14_s6.wav": "916a9787bda5d2384924fce3c73c2d65f7cc00b69fc3d684b6ae3c41b32bc956",
+  "NormalSpeech_Spk15_s3.wav": "31ae7579619e28fa25e9a2aa15e5ae1ae33fbacfad96127be114e150969ac2e3",
+  "NormalSpeech_Spk15_s4.wav": "adc65450e1f8748acf3ea927a5db1f58cd4c55415673f72c9d3e5b3400ad49a7",
+  "ShoutedSpeech_Spk15_s4.wav": "1c20d016c25e0d1b111ba0cec3bc8fe786bc2e5a2bd1b5c783538092caa9ef42",
+  "NormalSpeech_Spk15_s5.wav": "d8b176a1a01dcfb28a4c1ba8db783bf52c7421403246f1454bb30b8be766fbf3",
+  "ShoutedSpeech_Spk15_s5.wav": "0b3c84a3b698c618c1209816582e7a2757e82e9881561e5bdf61750fd8300612",
+  "NormalSpeech_Spk15_s6.wav": "2c8a4e0915591ac4f8eacdff72a432f5883e6d48a7233a39e0cec0b8d610ddf3",
+  "ShoutedSpeech_Spk15_s6.wav": "a2274f80e73a6a5d06641fc2cdfaacea2e64121040edeb8df206b88f4adee04b",
+  "NormalSpeech_Spk16_s3.wav": "48c052bd8cfb633e27179306c0a8ec5e6f0c70beefa0451a5a957c84387f75ab",
+  "NormalSpeech_Spk16_s4.wav": "19fd60700a41f5d95cac651c70c64e256bd8dba6710bea8fcf1e1774f4317953",
+  "ShoutedSpeech_Spk16_s4.wav": "64046306906453b28dc97d4aac142c4acd38f5929fec1cf3e8984bb891ed9a7a",
+  "NormalSpeech_Spk16_s5.wav": "43d5cbe42dd4fd1b7044e97b9af5b1ee08a97c416802382c757b5f883585dc33",
+  "ShoutedSpeech_Spk16_s5.wav": "0451e5005bc7949896015807cc13aa97d924cfe54049241a01f1157ae0405cbc",
+  "NormalSpeech_Spk16_s6.wav": "651a281f606de40725babbfe9444dac60226930ced55bf71b2750df19ad94cdb",
+  "ShoutedSpeech_Spk16_s6.wav": "437a4ddc62b469b8d735d1bc022d42529be747094b16187b714fc781cd6e21c5",
+  "NormalSpeech_Spk17_s3.wav": "d5e6bbb0378e2953e77b8188a8a5e44961dfa00b362d9bf809622ac7a5e62049",
+  "NormalSpeech_Spk17_s4.wav": "6929db9d598acf8937837bdba5b2b596ade136c7e105de7d30c58ef7f7985f37",
+  "ShoutedSpeech_Spk17_s4.wav": "61fa24ab8750756a440c0d70e79cfb0e5fcb9e5de3f430ac5e94582f91146727",
+  "NormalSpeech_Spk17_s5.wav": "5d8892b2e5b38bd26e326f3b39f806bf7dc87b11ec2eaaa14f78e2efe6fc993c",
+  "ShoutedSpeech_Spk17_s5.wav": "575ec6e4f1b03c59918a5d60b3f18be8d1c7681686ead023d130af64094bf2af",
+  "NormalSpeech_Spk17_s6.wav": "50b126a813ae449adba9ce0b84ae7556296ac26f408a97cc9fa3722cc8084b6b",
+  "ShoutedSpeech_Spk17_s6.wav": "90667ad1f37a6bb63cda84397f9ad3523cfca952d5dc9e46d2287bf7261a241f",
+  "NormalSpeech_Spk18_s14.wav": "aaa386a22cf5dec3a227bbf2d68c1097b1c61201bc3b6375f6ec2220f387980e",
+  "NormalSpeech_Spk18_s15.wav": "9712124852f9ffd48d3eef1e4167b0049854d273278c653fb6f859e8bc316939",
+  "ShoutedSpeech_Spk18_s15.wav": "c14e560e2b7de84513a9fe0eb1f5024f25b1b846e556b73c55b89a739dde2f01",
+  "NormalSpeech_Spk19_s3.wav": "ce6011794a33f306a8dad0a5bc14941a92ea602a7f35f3b1c98250831fd73999",
+  "NormalSpeech_Spk19_s4.wav": "6f2eba478d99b043551940e6e98aa0b0bff0b62c8c92e3831424e381bb263bdf",
+  "ShoutedSpeech_Spk19_s4.wav": "ee595f0e2d4deb4aa0c9d3a1b62c5eb1dc271f9254af99f9b10dc3421765bd29",
+  "NormalSpeech_Spk19_s5.wav": "78b69600f84fed2e8a122e16145796c7c5b52b9be5960808db9d0d68457f1645",
+  "ShoutedSpeech_Spk19_s5.wav": "1e50ed5ea08057162e4376e443eed3ccca7e186f82364501000425cdc8137cfc",
+  "NormalSpeech_Spk19_s6.wav": "6453cb0fde4f5926494faea537af34eb278bde0b8c8358b94db3941b787f39cc",
+  "ShoutedSpeech_Spk19_s6.wav": "058821e9e3301d38a0c6a378700ac4c3b2d228d5a2425f05b02e55be84fb8ef0",
+  "NormalSpeech_Spk20_s3.wav": "196c2a108ceaee95e2e6104d8eaa6066d4d30121f4498e32af6ec2f894aadd4f",
+  "NormalSpeech_Spk20_s4.wav": "d6d28b75bc2e2af524bd4b1461ed7b39710f01894feed36f9b9128b576b83199",
+  "ShoutedSpeech_Spk20_s4.wav": "66f34186e118a31ec08f63110e3dfaf1ea85322cd690bfe73e8e8f7d2a6df078",
+  "NormalSpeech_Spk20_s5.wav": "55e038de3b02a8fcdabc862bcd5fd2ec7d4455d2a0999e5cb120efa1066a34a1",
+  "ShoutedSpeech_Spk20_s5.wav": "4efb240ef1f31e3d04dd68bd72b291c21e13ffa717800d1e2424f694cc1e9646",
+  "NormalSpeech_Spk20_s6.wav": "c8f4a66e8cdb652cc55ec534562b8d742646242fa0a5c4fec7e9f4f213c2f3e9",
+  "ShoutedSpeech_Spk20_s6.wav": "37f0cf72ac1eda461e0377d832541919d90f6b5132a3a563d95995d2bf2b503e"
+ },
+ "rows": [
+  {
+   "pair": "Spk13_s4",
+   "speaker": "Spk13",
+   "gain_db": 12.78,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.39,
+   "rms_shouted_dbfs": -26.61,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.561,
+   "set": "sne_normal",
+   "out_peak": 0.163,
+   "out_rms_dbfs": -39.39,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 2.7698639455782312,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s4",
+   "speaker": "Spk13",
+   "gain_db": 12.78,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.39,
+   "rms_shouted_dbfs": -26.61,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.561,
+   "set": "sne_normal",
+   "out_peak": 0.163,
+   "out_rms_dbfs": -39.39,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.7698639455782312,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s4",
+   "speaker": "Spk13",
+   "gain_db": 12.78,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.39,
+   "rms_shouted_dbfs": -26.61,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.561,
+   "set": "sne_normal",
+   "out_peak": 0.163,
+   "out_rms_dbfs": -39.39,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.7698639455782312,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s4",
+   "speaker": "Spk13",
+   "gain_db": 12.78,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.39,
+   "rms_shouted_dbfs": -26.61,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.561,
+   "set": "sne_shouted",
+   "out_peak": 0.561,
+   "out_rms_dbfs": -26.61,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 2.426734693877551,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.2,
+     "kind": "rising_pitch",
+     "start": 0.92
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s4",
+   "speaker": "Spk13",
+   "gain_db": 12.78,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.39,
+   "rms_shouted_dbfs": -26.61,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.561,
+   "set": "sne_shouted",
+   "out_peak": 0.561,
+   "out_rms_dbfs": -26.61,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 2.426734693877551,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.2,
+     "kind": "rising_pitch",
+     "start": 0.92
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s4",
+   "speaker": "Spk13",
+   "gain_db": 12.78,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.39,
+   "rms_shouted_dbfs": -26.61,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.561,
+   "set": "sne_shouted",
+   "out_peak": 0.561,
+   "out_rms_dbfs": -26.61,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 2.426734693877551,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1.2,
+     "kind": "rising_pitch",
+     "start": 0.92
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s4",
+   "speaker": "Spk13",
+   "gain_db": 12.78,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.39,
+   "rms_shouted_dbfs": -26.61,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.561,
+   "set": "sne_gain_only",
+   "out_peak": 0.71,
+   "out_rms_dbfs": -26.61,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 2.7698639455782312,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s4",
+   "speaker": "Spk13",
+   "gain_db": 12.78,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.39,
+   "rms_shouted_dbfs": -26.61,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.561,
+   "set": "sne_gain_only",
+   "out_peak": 0.71,
+   "out_rms_dbfs": -26.61,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.7698639455782312,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s4",
+   "speaker": "Spk13",
+   "gain_db": 12.78,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.39,
+   "rms_shouted_dbfs": -26.61,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.561,
+   "set": "sne_gain_only",
+   "out_peak": 0.71,
+   "out_rms_dbfs": -26.61,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.7698639455782312,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s5",
+   "speaker": "Spk13",
+   "gain_db": 12.59,
+   "common_attenuation_db": -1.04,
+   "rms_normal_dbfs": -36.86,
+   "rms_shouted_dbfs": -24.27,
+   "peak_normal": 0.259,
+   "peak_shouted": 0.708,
+   "set": "sne_normal",
+   "out_peak": 0.23,
+   "out_rms_dbfs": -37.9,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 2.052290249433107,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s5",
+   "speaker": "Spk13",
+   "gain_db": 12.59,
+   "common_attenuation_db": -1.04,
+   "rms_normal_dbfs": -36.86,
+   "rms_shouted_dbfs": -24.27,
+   "peak_normal": 0.259,
+   "peak_shouted": 0.708,
+   "set": "sne_normal",
+   "out_peak": 0.23,
+   "out_rms_dbfs": -37.9,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.052290249433107,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s5",
+   "speaker": "Spk13",
+   "gain_db": 12.59,
+   "common_attenuation_db": -1.04,
+   "rms_normal_dbfs": -36.86,
+   "rms_shouted_dbfs": -24.27,
+   "peak_normal": 0.259,
+   "peak_shouted": 0.708,
+   "set": "sne_normal",
+   "out_peak": 0.23,
+   "out_rms_dbfs": -37.9,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.052290249433107,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s5",
+   "speaker": "Spk13",
+   "gain_db": 12.59,
+   "common_attenuation_db": -1.04,
+   "rms_normal_dbfs": -36.86,
+   "rms_shouted_dbfs": -24.27,
+   "peak_normal": 0.259,
+   "peak_shouted": 0.708,
+   "set": "sne_shouted",
+   "out_peak": 0.628,
+   "out_rms_dbfs": -25.31,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 1.8044897959183674,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s5",
+   "speaker": "Spk13",
+   "gain_db": 12.59,
+   "common_attenuation_db": -1.04,
+   "rms_normal_dbfs": -36.86,
+   "rms_shouted_dbfs": -24.27,
+   "peak_normal": 0.259,
+   "peak_shouted": 0.708,
+   "set": "sne_shouted",
+   "out_peak": 0.628,
+   "out_rms_dbfs": -25.31,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.8044897959183674,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s5",
+   "speaker": "Spk13",
+   "gain_db": 12.59,
+   "common_attenuation_db": -1.04,
+   "rms_normal_dbfs": -36.86,
+   "rms_shouted_dbfs": -24.27,
+   "peak_normal": 0.259,
+   "peak_shouted": 0.708,
+   "set": "sne_shouted",
+   "out_peak": 0.628,
+   "out_rms_dbfs": -25.31,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.8044897959183674,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s5",
+   "speaker": "Spk13",
+   "gain_db": 12.59,
+   "common_attenuation_db": -1.04,
+   "rms_normal_dbfs": -36.86,
+   "rms_shouted_dbfs": -24.27,
+   "peak_normal": 0.259,
+   "peak_shouted": 0.708,
+   "set": "sne_gain_only",
+   "out_peak": 0.98,
+   "out_rms_dbfs": -25.31,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 2.052290249433107,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s5",
+   "speaker": "Spk13",
+   "gain_db": 12.59,
+   "common_attenuation_db": -1.04,
+   "rms_normal_dbfs": -36.86,
+   "rms_shouted_dbfs": -24.27,
+   "peak_normal": 0.259,
+   "peak_shouted": 0.708,
+   "set": "sne_gain_only",
+   "out_peak": 0.98,
+   "out_rms_dbfs": -25.31,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.052290249433107,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s5",
+   "speaker": "Spk13",
+   "gain_db": 12.59,
+   "common_attenuation_db": -1.04,
+   "rms_normal_dbfs": -36.86,
+   "rms_shouted_dbfs": -24.27,
+   "peak_normal": 0.259,
+   "peak_shouted": 0.708,
+   "set": "sne_gain_only",
+   "out_peak": 0.98,
+   "out_rms_dbfs": -25.31,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.052290249433107,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s6",
+   "speaker": "Spk13",
+   "gain_db": 18.56,
+   "common_attenuation_db": -2.61,
+   "rms_normal_dbfs": -42.14,
+   "rms_shouted_dbfs": -23.58,
+   "peak_normal": 0.156,
+   "peak_shouted": 0.756,
+   "set": "sne_normal",
+   "out_peak": 0.116,
+   "out_rms_dbfs": -44.75,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 1.7365532879818595,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s6",
+   "speaker": "Spk13",
+   "gain_db": 18.56,
+   "common_attenuation_db": -2.61,
+   "rms_normal_dbfs": -42.14,
+   "rms_shouted_dbfs": -23.58,
+   "peak_normal": 0.156,
+   "peak_shouted": 0.756,
+   "set": "sne_normal",
+   "out_peak": 0.116,
+   "out_rms_dbfs": -44.75,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.7365532879818595,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s6",
+   "speaker": "Spk13",
+   "gain_db": 18.56,
+   "common_attenuation_db": -2.61,
+   "rms_normal_dbfs": -42.14,
+   "rms_shouted_dbfs": -23.58,
+   "peak_normal": 0.156,
+   "peak_shouted": 0.756,
+   "set": "sne_normal",
+   "out_peak": 0.116,
+   "out_rms_dbfs": -44.75,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.7365532879818595,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s6",
+   "speaker": "Spk13",
+   "gain_db": 18.56,
+   "common_attenuation_db": -2.61,
+   "rms_normal_dbfs": -42.14,
+   "rms_shouted_dbfs": -23.58,
+   "peak_normal": 0.156,
+   "peak_shouted": 0.756,
+   "set": "sne_shouted",
+   "out_peak": 0.56,
+   "out_rms_dbfs": -26.2,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 1.6426984126984128,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s6",
+   "speaker": "Spk13",
+   "gain_db": 18.56,
+   "common_attenuation_db": -2.61,
+   "rms_normal_dbfs": -42.14,
+   "rms_shouted_dbfs": -23.58,
+   "peak_normal": 0.156,
+   "peak_shouted": 0.756,
+   "set": "sne_shouted",
+   "out_peak": 0.56,
+   "out_rms_dbfs": -26.2,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.6426984126984128,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s6",
+   "speaker": "Spk13",
+   "gain_db": 18.56,
+   "common_attenuation_db": -2.61,
+   "rms_normal_dbfs": -42.14,
+   "rms_shouted_dbfs": -23.58,
+   "peak_normal": 0.156,
+   "peak_shouted": 0.756,
+   "set": "sne_shouted",
+   "out_peak": 0.56,
+   "out_rms_dbfs": -26.2,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.6426984126984128,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s6",
+   "speaker": "Spk13",
+   "gain_db": 18.56,
+   "common_attenuation_db": -2.61,
+   "rms_normal_dbfs": -42.14,
+   "rms_shouted_dbfs": -23.58,
+   "peak_normal": 0.156,
+   "peak_shouted": 0.756,
+   "set": "sne_gain_only",
+   "out_peak": 0.98,
+   "out_rms_dbfs": -26.2,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 1.7365532879818595,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s6",
+   "speaker": "Spk13",
+   "gain_db": 18.56,
+   "common_attenuation_db": -2.61,
+   "rms_normal_dbfs": -42.14,
+   "rms_shouted_dbfs": -23.58,
+   "peak_normal": 0.156,
+   "peak_shouted": 0.756,
+   "set": "sne_gain_only",
+   "out_peak": 0.98,
+   "out_rms_dbfs": -26.2,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.7365532879818595,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk13_s6",
+   "speaker": "Spk13",
+   "gain_db": 18.56,
+   "common_attenuation_db": -2.61,
+   "rms_normal_dbfs": -42.14,
+   "rms_shouted_dbfs": -23.58,
+   "peak_normal": 0.156,
+   "peak_shouted": 0.756,
+   "set": "sne_gain_only",
+   "out_peak": 0.98,
+   "out_rms_dbfs": -26.2,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.7365532879818595,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s4",
+   "speaker": "Spk14",
+   "gain_db": 13.3,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.72,
+   "rms_shouted_dbfs": -25.42,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.464,
+   "set": "sne_normal",
+   "out_peak": 0.089,
+   "out_rms_dbfs": -38.72,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk14_s3.wav",
+   "kinds": [],
+   "duration": 2.5878231292517007,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s4",
+   "speaker": "Spk14",
+   "gain_db": 13.3,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.72,
+   "rms_shouted_dbfs": -25.42,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.464,
+   "set": "sne_normal",
+   "out_peak": 0.089,
+   "out_rms_dbfs": -38.72,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.5878231292517007,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s4",
+   "speaker": "Spk14",
+   "gain_db": 13.3,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.72,
+   "rms_shouted_dbfs": -25.42,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.464,
+   "set": "sne_normal",
+   "out_peak": 0.089,
+   "out_rms_dbfs": -38.72,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.5878231292517007,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s4",
+   "speaker": "Spk14",
+   "gain_db": 13.3,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.72,
+   "rms_shouted_dbfs": -25.42,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.464,
+   "set": "sne_shouted",
+   "out_peak": 0.464,
+   "out_rms_dbfs": -25.42,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk14_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 2.57140589569161,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 2.3,
+     "kind": "shout",
+     "start": 1.22
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s4",
+   "speaker": "Spk14",
+   "gain_db": 13.3,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.72,
+   "rms_shouted_dbfs": -25.42,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.464,
+   "set": "sne_shouted",
+   "out_peak": 0.464,
+   "out_rms_dbfs": -25.42,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.57140589569161,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s4",
+   "speaker": "Spk14",
+   "gain_db": 13.3,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.72,
+   "rms_shouted_dbfs": -25.42,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.464,
+   "set": "sne_shouted",
+   "out_peak": 0.464,
+   "out_rms_dbfs": -25.42,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.57140589569161,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s4",
+   "speaker": "Spk14",
+   "gain_db": 13.3,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.72,
+   "rms_shouted_dbfs": -25.42,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.464,
+   "set": "sne_gain_only",
+   "out_peak": 0.41,
+   "out_rms_dbfs": -25.42,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk14_s3.wav",
+   "kinds": [],
+   "duration": 2.5878231292517007,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s4",
+   "speaker": "Spk14",
+   "gain_db": 13.3,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.72,
+   "rms_shouted_dbfs": -25.42,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.464,
+   "set": "sne_gain_only",
+   "out_peak": 0.41,
+   "out_rms_dbfs": -25.42,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.5878231292517007,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s4",
+   "speaker": "Spk14",
+   "gain_db": 13.3,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.72,
+   "rms_shouted_dbfs": -25.42,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.464,
+   "set": "sne_gain_only",
+   "out_peak": 0.41,
+   "out_rms_dbfs": -25.42,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.5878231292517007,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s5",
+   "speaker": "Spk14",
+   "gain_db": 14.1,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.86,
+   "rms_shouted_dbfs": -24.76,
+   "peak_normal": 0.09,
+   "peak_shouted": 0.661,
+   "set": "sne_normal",
+   "out_peak": 0.09,
+   "out_rms_dbfs": -38.86,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk14_s3.wav",
+   "kinds": [],
+   "duration": 2.0596825396825396,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s5",
+   "speaker": "Spk14",
+   "gain_db": 14.1,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.86,
+   "rms_shouted_dbfs": -24.76,
+   "peak_normal": 0.09,
+   "peak_shouted": 0.661,
+   "set": "sne_normal",
+   "out_peak": 0.09,
+   "out_rms_dbfs": -38.86,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.0596825396825396,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s5",
+   "speaker": "Spk14",
+   "gain_db": 14.1,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.86,
+   "rms_shouted_dbfs": -24.76,
+   "peak_normal": 0.09,
+   "peak_shouted": 0.661,
+   "set": "sne_normal",
+   "out_peak": 0.09,
+   "out_rms_dbfs": -38.86,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.0596825396825396,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s5",
+   "speaker": "Spk14",
+   "gain_db": 14.1,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.86,
+   "rms_shouted_dbfs": -24.76,
+   "peak_normal": 0.09,
+   "peak_shouted": 0.661,
+   "set": "sne_shouted",
+   "out_peak": 0.661,
+   "out_rms_dbfs": -24.76,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk14_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 2.119659863945578,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 1.28,
+     "kind": "shout",
+     "start": 0.16
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s5",
+   "speaker": "Spk14",
+   "gain_db": 14.1,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.86,
+   "rms_shouted_dbfs": -24.76,
+   "peak_normal": 0.09,
+   "peak_shouted": 0.661,
+   "set": "sne_shouted",
+   "out_peak": 0.661,
+   "out_rms_dbfs": -24.76,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.119659863945578,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s5",
+   "speaker": "Spk14",
+   "gain_db": 14.1,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.86,
+   "rms_shouted_dbfs": -24.76,
+   "peak_normal": 0.09,
+   "peak_shouted": 0.661,
+   "set": "sne_shouted",
+   "out_peak": 0.661,
+   "out_rms_dbfs": -24.76,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 2.119659863945578,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 1.14,
+     "kind": "shout",
+     "start": 0.3
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s5",
+   "speaker": "Spk14",
+   "gain_db": 14.1,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.86,
+   "rms_shouted_dbfs": -24.76,
+   "peak_normal": 0.09,
+   "peak_shouted": 0.661,
+   "set": "sne_gain_only",
+   "out_peak": 0.458,
+   "out_rms_dbfs": -24.76,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk14_s3.wav",
+   "kinds": [],
+   "duration": 2.0596825396825396,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s5",
+   "speaker": "Spk14",
+   "gain_db": 14.1,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.86,
+   "rms_shouted_dbfs": -24.76,
+   "peak_normal": 0.09,
+   "peak_shouted": 0.661,
+   "set": "sne_gain_only",
+   "out_peak": 0.458,
+   "out_rms_dbfs": -24.76,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.0596825396825396,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s5",
+   "speaker": "Spk14",
+   "gain_db": 14.1,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -38.86,
+   "rms_shouted_dbfs": -24.76,
+   "peak_normal": 0.09,
+   "peak_shouted": 0.661,
+   "set": "sne_gain_only",
+   "out_peak": 0.458,
+   "out_rms_dbfs": -24.76,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.0596825396825396,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk14_s6",
+   "skipped": "source clips (peak normal 0.153, shouted 1.000)"
+  },
+  {
+   "pair": "Spk15_s4",
+   "speaker": "Spk15",
+   "gain_db": 10.03,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.41,
+   "rms_shouted_dbfs": -26.38,
+   "peak_normal": 0.112,
+   "peak_shouted": 0.559,
+   "set": "sne_normal",
+   "out_peak": 0.112,
+   "out_rms_dbfs": -36.41,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk15_s3.wav",
+   "kinds": [],
+   "duration": 2.2763945578231293,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s4",
+   "speaker": "Spk15",
+   "gain_db": 10.03,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.41,
+   "rms_shouted_dbfs": -26.38,
+   "peak_normal": 0.112,
+   "peak_shouted": 0.559,
+   "set": "sne_normal",
+   "out_peak": 0.112,
+   "out_rms_dbfs": -36.41,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.2763945578231293,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s4",
+   "speaker": "Spk15",
+   "gain_db": 10.03,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.41,
+   "rms_shouted_dbfs": -26.38,
+   "peak_normal": 0.112,
+   "peak_shouted": 0.559,
+   "set": "sne_normal",
+   "out_peak": 0.112,
+   "out_rms_dbfs": -36.41,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.2763945578231293,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s4",
+   "speaker": "Spk15",
+   "gain_db": 10.03,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.41,
+   "rms_shouted_dbfs": -26.38,
+   "peak_normal": 0.112,
+   "peak_shouted": 0.559,
+   "set": "sne_shouted",
+   "out_peak": 0.559,
+   "out_rms_dbfs": -26.38,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk15_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 2.8141950113378686,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 2.52,
+     "kind": "shout",
+     "start": 1.22
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s4",
+   "speaker": "Spk15",
+   "gain_db": 10.03,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.41,
+   "rms_shouted_dbfs": -26.38,
+   "peak_normal": 0.112,
+   "peak_shouted": 0.559,
+   "set": "sne_shouted",
+   "out_peak": 0.559,
+   "out_rms_dbfs": -26.38,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.8141950113378686,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s4",
+   "speaker": "Spk15",
+   "gain_db": 10.03,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.41,
+   "rms_shouted_dbfs": -26.38,
+   "peak_normal": 0.112,
+   "peak_shouted": 0.559,
+   "set": "sne_shouted",
+   "out_peak": 0.559,
+   "out_rms_dbfs": -26.38,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.8141950113378686,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s4",
+   "speaker": "Spk15",
+   "gain_db": 10.03,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.41,
+   "rms_shouted_dbfs": -26.38,
+   "peak_normal": 0.112,
+   "peak_shouted": 0.559,
+   "set": "sne_gain_only",
+   "out_peak": 0.356,
+   "out_rms_dbfs": -26.38,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk15_s3.wav",
+   "kinds": [],
+   "duration": 2.2763945578231293,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s4",
+   "speaker": "Spk15",
+   "gain_db": 10.03,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.41,
+   "rms_shouted_dbfs": -26.38,
+   "peak_normal": 0.112,
+   "peak_shouted": 0.559,
+   "set": "sne_gain_only",
+   "out_peak": 0.356,
+   "out_rms_dbfs": -26.38,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.2763945578231293,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s4",
+   "speaker": "Spk15",
+   "gain_db": 10.03,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.41,
+   "rms_shouted_dbfs": -26.38,
+   "peak_normal": 0.112,
+   "peak_shouted": 0.559,
+   "set": "sne_gain_only",
+   "out_peak": 0.356,
+   "out_rms_dbfs": -26.38,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.2763945578231293,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s5",
+   "speaker": "Spk15",
+   "gain_db": 8.94,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.37,
+   "rms_shouted_dbfs": -27.44,
+   "peak_normal": 0.098,
+   "peak_shouted": 0.448,
+   "set": "sne_normal",
+   "out_peak": 0.098,
+   "out_rms_dbfs": -36.37,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk15_s3.wav",
+   "kinds": [],
+   "duration": 1.8059410430839002,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s5",
+   "speaker": "Spk15",
+   "gain_db": 8.94,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.37,
+   "rms_shouted_dbfs": -27.44,
+   "peak_normal": 0.098,
+   "peak_shouted": 0.448,
+   "set": "sne_normal",
+   "out_peak": 0.098,
+   "out_rms_dbfs": -36.37,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.8059410430839002,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s5",
+   "speaker": "Spk15",
+   "gain_db": 8.94,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.37,
+   "rms_shouted_dbfs": -27.44,
+   "peak_normal": 0.098,
+   "peak_shouted": 0.448,
+   "set": "sne_normal",
+   "out_peak": 0.098,
+   "out_rms_dbfs": -36.37,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.8059410430839002,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s5",
+   "speaker": "Spk15",
+   "gain_db": 8.94,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.37,
+   "rms_shouted_dbfs": -27.44,
+   "peak_normal": 0.098,
+   "peak_shouted": 0.448,
+   "set": "sne_shouted",
+   "out_peak": 0.448,
+   "out_rms_dbfs": -27.44,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk15_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 1.8824489795918367,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 1.28,
+     "kind": "shout",
+     "start": 0.06
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s5",
+   "speaker": "Spk15",
+   "gain_db": 8.94,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.37,
+   "rms_shouted_dbfs": -27.44,
+   "peak_normal": 0.098,
+   "peak_shouted": 0.448,
+   "set": "sne_shouted",
+   "out_peak": 0.448,
+   "out_rms_dbfs": -27.44,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.8824489795918367,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s5",
+   "speaker": "Spk15",
+   "gain_db": 8.94,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.37,
+   "rms_shouted_dbfs": -27.44,
+   "peak_normal": 0.098,
+   "peak_shouted": 0.448,
+   "set": "sne_shouted",
+   "out_peak": 0.448,
+   "out_rms_dbfs": -27.44,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.8824489795918367,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s5",
+   "speaker": "Spk15",
+   "gain_db": 8.94,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.37,
+   "rms_shouted_dbfs": -27.44,
+   "peak_normal": 0.098,
+   "peak_shouted": 0.448,
+   "set": "sne_gain_only",
+   "out_peak": 0.274,
+   "out_rms_dbfs": -27.44,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk15_s3.wav",
+   "kinds": [],
+   "duration": 1.8059410430839002,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s5",
+   "speaker": "Spk15",
+   "gain_db": 8.94,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.37,
+   "rms_shouted_dbfs": -27.44,
+   "peak_normal": 0.098,
+   "peak_shouted": 0.448,
+   "set": "sne_gain_only",
+   "out_peak": 0.274,
+   "out_rms_dbfs": -27.44,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.8059410430839002,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s5",
+   "speaker": "Spk15",
+   "gain_db": 8.94,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -36.37,
+   "rms_shouted_dbfs": -27.44,
+   "peak_normal": 0.098,
+   "peak_shouted": 0.448,
+   "set": "sne_gain_only",
+   "out_peak": 0.274,
+   "out_rms_dbfs": -27.44,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.8059410430839002,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s6",
+   "speaker": "Spk15",
+   "gain_db": 15.57,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.97,
+   "rms_shouted_dbfs": -24.4,
+   "peak_normal": 0.078,
+   "peak_shouted": 0.787,
+   "set": "sne_normal",
+   "out_peak": 0.078,
+   "out_rms_dbfs": -39.97,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk15_s3.wav",
+   "kinds": [],
+   "duration": 1.5175963718820862,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s6",
+   "speaker": "Spk15",
+   "gain_db": 15.57,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.97,
+   "rms_shouted_dbfs": -24.4,
+   "peak_normal": 0.078,
+   "peak_shouted": 0.787,
+   "set": "sne_normal",
+   "out_peak": 0.078,
+   "out_rms_dbfs": -39.97,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.5175963718820862,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s6",
+   "speaker": "Spk15",
+   "gain_db": 15.57,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.97,
+   "rms_shouted_dbfs": -24.4,
+   "peak_normal": 0.078,
+   "peak_shouted": 0.787,
+   "set": "sne_normal",
+   "out_peak": 0.078,
+   "out_rms_dbfs": -39.97,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.5175963718820862,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s6",
+   "speaker": "Spk15",
+   "gain_db": 15.57,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.97,
+   "rms_shouted_dbfs": -24.4,
+   "peak_normal": 0.078,
+   "peak_shouted": 0.787,
+   "set": "sne_shouted",
+   "out_peak": 0.787,
+   "out_rms_dbfs": -24.4,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk15_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 1.8254195011337868,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 1.44,
+     "kind": "shout",
+     "start": 0.42
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s6",
+   "speaker": "Spk15",
+   "gain_db": 15.57,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.97,
+   "rms_shouted_dbfs": -24.4,
+   "peak_normal": 0.078,
+   "peak_shouted": 0.787,
+   "set": "sne_shouted",
+   "out_peak": 0.787,
+   "out_rms_dbfs": -24.4,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.8254195011337868,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s6",
+   "speaker": "Spk15",
+   "gain_db": 15.57,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.97,
+   "rms_shouted_dbfs": -24.4,
+   "peak_normal": 0.078,
+   "peak_shouted": 0.787,
+   "set": "sne_shouted",
+   "out_peak": 0.787,
+   "out_rms_dbfs": -24.4,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 1.8254195011337868,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 1.44,
+     "kind": "shout",
+     "start": 0.42
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s6",
+   "speaker": "Spk15",
+   "gain_db": 15.57,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.97,
+   "rms_shouted_dbfs": -24.4,
+   "peak_normal": 0.078,
+   "peak_shouted": 0.787,
+   "set": "sne_gain_only",
+   "out_peak": 0.466,
+   "out_rms_dbfs": -24.4,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk15_s3.wav",
+   "kinds": [],
+   "duration": 1.5175963718820862,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s6",
+   "speaker": "Spk15",
+   "gain_db": 15.57,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.97,
+   "rms_shouted_dbfs": -24.4,
+   "peak_normal": 0.078,
+   "peak_shouted": 0.787,
+   "set": "sne_gain_only",
+   "out_peak": 0.466,
+   "out_rms_dbfs": -24.4,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.5175963718820862,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk15_s6",
+   "speaker": "Spk15",
+   "gain_db": 15.57,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.97,
+   "rms_shouted_dbfs": -24.4,
+   "peak_normal": 0.078,
+   "peak_shouted": 0.787,
+   "set": "sne_gain_only",
+   "out_peak": 0.466,
+   "out_rms_dbfs": -24.4,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.5175963718820862,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s4",
+   "speaker": "Spk16",
+   "gain_db": 14.06,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.88,
+   "rms_shouted_dbfs": -25.82,
+   "peak_normal": 0.068,
+   "peak_shouted": 0.566,
+   "set": "sne_normal",
+   "out_peak": 0.068,
+   "out_rms_dbfs": -39.88,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk16_s3.wav",
+   "kinds": [],
+   "duration": 2.8564625850340137,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s4",
+   "speaker": "Spk16",
+   "gain_db": 14.06,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.88,
+   "rms_shouted_dbfs": -25.82,
+   "peak_normal": 0.068,
+   "peak_shouted": 0.566,
+   "set": "sne_normal",
+   "out_peak": 0.068,
+   "out_rms_dbfs": -39.88,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.8564625850340137,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s4",
+   "speaker": "Spk16",
+   "gain_db": 14.06,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.88,
+   "rms_shouted_dbfs": -25.82,
+   "peak_normal": 0.068,
+   "peak_shouted": 0.566,
+   "set": "sne_normal",
+   "out_peak": 0.068,
+   "out_rms_dbfs": -39.88,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.8564625850340137,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s4",
+   "speaker": "Spk16",
+   "gain_db": 14.06,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.88,
+   "rms_shouted_dbfs": -25.82,
+   "peak_normal": 0.068,
+   "peak_shouted": 0.566,
+   "set": "sne_shouted",
+   "out_peak": 0.566,
+   "out_rms_dbfs": -25.82,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk16_s3.wav",
+   "kinds": [],
+   "duration": 2.143718820861678,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s4",
+   "speaker": "Spk16",
+   "gain_db": 14.06,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.88,
+   "rms_shouted_dbfs": -25.82,
+   "peak_normal": 0.068,
+   "peak_shouted": 0.566,
+   "set": "sne_shouted",
+   "out_peak": 0.566,
+   "out_rms_dbfs": -25.82,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.143718820861678,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s4",
+   "speaker": "Spk16",
+   "gain_db": 14.06,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.88,
+   "rms_shouted_dbfs": -25.82,
+   "peak_normal": 0.068,
+   "peak_shouted": 0.566,
+   "set": "sne_shouted",
+   "out_peak": 0.566,
+   "out_rms_dbfs": -25.82,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.143718820861678,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s4",
+   "speaker": "Spk16",
+   "gain_db": 14.06,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.88,
+   "rms_shouted_dbfs": -25.82,
+   "peak_normal": 0.068,
+   "peak_shouted": 0.566,
+   "set": "sne_gain_only",
+   "out_peak": 0.344,
+   "out_rms_dbfs": -25.82,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk16_s3.wav",
+   "kinds": [],
+   "duration": 2.8564625850340137,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s4",
+   "speaker": "Spk16",
+   "gain_db": 14.06,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.88,
+   "rms_shouted_dbfs": -25.82,
+   "peak_normal": 0.068,
+   "peak_shouted": 0.566,
+   "set": "sne_gain_only",
+   "out_peak": 0.344,
+   "out_rms_dbfs": -25.82,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.8564625850340137,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s4",
+   "speaker": "Spk16",
+   "gain_db": 14.06,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.88,
+   "rms_shouted_dbfs": -25.82,
+   "peak_normal": 0.068,
+   "peak_shouted": 0.566,
+   "set": "sne_gain_only",
+   "out_peak": 0.344,
+   "out_rms_dbfs": -25.82,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.8564625850340137,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s5",
+   "speaker": "Spk16",
+   "gain_db": 15.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.12,
+   "rms_shouted_dbfs": -24.53,
+   "peak_normal": 0.114,
+   "peak_shouted": 0.975,
+   "set": "sne_normal",
+   "out_peak": 0.114,
+   "out_rms_dbfs": -40.12,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk16_s3.wav",
+   "kinds": [],
+   "duration": 2.9611791383219956,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s5",
+   "speaker": "Spk16",
+   "gain_db": 15.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.12,
+   "rms_shouted_dbfs": -24.53,
+   "peak_normal": 0.114,
+   "peak_shouted": 0.975,
+   "set": "sne_normal",
+   "out_peak": 0.114,
+   "out_rms_dbfs": -40.12,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.9611791383219956,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s5",
+   "speaker": "Spk16",
+   "gain_db": 15.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.12,
+   "rms_shouted_dbfs": -24.53,
+   "peak_normal": 0.114,
+   "peak_shouted": 0.975,
+   "set": "sne_normal",
+   "out_peak": 0.114,
+   "out_rms_dbfs": -40.12,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.9611791383219956,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s5",
+   "speaker": "Spk16",
+   "gain_db": 15.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.12,
+   "rms_shouted_dbfs": -24.53,
+   "peak_normal": 0.114,
+   "peak_shouted": 0.975,
+   "set": "sne_shouted",
+   "out_peak": 0.975,
+   "out_rms_dbfs": -24.53,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk16_s3.wav",
+   "kinds": [],
+   "duration": 2.1012925170068026,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s5",
+   "speaker": "Spk16",
+   "gain_db": 15.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.12,
+   "rms_shouted_dbfs": -24.53,
+   "peak_normal": 0.114,
+   "peak_shouted": 0.975,
+   "set": "sne_shouted",
+   "out_peak": 0.975,
+   "out_rms_dbfs": -24.53,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.1012925170068026,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s5",
+   "speaker": "Spk16",
+   "gain_db": 15.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.12,
+   "rms_shouted_dbfs": -24.53,
+   "peak_normal": 0.114,
+   "peak_shouted": 0.975,
+   "set": "sne_shouted",
+   "out_peak": 0.975,
+   "out_rms_dbfs": -24.53,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.1012925170068026,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s5",
+   "speaker": "Spk16",
+   "gain_db": 15.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.12,
+   "rms_shouted_dbfs": -24.53,
+   "peak_normal": 0.114,
+   "peak_shouted": 0.975,
+   "set": "sne_gain_only",
+   "out_peak": 0.688,
+   "out_rms_dbfs": -24.53,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk16_s3.wav",
+   "kinds": [],
+   "duration": 2.9611791383219956,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s5",
+   "speaker": "Spk16",
+   "gain_db": 15.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.12,
+   "rms_shouted_dbfs": -24.53,
+   "peak_normal": 0.114,
+   "peak_shouted": 0.975,
+   "set": "sne_gain_only",
+   "out_peak": 0.688,
+   "out_rms_dbfs": -24.53,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.9611791383219956,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s5",
+   "speaker": "Spk16",
+   "gain_db": 15.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.12,
+   "rms_shouted_dbfs": -24.53,
+   "peak_normal": 0.114,
+   "peak_shouted": 0.975,
+   "set": "sne_gain_only",
+   "out_peak": 0.688,
+   "out_rms_dbfs": -24.53,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.9611791383219956,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s6",
+   "speaker": "Spk16",
+   "gain_db": 18.15,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -41.13,
+   "rms_shouted_dbfs": -22.98,
+   "peak_normal": 0.08,
+   "peak_shouted": 0.78,
+   "set": "sne_normal",
+   "out_peak": 0.08,
+   "out_rms_dbfs": -41.13,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk16_s3.wav",
+   "kinds": [],
+   "duration": 2.4377097505668934,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s6",
+   "speaker": "Spk16",
+   "gain_db": 18.15,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -41.13,
+   "rms_shouted_dbfs": -22.98,
+   "peak_normal": 0.08,
+   "peak_shouted": 0.78,
+   "set": "sne_normal",
+   "out_peak": 0.08,
+   "out_rms_dbfs": -41.13,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.4377097505668934,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s6",
+   "speaker": "Spk16",
+   "gain_db": 18.15,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -41.13,
+   "rms_shouted_dbfs": -22.98,
+   "peak_normal": 0.08,
+   "peak_shouted": 0.78,
+   "set": "sne_normal",
+   "out_peak": 0.08,
+   "out_rms_dbfs": -41.13,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.4377097505668934,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s6",
+   "speaker": "Spk16",
+   "gain_db": 18.15,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -41.13,
+   "rms_shouted_dbfs": -22.98,
+   "peak_normal": 0.08,
+   "peak_shouted": 0.78,
+   "set": "sne_shouted",
+   "out_peak": 0.78,
+   "out_rms_dbfs": -22.98,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk16_s3.wav",
+   "kinds": [],
+   "duration": 1.6979818594104308,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s6",
+   "speaker": "Spk16",
+   "gain_db": 18.15,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -41.13,
+   "rms_shouted_dbfs": -22.98,
+   "peak_normal": 0.08,
+   "peak_shouted": 0.78,
+   "set": "sne_shouted",
+   "out_peak": 0.78,
+   "out_rms_dbfs": -22.98,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.6979818594104308,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s6",
+   "speaker": "Spk16",
+   "gain_db": 18.15,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -41.13,
+   "rms_shouted_dbfs": -22.98,
+   "peak_normal": 0.08,
+   "peak_shouted": 0.78,
+   "set": "sne_shouted",
+   "out_peak": 0.78,
+   "out_rms_dbfs": -22.98,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.6979818594104308,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s6",
+   "speaker": "Spk16",
+   "gain_db": 18.15,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -41.13,
+   "rms_shouted_dbfs": -22.98,
+   "peak_normal": 0.08,
+   "peak_shouted": 0.78,
+   "set": "sne_gain_only",
+   "out_peak": 0.643,
+   "out_rms_dbfs": -22.98,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk16_s3.wav",
+   "kinds": [],
+   "duration": 2.4377097505668934,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s6",
+   "speaker": "Spk16",
+   "gain_db": 18.15,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -41.13,
+   "rms_shouted_dbfs": -22.98,
+   "peak_normal": 0.08,
+   "peak_shouted": 0.78,
+   "set": "sne_gain_only",
+   "out_peak": 0.643,
+   "out_rms_dbfs": -22.98,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.4377097505668934,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk16_s6",
+   "speaker": "Spk16",
+   "gain_db": 18.15,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -41.13,
+   "rms_shouted_dbfs": -22.98,
+   "peak_normal": 0.08,
+   "peak_shouted": 0.78,
+   "set": "sne_gain_only",
+   "out_peak": 0.643,
+   "out_rms_dbfs": -22.98,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.4377097505668934,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s4",
+   "speaker": "Spk17",
+   "gain_db": 6.46,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -31.56,
+   "rms_shouted_dbfs": -25.1,
+   "peak_normal": 0.279,
+   "peak_shouted": 0.746,
+   "set": "sne_normal",
+   "out_peak": 0.279,
+   "out_rms_dbfs": -31.56,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk17_s3.wav",
+   "kinds": [],
+   "duration": 2.3629705215419503,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s4",
+   "speaker": "Spk17",
+   "gain_db": 6.46,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -31.56,
+   "rms_shouted_dbfs": -25.1,
+   "peak_normal": 0.279,
+   "peak_shouted": 0.746,
+   "set": "sne_normal",
+   "out_peak": 0.279,
+   "out_rms_dbfs": -31.56,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.3629705215419503,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s4",
+   "speaker": "Spk17",
+   "gain_db": 6.46,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -31.56,
+   "rms_shouted_dbfs": -25.1,
+   "peak_normal": 0.279,
+   "peak_shouted": 0.746,
+   "set": "sne_normal",
+   "out_peak": 0.279,
+   "out_rms_dbfs": -31.56,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.3629705215419503,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s4",
+   "speaker": "Spk17",
+   "gain_db": 6.46,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -31.56,
+   "rms_shouted_dbfs": -25.1,
+   "peak_normal": 0.279,
+   "peak_shouted": 0.746,
+   "set": "sne_shouted",
+   "out_peak": 0.746,
+   "out_rms_dbfs": -25.1,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk17_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 2.341904761904762,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 2.04,
+     "kind": "shout",
+     "start": 1.24
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s4",
+   "speaker": "Spk17",
+   "gain_db": 6.46,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -31.56,
+   "rms_shouted_dbfs": -25.1,
+   "peak_normal": 0.279,
+   "peak_shouted": 0.746,
+   "set": "sne_shouted",
+   "out_peak": 0.746,
+   "out_rms_dbfs": -25.1,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.341904761904762,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s4",
+   "speaker": "Spk17",
+   "gain_db": 6.46,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -31.56,
+   "rms_shouted_dbfs": -25.1,
+   "peak_normal": 0.279,
+   "peak_shouted": 0.746,
+   "set": "sne_shouted",
+   "out_peak": 0.746,
+   "out_rms_dbfs": -25.1,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.341904761904762,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s4",
+   "speaker": "Spk17",
+   "gain_db": 6.46,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -31.56,
+   "rms_shouted_dbfs": -25.1,
+   "peak_normal": 0.279,
+   "peak_shouted": 0.746,
+   "set": "sne_gain_only",
+   "out_peak": 0.587,
+   "out_rms_dbfs": -25.1,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk17_s3.wav",
+   "kinds": [],
+   "duration": 2.3629705215419503,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s4",
+   "speaker": "Spk17",
+   "gain_db": 6.46,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -31.56,
+   "rms_shouted_dbfs": -25.1,
+   "peak_normal": 0.279,
+   "peak_shouted": 0.746,
+   "set": "sne_gain_only",
+   "out_peak": 0.587,
+   "out_rms_dbfs": -25.1,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.3629705215419503,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s4",
+   "speaker": "Spk17",
+   "gain_db": 6.46,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -31.56,
+   "rms_shouted_dbfs": -25.1,
+   "peak_normal": 0.279,
+   "peak_shouted": 0.746,
+   "set": "sne_gain_only",
+   "out_peak": 0.587,
+   "out_rms_dbfs": -25.1,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.3629705215419503,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s5",
+   "speaker": "Spk17",
+   "gain_db": 8.56,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -32.33,
+   "rms_shouted_dbfs": -23.77,
+   "peak_normal": 0.209,
+   "peak_shouted": 0.74,
+   "set": "sne_normal",
+   "out_peak": 0.209,
+   "out_rms_dbfs": -32.33,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk17_s3.wav",
+   "kinds": [],
+   "duration": 1.5753061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s5",
+   "speaker": "Spk17",
+   "gain_db": 8.56,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -32.33,
+   "rms_shouted_dbfs": -23.77,
+   "peak_normal": 0.209,
+   "peak_shouted": 0.74,
+   "set": "sne_normal",
+   "out_peak": 0.209,
+   "out_rms_dbfs": -32.33,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.5753061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s5",
+   "speaker": "Spk17",
+   "gain_db": 8.56,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -32.33,
+   "rms_shouted_dbfs": -23.77,
+   "peak_normal": 0.209,
+   "peak_shouted": 0.74,
+   "set": "sne_normal",
+   "out_peak": 0.209,
+   "out_rms_dbfs": -32.33,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.5753061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s5",
+   "speaker": "Spk17",
+   "gain_db": 8.56,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -32.33,
+   "rms_shouted_dbfs": -23.77,
+   "peak_normal": 0.209,
+   "peak_shouted": 0.74,
+   "set": "sne_shouted",
+   "out_peak": 0.74,
+   "out_rms_dbfs": -23.77,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk17_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 1.803265306122449,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 1.16,
+     "kind": "shout",
+     "start": 0.32
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s5",
+   "speaker": "Spk17",
+   "gain_db": 8.56,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -32.33,
+   "rms_shouted_dbfs": -23.77,
+   "peak_normal": 0.209,
+   "peak_shouted": 0.74,
+   "set": "sne_shouted",
+   "out_peak": 0.74,
+   "out_rms_dbfs": -23.77,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.803265306122449,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s5",
+   "speaker": "Spk17",
+   "gain_db": 8.56,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -32.33,
+   "rms_shouted_dbfs": -23.77,
+   "peak_normal": 0.209,
+   "peak_shouted": 0.74,
+   "set": "sne_shouted",
+   "out_peak": 0.74,
+   "out_rms_dbfs": -23.77,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.803265306122449,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s5",
+   "speaker": "Spk17",
+   "gain_db": 8.56,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -32.33,
+   "rms_shouted_dbfs": -23.77,
+   "peak_normal": 0.209,
+   "peak_shouted": 0.74,
+   "set": "sne_gain_only",
+   "out_peak": 0.561,
+   "out_rms_dbfs": -23.77,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk17_s3.wav",
+   "kinds": [],
+   "duration": 1.5753061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s5",
+   "speaker": "Spk17",
+   "gain_db": 8.56,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -32.33,
+   "rms_shouted_dbfs": -23.77,
+   "peak_normal": 0.209,
+   "peak_shouted": 0.74,
+   "set": "sne_gain_only",
+   "out_peak": 0.561,
+   "out_rms_dbfs": -23.77,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.5753061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s5",
+   "speaker": "Spk17",
+   "gain_db": 8.56,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -32.33,
+   "rms_shouted_dbfs": -23.77,
+   "peak_normal": 0.209,
+   "peak_shouted": 0.74,
+   "set": "sne_gain_only",
+   "out_peak": 0.561,
+   "out_rms_dbfs": -23.77,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.5753061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s6",
+   "speaker": "Spk17",
+   "gain_db": 11.65,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.43,
+   "rms_shouted_dbfs": -22.78,
+   "peak_normal": 0.239,
+   "peak_shouted": 0.822,
+   "set": "sne_normal",
+   "out_peak": 0.239,
+   "out_rms_dbfs": -34.43,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk17_s3.wav",
+   "kinds": [],
+   "duration": 1.5227891156462585,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s6",
+   "speaker": "Spk17",
+   "gain_db": 11.65,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.43,
+   "rms_shouted_dbfs": -22.78,
+   "peak_normal": 0.239,
+   "peak_shouted": 0.822,
+   "set": "sne_normal",
+   "out_peak": 0.239,
+   "out_rms_dbfs": -34.43,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.5227891156462585,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s6",
+   "speaker": "Spk17",
+   "gain_db": 11.65,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.43,
+   "rms_shouted_dbfs": -22.78,
+   "peak_normal": 0.239,
+   "peak_shouted": 0.822,
+   "set": "sne_normal",
+   "out_peak": 0.239,
+   "out_rms_dbfs": -34.43,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.5227891156462585,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s6",
+   "speaker": "Spk17",
+   "gain_db": 11.65,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.43,
+   "rms_shouted_dbfs": -22.78,
+   "peak_normal": 0.239,
+   "peak_shouted": 0.822,
+   "set": "sne_shouted",
+   "out_peak": 0.822,
+   "out_rms_dbfs": -22.78,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk17_s3.wav",
+   "kinds": [],
+   "duration": 1.6159183673469388,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s6",
+   "speaker": "Spk17",
+   "gain_db": 11.65,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.43,
+   "rms_shouted_dbfs": -22.78,
+   "peak_normal": 0.239,
+   "peak_shouted": 0.822,
+   "set": "sne_shouted",
+   "out_peak": 0.822,
+   "out_rms_dbfs": -22.78,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.6159183673469388,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s6",
+   "speaker": "Spk17",
+   "gain_db": 11.65,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.43,
+   "rms_shouted_dbfs": -22.78,
+   "peak_normal": 0.239,
+   "peak_shouted": 0.822,
+   "set": "sne_shouted",
+   "out_peak": 0.822,
+   "out_rms_dbfs": -22.78,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.6159183673469388,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s6",
+   "speaker": "Spk17",
+   "gain_db": 11.65,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.43,
+   "rms_shouted_dbfs": -22.78,
+   "peak_normal": 0.239,
+   "peak_shouted": 0.822,
+   "set": "sne_gain_only",
+   "out_peak": 0.915,
+   "out_rms_dbfs": -22.78,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk17_s3.wav",
+   "kinds": [],
+   "duration": 1.5227891156462585,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s6",
+   "speaker": "Spk17",
+   "gain_db": 11.65,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.43,
+   "rms_shouted_dbfs": -22.78,
+   "peak_normal": 0.239,
+   "peak_shouted": 0.822,
+   "set": "sne_gain_only",
+   "out_peak": 0.915,
+   "out_rms_dbfs": -22.78,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.5227891156462585,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk17_s6",
+   "speaker": "Spk17",
+   "gain_db": 11.65,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.43,
+   "rms_shouted_dbfs": -22.78,
+   "peak_normal": 0.239,
+   "peak_shouted": 0.822,
+   "set": "sne_gain_only",
+   "out_peak": 0.915,
+   "out_rms_dbfs": -22.78,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.5227891156462585,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk18_s15",
+   "speaker": "Spk18",
+   "gain_db": 12.42,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.4,
+   "rms_shouted_dbfs": -21.98,
+   "peak_normal": 0.145,
+   "peak_shouted": 0.798,
+   "set": "sne_normal",
+   "out_peak": 0.145,
+   "out_rms_dbfs": -34.4,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk18_s14.wav",
+   "kinds": [],
+   "duration": 1.5925396825396825,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk18_s15",
+   "speaker": "Spk18",
+   "gain_db": 12.42,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.4,
+   "rms_shouted_dbfs": -21.98,
+   "peak_normal": 0.145,
+   "peak_shouted": 0.798,
+   "set": "sne_normal",
+   "out_peak": 0.145,
+   "out_rms_dbfs": -34.4,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.5925396825396825,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk18_s15",
+   "speaker": "Spk18",
+   "gain_db": 12.42,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.4,
+   "rms_shouted_dbfs": -21.98,
+   "peak_normal": 0.145,
+   "peak_shouted": 0.798,
+   "set": "sne_normal",
+   "out_peak": 0.145,
+   "out_rms_dbfs": -34.4,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.5925396825396825,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk18_s15",
+   "speaker": "Spk18",
+   "gain_db": 12.42,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.4,
+   "rms_shouted_dbfs": -21.98,
+   "peak_normal": 0.145,
+   "peak_shouted": 0.798,
+   "set": "sne_shouted",
+   "out_peak": 0.798,
+   "out_rms_dbfs": -21.98,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk18_s14.wav",
+   "kinds": [],
+   "duration": 2.1736281179138324,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk18_s15",
+   "speaker": "Spk18",
+   "gain_db": 12.42,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.4,
+   "rms_shouted_dbfs": -21.98,
+   "peak_normal": 0.145,
+   "peak_shouted": 0.798,
+   "set": "sne_shouted",
+   "out_peak": 0.798,
+   "out_rms_dbfs": -21.98,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.1736281179138324,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk18_s15",
+   "speaker": "Spk18",
+   "gain_db": 12.42,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.4,
+   "rms_shouted_dbfs": -21.98,
+   "peak_normal": 0.145,
+   "peak_shouted": 0.798,
+   "set": "sne_shouted",
+   "out_peak": 0.798,
+   "out_rms_dbfs": -21.98,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.1736281179138324,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk18_s15",
+   "speaker": "Spk18",
+   "gain_db": 12.42,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.4,
+   "rms_shouted_dbfs": -21.98,
+   "peak_normal": 0.145,
+   "peak_shouted": 0.798,
+   "set": "sne_gain_only",
+   "out_peak": 0.607,
+   "out_rms_dbfs": -21.98,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk18_s14.wav",
+   "kinds": [],
+   "duration": 1.5925396825396825,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk18_s15",
+   "speaker": "Spk18",
+   "gain_db": 12.42,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.4,
+   "rms_shouted_dbfs": -21.98,
+   "peak_normal": 0.145,
+   "peak_shouted": 0.798,
+   "set": "sne_gain_only",
+   "out_peak": 0.607,
+   "out_rms_dbfs": -21.98,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.5925396825396825,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk18_s15",
+   "speaker": "Spk18",
+   "gain_db": 12.42,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.4,
+   "rms_shouted_dbfs": -21.98,
+   "peak_normal": 0.145,
+   "peak_shouted": 0.798,
+   "set": "sne_gain_only",
+   "out_peak": 0.607,
+   "out_rms_dbfs": -21.98,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.5925396825396825,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s4",
+   "speaker": "Spk19",
+   "gain_db": 11.82,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -33.23,
+   "rms_shouted_dbfs": -21.41,
+   "peak_normal": 0.182,
+   "peak_shouted": 0.759,
+   "set": "sne_normal",
+   "out_peak": 0.182,
+   "out_rms_dbfs": -33.23,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk19_s3.wav",
+   "kinds": [],
+   "duration": 1.9076190476190475,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s4",
+   "speaker": "Spk19",
+   "gain_db": 11.82,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -33.23,
+   "rms_shouted_dbfs": -21.41,
+   "peak_normal": 0.182,
+   "peak_shouted": 0.759,
+   "set": "sne_normal",
+   "out_peak": 0.182,
+   "out_rms_dbfs": -33.23,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.9076190476190475,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s4",
+   "speaker": "Spk19",
+   "gain_db": 11.82,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -33.23,
+   "rms_shouted_dbfs": -21.41,
+   "peak_normal": 0.182,
+   "peak_shouted": 0.759,
+   "set": "sne_normal",
+   "out_peak": 0.182,
+   "out_rms_dbfs": -33.23,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.9076190476190475,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s4",
+   "speaker": "Spk19",
+   "gain_db": 11.82,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -33.23,
+   "rms_shouted_dbfs": -21.41,
+   "peak_normal": 0.182,
+   "peak_shouted": 0.759,
+   "set": "sne_shouted",
+   "out_peak": 0.759,
+   "out_rms_dbfs": -21.41,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk19_s3.wav",
+   "kinds": [],
+   "duration": 2.299160997732426,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s4",
+   "speaker": "Spk19",
+   "gain_db": 11.82,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -33.23,
+   "rms_shouted_dbfs": -21.41,
+   "peak_normal": 0.182,
+   "peak_shouted": 0.759,
+   "set": "sne_shouted",
+   "out_peak": 0.759,
+   "out_rms_dbfs": -21.41,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.299160997732426,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s4",
+   "speaker": "Spk19",
+   "gain_db": 11.82,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -33.23,
+   "rms_shouted_dbfs": -21.41,
+   "peak_normal": 0.182,
+   "peak_shouted": 0.759,
+   "set": "sne_shouted",
+   "out_peak": 0.759,
+   "out_rms_dbfs": -21.41,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.299160997732426,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s4",
+   "speaker": "Spk19",
+   "gain_db": 11.82,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -33.23,
+   "rms_shouted_dbfs": -21.41,
+   "peak_normal": 0.182,
+   "peak_shouted": 0.759,
+   "set": "sne_gain_only",
+   "out_peak": 0.71,
+   "out_rms_dbfs": -21.41,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk19_s3.wav",
+   "kinds": [],
+   "duration": 1.9076190476190475,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s4",
+   "speaker": "Spk19",
+   "gain_db": 11.82,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -33.23,
+   "rms_shouted_dbfs": -21.41,
+   "peak_normal": 0.182,
+   "peak_shouted": 0.759,
+   "set": "sne_gain_only",
+   "out_peak": 0.71,
+   "out_rms_dbfs": -21.41,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.9076190476190475,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s4",
+   "speaker": "Spk19",
+   "gain_db": 11.82,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -33.23,
+   "rms_shouted_dbfs": -21.41,
+   "peak_normal": 0.182,
+   "peak_shouted": 0.759,
+   "set": "sne_gain_only",
+   "out_peak": 0.71,
+   "out_rms_dbfs": -21.41,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.9076190476190475,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s5",
+   "skipped": "source clips (peak normal 0.213, shouted 1.000)"
+  },
+  {
+   "pair": "Spk19_s6",
+   "speaker": "Spk19",
+   "gain_db": 14.9,
+   "common_attenuation_db": -0.41,
+   "rms_normal_dbfs": -34.21,
+   "rms_shouted_dbfs": -19.32,
+   "peak_normal": 0.185,
+   "peak_shouted": 0.979,
+   "set": "sne_normal",
+   "out_peak": 0.176,
+   "out_rms_dbfs": -34.62,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk19_s3.wav",
+   "kinds": [],
+   "duration": 1.1445804988662132,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s6",
+   "speaker": "Spk19",
+   "gain_db": 14.9,
+   "common_attenuation_db": -0.41,
+   "rms_normal_dbfs": -34.21,
+   "rms_shouted_dbfs": -19.32,
+   "peak_normal": 0.185,
+   "peak_shouted": 0.979,
+   "set": "sne_normal",
+   "out_peak": 0.176,
+   "out_rms_dbfs": -34.62,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.1445804988662132,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s6",
+   "speaker": "Spk19",
+   "gain_db": 14.9,
+   "common_attenuation_db": -0.41,
+   "rms_normal_dbfs": -34.21,
+   "rms_shouted_dbfs": -19.32,
+   "peak_normal": 0.185,
+   "peak_shouted": 0.979,
+   "set": "sne_normal",
+   "out_peak": 0.176,
+   "out_rms_dbfs": -34.62,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.1445804988662132,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s6",
+   "speaker": "Spk19",
+   "gain_db": 14.9,
+   "common_attenuation_db": -0.41,
+   "rms_normal_dbfs": -34.21,
+   "rms_shouted_dbfs": -19.32,
+   "peak_normal": 0.185,
+   "peak_shouted": 0.979,
+   "set": "sne_shouted",
+   "out_peak": 0.934,
+   "out_rms_dbfs": -19.73,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk19_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 1.6595464852607709,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 0.96,
+     "kind": "shout",
+     "start": 0.04
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s6",
+   "speaker": "Spk19",
+   "gain_db": 14.9,
+   "common_attenuation_db": -0.41,
+   "rms_normal_dbfs": -34.21,
+   "rms_shouted_dbfs": -19.32,
+   "peak_normal": 0.185,
+   "peak_shouted": 0.979,
+   "set": "sne_shouted",
+   "out_peak": 0.934,
+   "out_rms_dbfs": -19.73,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.6595464852607709,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s6",
+   "speaker": "Spk19",
+   "gain_db": 14.9,
+   "common_attenuation_db": -0.41,
+   "rms_normal_dbfs": -34.21,
+   "rms_shouted_dbfs": -19.32,
+   "peak_normal": 0.185,
+   "peak_shouted": 0.979,
+   "set": "sne_shouted",
+   "out_peak": 0.934,
+   "out_rms_dbfs": -19.73,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.6595464852607709,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s6",
+   "speaker": "Spk19",
+   "gain_db": 14.9,
+   "common_attenuation_db": -0.41,
+   "rms_normal_dbfs": -34.21,
+   "rms_shouted_dbfs": -19.32,
+   "peak_normal": 0.185,
+   "peak_shouted": 0.979,
+   "set": "sne_gain_only",
+   "out_peak": 0.98,
+   "out_rms_dbfs": -19.73,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk19_s3.wav",
+   "kinds": [],
+   "duration": 1.1445804988662132,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s6",
+   "speaker": "Spk19",
+   "gain_db": 14.9,
+   "common_attenuation_db": -0.41,
+   "rms_normal_dbfs": -34.21,
+   "rms_shouted_dbfs": -19.32,
+   "peak_normal": 0.185,
+   "peak_shouted": 0.979,
+   "set": "sne_gain_only",
+   "out_peak": 0.98,
+   "out_rms_dbfs": -19.73,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.1445804988662132,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk19_s6",
+   "speaker": "Spk19",
+   "gain_db": 14.9,
+   "common_attenuation_db": -0.41,
+   "rms_normal_dbfs": -34.21,
+   "rms_shouted_dbfs": -19.32,
+   "peak_normal": 0.185,
+   "peak_shouted": 0.979,
+   "set": "sne_gain_only",
+   "out_peak": 0.98,
+   "out_rms_dbfs": -19.73,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 1.1445804988662132,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s4",
+   "speaker": "Spk20",
+   "gain_db": 19.23,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.92,
+   "rms_shouted_dbfs": -21.69,
+   "peak_normal": 0.088,
+   "peak_shouted": 0.598,
+   "set": "sne_normal",
+   "out_peak": 0.088,
+   "out_rms_dbfs": -40.92,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk20_s3.wav",
+   "kinds": [],
+   "duration": 3.3203174603174603,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s4",
+   "speaker": "Spk20",
+   "gain_db": 19.23,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.92,
+   "rms_shouted_dbfs": -21.69,
+   "peak_normal": 0.088,
+   "peak_shouted": 0.598,
+   "set": "sne_normal",
+   "out_peak": 0.088,
+   "out_rms_dbfs": -40.92,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.3203174603174603,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s4",
+   "speaker": "Spk20",
+   "gain_db": 19.23,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.92,
+   "rms_shouted_dbfs": -21.69,
+   "peak_normal": 0.088,
+   "peak_shouted": 0.598,
+   "set": "sne_normal",
+   "out_peak": 0.088,
+   "out_rms_dbfs": -40.92,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.3203174603174603,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s4",
+   "speaker": "Spk20",
+   "gain_db": 19.23,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.92,
+   "rms_shouted_dbfs": -21.69,
+   "peak_normal": 0.088,
+   "peak_shouted": 0.598,
+   "set": "sne_shouted",
+   "out_peak": 0.598,
+   "out_rms_dbfs": -21.69,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk20_s3.wav",
+   "kinds": [],
+   "duration": 2.3535147392290248,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s4",
+   "speaker": "Spk20",
+   "gain_db": 19.23,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.92,
+   "rms_shouted_dbfs": -21.69,
+   "peak_normal": 0.088,
+   "peak_shouted": 0.598,
+   "set": "sne_shouted",
+   "out_peak": 0.598,
+   "out_rms_dbfs": -21.69,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.3535147392290248,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s4",
+   "speaker": "Spk20",
+   "gain_db": 19.23,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.92,
+   "rms_shouted_dbfs": -21.69,
+   "peak_normal": 0.088,
+   "peak_shouted": 0.598,
+   "set": "sne_shouted",
+   "out_peak": 0.598,
+   "out_rms_dbfs": -21.69,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 2.3535147392290248,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 2.18,
+     "kind": "shout",
+     "start": 0.26
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s4",
+   "speaker": "Spk20",
+   "gain_db": 19.23,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.92,
+   "rms_shouted_dbfs": -21.69,
+   "peak_normal": 0.088,
+   "peak_shouted": 0.598,
+   "set": "sne_gain_only",
+   "out_peak": 0.809,
+   "out_rms_dbfs": -21.69,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk20_s3.wav",
+   "kinds": [],
+   "duration": 3.3203174603174603,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s4",
+   "speaker": "Spk20",
+   "gain_db": 19.23,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.92,
+   "rms_shouted_dbfs": -21.69,
+   "peak_normal": 0.088,
+   "peak_shouted": 0.598,
+   "set": "sne_gain_only",
+   "out_peak": 0.809,
+   "out_rms_dbfs": -21.69,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.3203174603174603,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s4",
+   "speaker": "Spk20",
+   "gain_db": 19.23,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -40.92,
+   "rms_shouted_dbfs": -21.69,
+   "peak_normal": 0.088,
+   "peak_shouted": 0.598,
+   "set": "sne_gain_only",
+   "out_peak": 0.809,
+   "out_rms_dbfs": -21.69,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.3203174603174603,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s5",
+   "speaker": "Spk20",
+   "gain_db": 16.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.62,
+   "rms_shouted_dbfs": -23.03,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.676,
+   "set": "sne_normal",
+   "out_peak": 0.089,
+   "out_rms_dbfs": -39.62,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk20_s3.wav",
+   "kinds": [],
+   "duration": 2.5253061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s5",
+   "speaker": "Spk20",
+   "gain_db": 16.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.62,
+   "rms_shouted_dbfs": -23.03,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.676,
+   "set": "sne_normal",
+   "out_peak": 0.089,
+   "out_rms_dbfs": -39.62,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.5253061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s5",
+   "speaker": "Spk20",
+   "gain_db": 16.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.62,
+   "rms_shouted_dbfs": -23.03,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.676,
+   "set": "sne_normal",
+   "out_peak": 0.089,
+   "out_rms_dbfs": -39.62,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.5253061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s5",
+   "speaker": "Spk20",
+   "gain_db": 16.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.62,
+   "rms_shouted_dbfs": -23.03,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.676,
+   "set": "sne_shouted",
+   "out_peak": 0.676,
+   "out_rms_dbfs": -23.03,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk20_s3.wav",
+   "kinds": [],
+   "duration": 2.0728344671201815,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s5",
+   "speaker": "Spk20",
+   "gain_db": 16.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.62,
+   "rms_shouted_dbfs": -23.03,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.676,
+   "set": "sne_shouted",
+   "out_peak": 0.676,
+   "out_rms_dbfs": -23.03,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.0728344671201815,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s5",
+   "speaker": "Spk20",
+   "gain_db": 16.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.62,
+   "rms_shouted_dbfs": -23.03,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.676,
+   "set": "sne_shouted",
+   "out_peak": 0.676,
+   "out_rms_dbfs": -23.03,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 2.0728344671201815,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 1.76,
+     "kind": "shout",
+     "start": 0.44
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s5",
+   "speaker": "Spk20",
+   "gain_db": 16.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.62,
+   "rms_shouted_dbfs": -23.03,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.676,
+   "set": "sne_gain_only",
+   "out_peak": 0.6,
+   "out_rms_dbfs": -23.03,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk20_s3.wav",
+   "kinds": [],
+   "duration": 2.5253061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s5",
+   "speaker": "Spk20",
+   "gain_db": 16.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.62,
+   "rms_shouted_dbfs": -23.03,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.676,
+   "set": "sne_gain_only",
+   "out_peak": 0.6,
+   "out_rms_dbfs": -23.03,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.5253061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s5",
+   "speaker": "Spk20",
+   "gain_db": 16.59,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -39.62,
+   "rms_shouted_dbfs": -23.03,
+   "peak_normal": 0.089,
+   "peak_shouted": 0.676,
+   "set": "sne_gain_only",
+   "out_peak": 0.6,
+   "out_rms_dbfs": -23.03,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.5253061224489795,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s6",
+   "speaker": "Spk20",
+   "gain_db": 14.17,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.8,
+   "rms_shouted_dbfs": -20.63,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.772,
+   "set": "sne_normal",
+   "out_peak": 0.163,
+   "out_rms_dbfs": -34.8,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk20_s3.wav",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 2.151201814058957,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 0.94,
+     "kind": "pause",
+     "start": 0.02
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s6",
+   "speaker": "Spk20",
+   "gain_db": 14.17,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.8,
+   "rms_shouted_dbfs": -20.63,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.772,
+   "set": "sne_normal",
+   "out_peak": 0.163,
+   "out_rms_dbfs": -34.8,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 2.151201814058957,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 0.94,
+     "kind": "pause",
+     "start": 0.02
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s6",
+   "speaker": "Spk20",
+   "gain_db": 14.17,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.8,
+   "rms_shouted_dbfs": -20.63,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.772,
+   "set": "sne_normal",
+   "out_peak": 0.163,
+   "out_rms_dbfs": -34.8,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 2.151201814058957,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 0.94,
+     "kind": "pause",
+     "start": 0.02
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s6",
+   "speaker": "Spk20",
+   "gain_db": 14.17,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.8,
+   "rms_shouted_dbfs": -20.63,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.772,
+   "set": "sne_shouted",
+   "out_peak": 0.772,
+   "out_rms_dbfs": -20.63,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk20_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 1.9216780045351474,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 1.7,
+     "kind": "shout",
+     "start": 0.38
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s6",
+   "speaker": "Spk20",
+   "gain_db": 14.17,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.8,
+   "rms_shouted_dbfs": -20.63,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.772,
+   "set": "sne_shouted",
+   "out_peak": 0.772,
+   "out_rms_dbfs": -20.63,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 1.9216780045351474,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s6",
+   "speaker": "Spk20",
+   "gain_db": 14.17,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.8,
+   "rms_shouted_dbfs": -20.63,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.772,
+   "set": "sne_shouted",
+   "out_peak": 0.772,
+   "out_rms_dbfs": -20.63,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 1.9216780045351474,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 1.7,
+     "kind": "shout",
+     "start": 0.38
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s6",
+   "speaker": "Spk20",
+   "gain_db": 14.17,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.8,
+   "rms_shouted_dbfs": -20.63,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.772,
+   "set": "sne_gain_only",
+   "out_peak": 0.831,
+   "out_rms_dbfs": -20.63,
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk20_s3.wav",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 2.151201814058957,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 0.94,
+     "kind": "pause",
+     "start": 0.02
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s6",
+   "speaker": "Spk20",
+   "gain_db": 14.17,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.8,
+   "rms_shouted_dbfs": -20.63,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.772,
+   "set": "sne_gain_only",
+   "out_peak": 0.831,
+   "out_rms_dbfs": -20.63,
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 2.151201814058957,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 0.94,
+     "kind": "pause",
+     "start": 0.02
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "pair": "Spk20_s6",
+   "speaker": "Spk20",
+   "gain_db": 14.17,
+   "common_attenuation_db": 0.0,
+   "rms_normal_dbfs": -34.8,
+   "rms_shouted_dbfs": -20.63,
+   "peak_normal": 0.163,
+   "peak_shouted": 0.772,
+   "set": "sne_gain_only",
+   "out_peak": 0.831,
+   "out_rms_dbfs": -20.63,
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 2.151201814058957,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 0.94,
+     "kind": "pause",
+     "start": 0.02
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "zero_signal",
+   "pair": "zero",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 5,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "zero_signal",
+   "pair": "zero",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 5,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "zero_signal",
+   "pair": "zero",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 5,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "silence_-60dBFS_noise",
+   "pair": "noise",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 5,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "silence_-60dBFS_noise",
+   "pair": "noise",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 5,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "silence_-60dBFS_noise",
+   "pair": "noise",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 5,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-132803-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9601446986198425,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-132803-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9601446986198425,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-132803-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9601446986198425,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-132810-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.992990255355835,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-132810-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.992990255355835,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-132810-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.992990255355835,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-132816-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9775471687316895,
+     "end": 4.5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-132816-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9775471687316895,
+     "end": 4.5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-132816-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9775471687316895,
+     "end": 4.5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-133674-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9135487079620361,
+     "end": 1.5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-133674-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9135487079620361,
+     "end": 1.5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-133674-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9135487079620361,
+     "end": 1.5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-155670-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.891994059085846,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-155670-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.891994059085846,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-155670-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.891994059085846,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-164243-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9609571099281311,
+     "end": 4.25,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-164243-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9609571099281311,
+     "end": 4.25,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-164243-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9609571099281311,
+     "end": 4.25,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-167571-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9114400744438171,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0.75
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-167571-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9114400744438171,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0.75
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-167571-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9114400744438171,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0.75
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-181599-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9465099573135376,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0
+    },
+    {
+     "confidence": 0.734117865562439,
+     "end": 3.75,
+     "kind": "laughter",
+     "start": 2.75
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-181599-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9465099573135376,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0
+    },
+    {
+     "confidence": 0.734117865562439,
+     "end": 3.75,
+     "kind": "laughter",
+     "start": 2.75
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+4-181599-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9465099573135376,
+     "end": 2.25,
+     "kind": "laughter",
+     "start": 0
+    },
+    {
+     "confidence": 0.734117865562439,
+     "end": 3.75,
+     "kind": "laughter",
+     "start": 2.75
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-171118-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.873960554599762,
+     "end": 1,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-171118-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.873960554599762,
+     "end": 1,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-171118-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.873960554599762,
+     "end": 1,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-242932-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9713134169578552,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-242932-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9713134169578552,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-242932-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9713134169578552,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-242932-B-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9132995009422302,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-242932-B-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9132995009422302,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-242932-B-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9132995009422302,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-244526-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9707922339439392,
+     "end": 3,
+     "kind": "laughter",
+     "start": 0
+    },
+    {
+     "confidence": 0.7481004595756531,
+     "end": 5,
+     "kind": "laughter",
+     "start": 4
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-244526-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9707922339439392,
+     "end": 3,
+     "kind": "laughter",
+     "start": 0
+    },
+    {
+     "confidence": 0.7481004595756531,
+     "end": 5,
+     "kind": "laughter",
+     "start": 4
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-244526-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9707922339439392,
+     "end": 3,
+     "kind": "laughter",
+     "start": 0
+    },
+    {
+     "confidence": 0.7481004595756531,
+     "end": 5,
+     "kind": "laughter",
+     "start": 4
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-253534-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9664616584777832,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-253534-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9664616584777832,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-253534-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.9664616584777832,
+     "end": 5,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-259514-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.8079994320869446,
+     "end": 5,
+     "kind": "laughter",
+     "start": 3
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-259514-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.8079994320869446,
+     "end": 5,
+     "kind": "laughter",
+     "start": 3
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-259514-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.8079994320869446,
+     "end": 5,
+     "kind": "laughter",
+     "start": 3
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-263775-A-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.7950142025947571,
+     "end": 1,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-263775-A-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.7950142025947571,
+     "end": 1,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-263775-A-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.7950142025947571,
+     "end": 1,
+     "kind": "laughter",
+     "start": 0
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-263775-B-26.wav",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.6826058626174927,
+     "end": 2.75,
+     "kind": "laughter",
+     "start": 1.75
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-263775-B-26.wav",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.6826058626174927,
+     "end": 2.75,
+     "kind": "laughter",
+     "start": 1.75
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "laugh_pos",
+   "pair": "L+5-263775-B-26.wav",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "laughter"
+   ],
+   "duration": 5,
+   "cues": [
+    {
+     "confidence": 0.6826058626174927,
+     "end": 2.75,
+     "kind": "laughter",
+     "start": 1.75
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1272-135031-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 10.885,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 6.58,
+     "kind": "emphasis",
+     "start": 6.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1272-135031-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 10.885,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 6.58,
+     "kind": "emphasis",
+     "start": 6.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1272-135031-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 10.885,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 6.58,
+     "kind": "emphasis",
+     "start": 6.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1272-135031-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 10.885,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 6.58,
+     "kind": "emphasis",
+     "start": 6.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1272-135031-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 10.885,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 6.58,
+     "kind": "emphasis",
+     "start": 6.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1272-135031-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 10.885,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 6.58,
+     "kind": "emphasis",
+     "start": 6.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1272-135031-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 10.885,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1272-135031-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 10.885,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1272-135031-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 10.885,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1462-170142-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1462-170142-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1462-170142-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1462-170142-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1462-170142-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1462-170142-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1462-170142-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1462-170142-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1462-170142-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-174-168635-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 4.53,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 2.78,
+     "kind": "shout",
+     "start": 1.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-174-168635-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 4.53,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-174-168635-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 4.53,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 2.78,
+     "kind": "shout",
+     "start": 1.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-174-168635-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 4.53,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 2.78,
+     "kind": "shout",
+     "start": 1.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-174-168635-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 4.53,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-174-168635-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 4.53,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 2.78,
+     "kind": "shout",
+     "start": 1.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-174-168635-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 4.53,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 2.78,
+     "kind": "shout",
+     "start": 1.82
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-174-168635-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 4.53,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-174-168635-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "shout"
+   ],
+   "duration": 4.53,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 2.78,
+     "kind": "shout",
+     "start": 1.82
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1988-147956-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 14.95,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 10.06,
+     "kind": "emphasis",
+     "start": 9.96
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1988-147956-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 14.95,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 10.06,
+     "kind": "emphasis",
+     "start": 9.96
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1988-147956-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 14.95,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 10.06,
+     "kind": "emphasis",
+     "start": 9.96
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1988-147956-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 14.95,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 10.06,
+     "kind": "emphasis",
+     "start": 9.96
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1988-147956-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 14.95,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 10.06,
+     "kind": "emphasis",
+     "start": 9.96
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1988-147956-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 14.95,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 10.06,
+     "kind": "emphasis",
+     "start": 9.96
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1988-147956-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 14.95,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1988-147956-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 14.95,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1988-147956-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 14.95,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1993-147964-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1993-147964-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-1993-147964-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1993-147964-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1993-147964-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-1993-147964-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1993-147964-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1993-147964-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-1993-147964-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2035-147960-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 9.02,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 4.9,
+     "kind": "emphasis",
+     "start": 4.8
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2035-147960-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 9.02,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 4.9,
+     "kind": "emphasis",
+     "start": 4.8
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2035-147960-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "emphasis",
+    "shout"
+   ],
+   "duration": 9.02,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 4.86,
+     "kind": "shout",
+     "start": 3.98
+    },
+    {
+     "confidence": 0.8,
+     "end": 4.9,
+     "kind": "emphasis",
+     "start": 4.8
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2035-147960-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 9.02,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 4.9,
+     "kind": "emphasis",
+     "start": 4.8
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2035-147960-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 9.02,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 4.9,
+     "kind": "emphasis",
+     "start": 4.8
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2035-147960-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "emphasis",
+    "shout"
+   ],
+   "duration": 9.02,
+   "cues": [
+    {
+     "confidence": 0.75,
+     "end": 4.86,
+     "kind": "shout",
+     "start": 3.98
+    },
+    {
+     "confidence": 0.8,
+     "end": 4.9,
+     "kind": "emphasis",
+     "start": 4.8
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2035-147960-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 9.02,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2035-147960-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 9.02,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2035-147960-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 9.02,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2412-153948-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 11.66,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.9,
+     "kind": "rising_pitch",
+     "start": 0.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2412-153948-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 11.66,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.9,
+     "kind": "rising_pitch",
+     "start": 0.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2412-153948-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 11.66,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.9,
+     "kind": "rising_pitch",
+     "start": 0.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2412-153948-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 11.66,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.9,
+     "kind": "rising_pitch",
+     "start": 0.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2412-153948-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 11.66,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.9,
+     "kind": "rising_pitch",
+     "start": 0.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2412-153948-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 11.66,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.9,
+     "kind": "rising_pitch",
+     "start": 0.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2412-153948-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 11.66,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2412-153948-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 11.66,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2412-153948-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 11.66,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2428-83699-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.2,
+     "kind": "pause",
+     "start": 3.32
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2428-83699-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.2,
+     "kind": "pause",
+     "start": 3.32
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2428-83699-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.2,
+     "kind": "pause",
+     "start": 3.32
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2428-83699-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.2,
+     "kind": "pause",
+     "start": 3.32
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2428-83699-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.2,
+     "kind": "pause",
+     "start": 3.32
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2428-83699-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.2,
+     "kind": "pause",
+     "start": 3.32
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2428-83699-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.22,
+     "kind": "pause",
+     "start": 3.34
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2428-83699-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.22,
+     "kind": "pause",
+     "start": 3.34
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2428-83699-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.22,
+     "kind": "pause",
+     "start": 3.34
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-251-118436-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-251-118436-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-251-118436-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-251-118436-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-251-118436-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-251-118436-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-251-118436-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-251-118436-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-251-118436-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2803-154320-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2803-154320-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-2803-154320-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2803-154320-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2803-154320-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-2803-154320-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2803-154320-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2803-154320-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-2803-154320-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3000-15664-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3000-15664-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3000-15664-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3000-15664-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3000-15664-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3000-15664-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3000-15664-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3000-15664-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3000-15664-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3536-23268-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 19.89,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.58,
+     "kind": "emphasis",
+     "start": 9.48
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.92,
+     "kind": "emphasis",
+     "start": 11.82
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3536-23268-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 19.89,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.58,
+     "kind": "emphasis",
+     "start": 9.48
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.92,
+     "kind": "emphasis",
+     "start": 11.82
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3536-23268-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 19.89,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.58,
+     "kind": "emphasis",
+     "start": 9.48
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.92,
+     "kind": "emphasis",
+     "start": 11.82
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3536-23268-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 19.89,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.58,
+     "kind": "emphasis",
+     "start": 9.48
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.92,
+     "kind": "emphasis",
+     "start": 11.82
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3536-23268-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 19.89,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.58,
+     "kind": "emphasis",
+     "start": 9.48
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.92,
+     "kind": "emphasis",
+     "start": 11.82
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3536-23268-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 19.89,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.58,
+     "kind": "emphasis",
+     "start": 9.48
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.92,
+     "kind": "emphasis",
+     "start": 11.82
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3536-23268-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 19.89,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3536-23268-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 19.89,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3536-23268-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 19.89,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3576-138058-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3576-138058-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3576-138058-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3576-138058-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3576-138058-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3576-138058-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3576-138058-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    },
+    {
+     "confidence": 0.8,
+     "end": 10.74,
+     "kind": "rising_pitch",
+     "start": 10.52
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.88,
+     "kind": "rising_pitch",
+     "start": 11.66
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3576-138058-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    },
+    {
+     "confidence": 0.8,
+     "end": 10.74,
+     "kind": "rising_pitch",
+     "start": 10.52
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.88,
+     "kind": "rising_pitch",
+     "start": 11.66
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3576-138058-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    },
+    {
+     "confidence": 0.8,
+     "end": 10.74,
+     "kind": "rising_pitch",
+     "start": 10.52
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.88,
+     "kind": "rising_pitch",
+     "start": 11.66
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3752-4944-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3752-4944-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-3752-4944-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3752-4944-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3752-4944-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-3752-4944-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3752-4944-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3752-4944-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-3752-4944-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-5338-24640-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-5338-24640-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-5338-24640-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-5338-24640-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-5338-24640-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-5338-24640-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-5338-24640-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-5338-24640-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-5338-24640-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-5694-64038-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [],
+   "duration": 2.595,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-5694-64038-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [],
+   "duration": 2.595,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg",
+   "pair": "N-5694-64038-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [],
+   "duration": 2.595,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-5694-64038-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 2.595,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1,
+     "kind": "emphasis",
+     "start": 0.9
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-5694-64038-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 2.595,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1,
+     "kind": "emphasis",
+     "start": 0.9
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak",
+   "pair": "G0-5694-64038-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 2.595,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1,
+     "kind": "emphasis",
+     "start": 0.9
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-5694-64038-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/sne/NormalSpeech_Spk13_s3.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 2.595,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1,
+     "kind": "emphasis",
+     "start": 0.84
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-5694-64038-0000",
+   "mode": "uncalibrated",
+   "reference": "",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 2.595,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1,
+     "kind": "emphasis",
+     "start": 0.84
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited",
+   "pair": "G12-5694-64038-0000",
+   "mode": "product_default",
+   "reference": "<unset>",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 2.595,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1,
+     "kind": "emphasis",
+     "start": 0.84
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-1272-135031-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1272.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 10.885,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 6.58,
+     "kind": "emphasis",
+     "start": 6.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-1272-135031-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1272.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 10.885,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 6.58,
+     "kind": "emphasis",
+     "start": 6.48
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-1272-135031-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1272.wav",
+   "kinds": [],
+   "duration": 10.885,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-1462-170142-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1462.wav",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-1462-170142-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1462.wav",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-1462-170142-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1462.wav",
+   "kinds": [],
+   "duration": 4.715,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-174-168635-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_174.wav",
+   "kinds": [],
+   "duration": 4.53,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-174-168635-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_174.wav",
+   "kinds": [],
+   "duration": 4.53,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-174-168635-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_174.wav",
+   "kinds": [],
+   "duration": 4.53,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-1988-147956-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1988.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 14.95,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 10.06,
+     "kind": "emphasis",
+     "start": 9.96
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-1988-147956-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1988.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 14.95,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 10.06,
+     "kind": "emphasis",
+     "start": 9.96
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-1988-147956-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1988.wav",
+   "kinds": [],
+   "duration": 14.95,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-1993-147964-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1993.wav",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-1993-147964-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1993.wav",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-1993-147964-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_1993.wav",
+   "kinds": [],
+   "duration": 8.42,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-2035-147960-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2035.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 9.02,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 4.9,
+     "kind": "emphasis",
+     "start": 4.8
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-2035-147960-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2035.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 9.02,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 4.9,
+     "kind": "emphasis",
+     "start": 4.8
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-2035-147960-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2035.wav",
+   "kinds": [],
+   "duration": 9.02,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-2412-153948-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2412.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 11.66,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.9,
+     "kind": "rising_pitch",
+     "start": 0.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-2412-153948-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2412.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 11.66,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 0.9,
+     "kind": "rising_pitch",
+     "start": 0.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-2412-153948-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2412.wav",
+   "kinds": [],
+   "duration": 11.66,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-2428-83699-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2428.wav",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.2,
+     "kind": "pause",
+     "start": 3.32
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-2428-83699-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2428.wav",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.2,
+     "kind": "pause",
+     "start": 3.32
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-2428-83699-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2428.wav",
+   "kinds": [
+    "pause"
+   ],
+   "duration": 13.305,
+   "cues": [
+    {
+     "confidence": 0.85,
+     "end": 4.22,
+     "kind": "pause",
+     "start": 3.34
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-251-118436-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_251.wav",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-251-118436-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_251.wav",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-251-118436-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_251.wav",
+   "kinds": [],
+   "duration": 6.26,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-2803-154320-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2803.wav",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-2803-154320-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2803.wav",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-2803-154320-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_2803.wav",
+   "kinds": [],
+   "duration": 11.48,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-3000-15664-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3000.wav",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-3000-15664-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3000.wav",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-3000-15664-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3000.wav",
+   "kinds": [],
+   "duration": 3.13,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-3536-23268-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3536.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 19.89,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.58,
+     "kind": "emphasis",
+     "start": 9.48
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.92,
+     "kind": "emphasis",
+     "start": 11.82
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-3536-23268-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3536.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 19.89,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.58,
+     "kind": "emphasis",
+     "start": 9.48
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.92,
+     "kind": "emphasis",
+     "start": 11.82
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-3536-23268-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3536.wav",
+   "kinds": [],
+   "duration": 19.89,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-3576-138058-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3576.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-3576-138058-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3576.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-3576-138058-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3576.wav",
+   "kinds": [
+    "rising_pitch"
+   ],
+   "duration": 14.14,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 9.9,
+     "kind": "rising_pitch",
+     "start": 9.68
+    },
+    {
+     "confidence": 0.8,
+     "end": 10.74,
+     "kind": "rising_pitch",
+     "start": 10.52
+    },
+    {
+     "confidence": 0.8,
+     "end": 11.88,
+     "kind": "rising_pitch",
+     "start": 11.66
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-3752-4944-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3752.wav",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-3752-4944-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3752.wav",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-3752-4944-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_3752.wav",
+   "kinds": [],
+   "duration": 3.335,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-5338-24640-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_5338.wav",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-5338-24640-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_5338.wav",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-5338-24640-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_5338.wav",
+   "kinds": [],
+   "duration": 3.45,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "speech_neg_samespk",
+   "pair": "N-5694-64038-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_5694.wav",
+   "kinds": [],
+   "duration": 2.595,
+   "cues": [],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_peak_samespk",
+   "pair": "G0-5694-64038-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_5694.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 2.595,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1,
+     "kind": "emphasis",
+     "start": 0.9
+    }
+   ],
+   "has_voiced": true
+  },
+  {
+   "set": "gain_plus12_limited_samespk",
+   "pair": "G12-5694-64038-0000",
+   "mode": "calibrated",
+   "reference": "/Users/baranozmen/Library/Caches/Pitch/qa/wav/gen/libri_ref_5694.wav",
+   "kinds": [
+    "emphasis"
+   ],
+   "duration": 2.595,
+   "cues": [
+    {
+     "confidence": 0.8,
+     "end": 1,
+     "kind": "emphasis",
+     "start": 0.84
+    }
+   ],
+   "has_voiced": true
+  }
+ ]
+}

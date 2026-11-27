@@ -36,3 +36,5 @@ Selection rule (fixed, derived from the file tree at the pinned commit): referen
 | B sealed retest | Spk20 | s3 | s4, s5, s6 |
 
 Spk18 has only one complete pair above its reference, so cohort B has 22 pairs and cohort A has 24.
+
+**2026-11-27 05:42 UTC: cohort B consumed** by run 2 (binary `278bac1e…`). Both QA cohorts of SNE-Speech are now spent; no held-out shout material remains. Any further shout retest needs a new, separately sourced and reserved corpus. Re-running A or B would be development evidence, not held-out evidence.

@@ -17,6 +17,7 @@ COHORTS = {  # copied from qa/reserved.md @ 5d01bc1; speaker: (reference sentenc
           17: (3, [4, 5, 6]), 18: (14, [15]), 19: (3, [4, 5, 6]), 20: (3, [4, 5, 6])},
 }
 PEAK_LIMIT = 0.98
+UNSET = object()  # env var absent: product default (auto mic reference, if one exists)
 
 
 def sh(*a):
@@ -62,12 +63,14 @@ def mic(cache, cond, spk, i):
 
 
 def analyze(binary, path, ref):
-    env = {**os.environ, "PITCH_NEUTRAL_REFERENCE": ref}
+    env = {k: v for k, v in os.environ.items() if k != "PITCH_NEUTRAL_REFERENCE"}
+    if ref is not UNSET:
+        env["PITCH_NEUTRAL_REFERENCE"] = ref
     p = subprocess.run([binary, str(path)], capture_output=True, text=True, timeout=120, env=env)
     if p.returncode:
         return {"error": f"exit {p.returncode}: {p.stderr.strip()[:200]}"}
     o = json.loads(p.stdout)
-    return {"duration": o["duration"], "cues": o["cues"]}
+    return {"duration": o["duration"], "cues": o["cues"], "has_voiced": "voiced" in o}
 
 
 def kinds(r):
@@ -78,6 +81,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bin", required=True); ap.add_argument("--cohort", required=True, choices=COHORTS)
     ap.add_argument("--cache", default=os.path.expanduser("~/Library/Caches/Pitch/qa"))
+    ap.add_argument("--product-default", action="store_true", help="also run with PITCH_NEUTRAL_REFERENCE unset")
+    ap.add_argument("--libri-same-speaker", action="store_true",
+                    help="calibrate LibriSpeech controls with another utterance of the same speaker")
     a = ap.parse_args()
     cache = pathlib.Path(a.cache); gen = cache / "wav" / "gen"; gen.mkdir(parents=True, exist_ok=True)
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -85,11 +91,15 @@ def main():
     rows, provenance = [], {}
 
     def run_case(case, path, ref):
-        for mode, r in (("calibrated", str(ref) if ref else None), ("uncalibrated", "")):
+        modes = [("calibrated", str(ref) if ref else None), ("uncalibrated", "")]
+        if a.product_default:
+            modes.append(("product_default", UNSET))
+        for mode, r in modes:
             if r is None:
                 continue
             res = analyze(a.bin, path, r)
-            rows.append({**case, "mode": mode, "reference": r, "kinds": kinds(res), **res})
+            res.pop("voiced", None)
+            rows.append({**case, "mode": mode, "reference": "<unset>" if r is UNSET else r, "kinds": kinds(res), **res})
 
     first_ref = None
     for spk, (ref_i, tests) in COHORTS[a.cohort].items():
@@ -120,8 +130,25 @@ def main():
     quiet = gen / "noise_-60dBFS_5s.wav"; write(quiet, 16000, array.array("h", (round(rnd.gauss(0, 32.8)) for _ in range(80000))))
     run_case({"set": "zero_signal", "pair": "zero"}, zero, first_ref)
     run_case({"set": "silence_-60dBFS_noise", "pair": "noise"}, quiet, first_ref)
-    for c in json.load(open(cache / "manifest.json")):
+    manifest = json.load(open(cache / "manifest.json"))
+    for c in manifest:
         run_case({"set": c["set"], "pair": c["id"]}, c["path"], first_ref)
+    if a.libri_same_speaker:
+        import tarfile
+        with tarfile.open(cache / "raw" / "dev-clean-2.tar.gz") as t:
+            by = {}
+            for m in sorted((m for m in t.getmembers() if m.name.endswith(".flac")), key=lambda m: m.name):
+                by.setdefault(m.name.split("/")[-3], []).append(m)
+            for c in [c for c in manifest if c["set"] in ("speech_neg", "gain_peak", "gain_plus12_limited")]:
+                m = by[c["speaker"]][-1]  # last utterance of that speaker: never the test utterance (first)
+                ref = gen / f"libri_ref_{c['speaker']}.wav"
+                if not ref.exists():
+                    m.name = os.path.basename(m.name); t.extract(m, gen, filter="data")
+                    sh("ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(gen / m.name), "-ac", "1",
+                       "-ar", "16000", "-c:a", "pcm_s16le", str(ref))
+                res = analyze(a.bin, c["path"], str(ref)); res.pop("voiced", None)
+                rows.append({"set": c["set"] + "_samespk", "pair": c["id"], "mode": "calibrated", "reference": str(ref),
+                             "kinds": kinds(res), **res})
 
     binary_sha = hashlib.sha256(open(a.bin, "rb").read()).hexdigest()
     json.dump({"utc": stamp, "binary": a.bin, "binary_sha256": binary_sha, "sne_revision": SNE_SHA,
@@ -134,15 +161,16 @@ def main():
              "| set | mode | shout | laughter | emphasis | errors |", "|---|---|---|---|---|---|"]
     sets = sorted({r["set"] for r in rows if "set" in r}, key=lambda x: (not x.startswith("sne"), x))
     for st in sets:
-        for m in ("calibrated", "uncalibrated"):
+        for m in ("calibrated", "uncalibrated", "product_default"):
             rs = [r for r in rows if r.get("set") == st and r.get("mode") == m]
             if not rs: continue
             f = lambda k: f"{sum(k in r['kinds'] for r in rs)}/{len(rs)}"
             lines.append(f"| {st} | {m} | {f('shout')} | {f('laughter')} | {f('emphasis')} | {sum('error' in r for r in rs)} |")
-    for m in ("calibrated", "uncalibrated"):
+    for m in ("calibrated", "uncalibrated", "product_default"):
         by = {}
         for r in rows:
             if r.get("mode") == m and r.get("set", "").startswith("sne_"): by.setdefault(r["pair"], {})[r["set"]] = r
+        if not by: continue
         ok = sum("shout" in p["sne_shouted"]["kinds"] and "shout" not in p["sne_normal"]["kinds"] for p in by.values())
         gfp = sum("shout" in p["sne_gain_only"]["kinds"] for p in by.values())
         lines.append(f"\n{m}: paired correct (shout on shouted, none on its normal twin) {ok}/{len(by)}; "
