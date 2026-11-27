@@ -300,12 +300,16 @@ struct PitchWindow: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Transcript").font(.headline)
-                        Text(detail.text.isEmpty ? "No transcript available." : detail.text)
-                            .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+                        let transcript = detail.text.isEmpty ? "No transcript available." : detail.text
+                        Text(transcript)
+                            .textSelection(.enabled)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(Text(transcript))
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         Divider().padding(.vertical, 5)
                         Text("Delivery").font(.headline)
                         if !detail.cues.isEmpty {
-                            Text("\(detail.cues.count) \(detail.cues.count == 1 ? "detected cue" : "detected cues"). Play the recording to check what you hear.")
+                            Text("\(detail.cues.count) \(detail.cues.count == 1 ? "detected cue" : "detected cues"). Choose Open waveform to hear the passage.")
                                 .font(.caption).foregroundStyle(.secondary)
                             let tokens = detail.tokens
                             ForEach(Array(detail.cues.enumerated()), id: \.offset) { _, cue in
@@ -315,7 +319,7 @@ struct PitchWindow: View {
                                     Text(cue.timeRange).monospacedDigit().foregroundStyle(.secondary)
                                 }
                                 if let measurement = cue.measurement {
-                                    Text(measurement).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
+                                    Text(measurement).font(.callout).foregroundStyle(.secondary)
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                 }
                             }
@@ -334,7 +338,7 @@ struct PitchWindow: View {
                     if model.listing || model.analyzing || model.reviewing {
                         ProgressView().controlSize(.small)
                     }
-                    Text(model.status).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
+                    Text(model.status).font(.callout).foregroundStyle(.secondary)
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
             Divider()
