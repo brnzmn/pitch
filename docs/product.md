@@ -31,3 +31,9 @@ To test whether answers improve, keep input text identical across conditions. In
 Open `ux/index.html` in a desktop browser and choose **Open review bundle**, or choose a WAV, paste its transcript and open the analyzer JSON. The inspector shows the time reference from the start of the WAV. A model score is the value supplied by the analyzer. Matching durations are a consistency check and cannot prove two separately selected files came from the same take.
 
 A `.pitch.json` bundle contains `transcript` as a string, `audioBase64` as Base64 WAV bytes and `analysis` as the analyzer’s JSON object. Load fails atomically if any part is unreadable. To share a self-contained review locally, run `python3 ux/package_review.py INPUT.pitch.json OUTPUT.html` from the checkout. The output must be a new file. Opening it loads the transcript, recorded waveform and delivery preview together. It contains the audio and transcript in full.
+
+## Use Pitch on the Mac
+
+Open **Pitch** in the Applications folder in your home directory. It selects the most recent retained Wispr Flow dictation into Codex. Use the Recording picker to choose an earlier take or **Refresh** after dictating again. Delivery shows detected moments with their offsets in the selected audio. **Open waveform** opens the playable review. **Copy prompt** places the transcript and available delivery context on the clipboard for you to paste.
+
+Build and install the native front end from the checkout with `python3 mac/install.py`. The full product installer supplies the compatible Python helper and audio runtime. The app uses `~/Library/Application Support/Pitch/runtime/scripts/library.py`. For a development or isolated QA launch, set `PITCH_LIBRARY_HELPER` to the alternate helper’s absolute path in the app process environment.

@@ -1,0 +1,71 @@
+"""Build and install the local macOS Pitch recording library."""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+from pathlib import Path
+import platform
+import plistlib
+import subprocess
+import tempfile
+
+SOURCE = Path(__file__).resolve().parent
+BUNDLE_ID = "local.baran.pitch"
+
+
+def run(*args):
+    subprocess.run([str(arg) for arg in args], check=True)
+
+
+def build(target):
+    target = target.expanduser().absolute()
+    if target.suffix != ".app":
+        raise ValueError("Choose a .app destination")
+    if target.exists():
+        with (target / "Contents/Info.plist").open("rb") as stream:
+            installed = plistlib.load(stream)
+        if installed.get("CFBundleIdentifier") != BUNDLE_ID:
+            raise ValueError(f"A different application already occupies {target}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".pitch-build-", dir=target.parent) as directory:
+        stage = Path(directory)
+        bundle = stage / "Pitch.app"
+        contents = bundle / "Contents"
+        binary = contents / "MacOS/Pitch"
+        binary.parent.mkdir(parents=True)
+        resources = contents / "Resources"
+        resources.mkdir()
+        plist = plistlib.loads((SOURCE / "Info.plist").read_bytes())
+        version = hashlib.sha256((SOURCE / "Pitch.swift").read_bytes()).hexdigest()[:12]
+        plist["PitchSourceRevision"] = version
+        (contents / "Info.plist").write_bytes(plistlib.dumps(plist))
+        run("xcrun", "swiftc", "-parse-as-library", "-O", "-target",
+            f"{platform.machine()}-apple-macos14.0", SOURCE / "Pitch.swift", "-o", binary)
+        iconset = stage / "Pitch.iconset"
+        iconset.mkdir()
+        run("xcrun", "swift", SOURCE / "Icon.swift", iconset)
+        run("iconutil", "-c", "icns", iconset, "-o", resources / "Pitch.icns")
+        run("codesign", "--force", "--sign", "-", "--timestamp=none", bundle)
+        run("codesign", "--verify", "--strict", bundle)
+        archive = None
+        if target.exists():
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+            archive = target.parent / "_archive" / f"Pitch-{stamp}.bundle-backup"
+            archive.parent.mkdir(exist_ok=True)
+            target.rename(archive)
+        try:
+            bundle.rename(target)
+        except OSError:
+            if archive:
+                archive.rename(target)
+            raise
+    print(target)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--destination", type=Path, default=Path.home() / "Applications/Pitch.app")
+    args = parser.parse_args()
+    try:
+        build(args.destination)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"Pitch installation failed: {error}\n")
