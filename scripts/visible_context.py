@@ -47,6 +47,10 @@ def render(text, cues):
             if "semitones" in cue:
                 name += f", {cue['semitones']:+.1f} semitones relative to the other takes"
             name += f", {cue['durationS']:.2f} seconds"
+            if "moveSemitones" in cue:
+                name += f", pitch changed {cue['moveSemitones']:+.1f} semitones within the word"
+        if "focusWord" in cue:
+            name = "this word stands out from the surrounding phrase"
         if cue["kind"] == "voice_reading":
             tone = cue.get("deliveryTone")
             ending = cue.get("phraseEnding")

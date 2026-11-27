@@ -18,6 +18,7 @@ import unicodedata
 
 from personal_reference import reference_for
 import conversation
+import focus
 
 APP = "com.openai.codex"
 SUPPORT = Path.home() / "Library/Application Support"
@@ -33,7 +34,7 @@ WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.UNICODE)
 REPEAT_KIND = "measured_delivery"
 CONVERSATIONAL = {"speaker_confirmed", "voice_reading"}
 CUE_KEYS = {"kind", "start", "end", "confidence", "recording", "words", "betweenWords", "afterWord", "beforeWord", "take", "takes",
-            "textTakes", "semitones", "rangeSemitones", "moveSemitones", "levelDb", "durationS", "durationRatio", "speakerIntent", "scope", "onCue", "takeWords", "deliveryTone", "phraseEnding", "ironyScore", "syllablesPerSecond"}
+            "textTakes", "semitones", "rangeSemitones", "moveSemitones", "levelDb", "durationS", "durationRatio", "speakerIntent", "scope", "onCue", "takeWords", "focusWord", "deliveryTone", "phraseEnding", "ironyScore", "syllablesPerSecond"}
 DEMONSTRATIVES = {"this", "that", "these", "those"}
 FUNCTION_WORDS = set("""a an the and or but if so of to in on at by for from with as is are was were be been am
 do does did have has had i you he she it we they me him her us them my your his its our their what which who how
@@ -350,7 +351,7 @@ def analyze(db, rows, budget, state=None, warm=False):
     with tempfile.TemporaryDirectory(prefix="pitch-") as tmp:
         for idx, row in enumerate(rows, 1):
             reference = reference_for(db, row["transcriptEntityId"])
-            key = digest(capture_key(row, analyzer, aligner) + "\n" + reference + str(model_stamp(laugher) if laugher else None) + str(model_stamp(reader) if reader else None) + "10")
+            key = digest(capture_key(row, analyzer, aligner) + "\n" + reference + str(model_stamp(laugher) if laugher else None) + str(model_stamp(reader) if reader else None) + "11")
             text = recording_text(row)
             cached = state.execute("SELECT cues FROM prepared WHERE capture = ?", (key,)).fetchone() if state else None
             if state and not cached:
@@ -399,15 +400,20 @@ def analyze(db, rows, budget, state=None, warm=False):
         offset = 0
         for idx, (path, text, cues, key, voiced, complete) in enumerate(segments, 1):
             repeats = voiced and repeat_candidate(text)
-            if path and (cues or repeats) and aligner.is_file():
+            if path and (cues or voiced) and aligner.is_file():
                 try:
                     aligned = tool_json(aligner, path, deadline)
                     words = aligned.get("words", [])
+                    if "voiced" in aligned:
+                        voiced = voiced_frames({"voiced": aligned["voiced"], "duration": MAX_CAPTURE})
                     if repeats:
-                        if "voiced" in aligned:
-                            voiced = voiced_frames({"voiced": aligned["voiced"], "duration": MAX_CAPTURE})
                         cues.extend(repeat_cues(words, voiced, text))
                     word_positions(words, text, cues, 0)
+                    focused = focus.focus_cues(words, voiced, text)
+                    # Keep the more specific word measurement for the same accent.
+                    cues[:] = [c for c in cues if c["kind"] != "emphasis" or not any(
+                        c["start"] < item["end"] and item["start"] < c["end"] for item in focused)]
+                    cues.extend(focused)
                 except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
                     complete = False
             if path and warm:
@@ -435,7 +441,7 @@ def analyze(db, rows, budget, state=None, warm=False):
                 for field in ("words", "betweenWords", "takeWords"):
                     if field in cue:
                         cue[field] = [i + offset for i in cue[field]]
-                for field in ("afterWord", "beforeWord"):
+                for field in ("afterWord", "beforeWord", "focusWord"):
                     if field in cue:
                         cue[field] += offset
                 cue["recording"] = idx
@@ -503,6 +509,9 @@ def context(cues):
         guide += ("measured_delivery compares acoustic takes of a repeated word. Count only verified times. "
                   "semitones and levelDb are relative to siblings, moveSemitones describes pitch change, "
                   "durationRatio is relative length, and textTakes can include unmatched words. ")
+    if any("focusWord" in cue for cue in strongest):
+        guide += ("focusWord is the one-based index of a word that stands out acoustically from its phrase. "
+                  "Test whether emphasis there changes the contrast the speaker is making. ")
     return guide + conversation.POLICY + json.dumps(strongest, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
 
 
