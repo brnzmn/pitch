@@ -1,0 +1,181 @@
+{
+  "transcript": "I booked the ferry to Marlow Island for Saturday morning, and the captain promised the seagulls would stay polite.",
+  "voice": "Samantha",
+  "rate": 16000,
+  "analyzer": "/Users/baranozmen/Documents/ChatGPT/pitch/plugin/bin/pitch-analyze",
+  "aligner": "/Users/baranozmen/Library/Application Support/Pitch/align/bin/pitch-align",
+  "neutral_reference": "disabled (synthetic voice)",
+  "laugh_source": {
+    "file": "1-1791-A-26.wav",
+    "dataset": "ESC-50 fold1, class 26 laughing",
+    "license": "CC BY-NC 3.0",
+    "excerpt_start_s": 0.0,
+    "excerpt_len_s": 1.5
+  },
+  "pitch_git": "0569c46",
+  "variants": {
+    "N": {
+      "wav": "N.wav",
+      "duration": 6.137,
+      "segments": [
+        {
+          "label": "speech_a",
+          "start": 0.0,
+          "end": 2.823
+        },
+        {
+          "label": "gap",
+          "start": 2.823,
+          "end": 3.123
+        },
+        {
+          "label": "speech_b",
+          "start": 3.123,
+          "end": 5.737
+        },
+        {
+          "label": "tail",
+          "start": 5.737,
+          "end": 6.137
+        }
+      ],
+      "raw_analyzer": {
+        "cues": [],
+        "duration": 6.1368125
+      },
+      "replay": {
+        "recordings": 1,
+        "cues": [],
+        "context": ""
+      }
+    },
+    "L1": {
+      "wav": "L1.wav",
+      "duration": 7.737,
+      "segments": [
+        {
+          "label": "speech_a",
+          "start": 0.0,
+          "end": 2.823
+        },
+        {
+          "label": "gap",
+          "start": 2.823,
+          "end": 3.023
+        },
+        {
+          "label": "laugh",
+          "start": 3.023,
+          "end": 4.523
+        },
+        {
+          "label": "gap",
+          "start": 4.523,
+          "end": 4.723
+        },
+        {
+          "label": "speech_b",
+          "start": 4.723,
+          "end": 7.337
+        },
+        {
+          "label": "tail",
+          "start": 7.337,
+          "end": 7.737
+        }
+      ],
+      "raw_analyzer": {
+        "cues": [
+          {
+            "confidence": 0.8652401566505432,
+            "end": 5,
+            "kind": "laughter",
+            "start": 2.5
+          }
+        ],
+        "duration": 7.7368125
+      },
+      "replay": {
+        "recordings": 1,
+        "cues": [
+          {
+            "kind": "laughter",
+            "start": 2.5,
+            "end": 5,
+            "confidence": 0.865,
+            "words": [
+              10,
+              12
+            ],
+            "recording": 1
+          }
+        ],
+        "context": "Pitch observed the following acoustic events in this dictated message. Times are seconds within each recording in submission order. Optional words are one-based inclusive indices in the submitted message. betweenWords gives exclusive flanking indices when only nearby words agree. Use these observations in context. A louder voice or a laugh alone does not establish intent or who made the sound. [{\"kind\":\"laughter\",\"start\":2.5,\"end\":5,\"confidence\":0.865,\"words\":[10,12],\"recording\":1}]"
+      }
+    },
+    "L2": {
+      "wav": "L2.wav",
+      "duration": 7.837,
+      "segments": [
+        {
+          "label": "speech_a",
+          "start": 0.0,
+          "end": 2.823
+        },
+        {
+          "label": "gap",
+          "start": 2.823,
+          "end": 3.123
+        },
+        {
+          "label": "speech_b",
+          "start": 3.123,
+          "end": 5.737
+        },
+        {
+          "label": "gap",
+          "start": 5.737,
+          "end": 5.937
+        },
+        {
+          "label": "laugh",
+          "start": 5.937,
+          "end": 7.437
+        },
+        {
+          "label": "tail",
+          "start": 7.437,
+          "end": 7.837
+        }
+      ],
+      "raw_analyzer": {
+        "cues": [
+          {
+            "confidence": 0.8184629082679749,
+            "end": 7.5,
+            "kind": "laughter",
+            "start": 5.5
+          }
+        ],
+        "duration": 7.8368125
+      },
+      "replay": {
+        "recordings": 1,
+        "cues": [
+          {
+            "kind": "laughter",
+            "start": 5.5,
+            "end": 7.5,
+            "confidence": 0.818,
+            "words": [
+              19,
+              19
+            ],
+            "recording": 1
+          }
+        ],
+        "context": "Pitch observed the following acoustic events in this dictated message. Times are seconds within each recording in submission order. Optional words are one-based inclusive indices in the submitted message. betweenWords gives exclusive flanking indices when only nearby words agree. Use these observations in context. A louder voice or a laugh alone does not establish intent or who made the sound. [{\"kind\":\"laughter\",\"start\":5.5,\"end\":7.5,\"confidence\":0.818,\"words\":[19,19],\"recording\":1}]"
+      }
+    }
+  }
+}
