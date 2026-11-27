@@ -28,6 +28,17 @@ MAX_BYTES = 120 * 1024 * 1024
 KINDS = {"shout", "laughter", "rising_pitch", "emphasis", "pause"}
 HISTORY_FIELDS = "transcriptEntityId, timestamp, app, duration, status, pastedText, formattedText, isArchived"
 WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.UNICODE)
+# Repeat-word delivery: measured, never inferred. Only these keys reach the model.
+REPEAT_KIND = "measured_delivery"
+CUE_KEYS = {"kind", "start", "end", "confidence", "recording", "words", "betweenWords", "take", "takes",
+            "textTakes", "semitones", "rangeSemitones", "moveSemitones", "levelDb", "durationS", "durationRatio"}
+DEMONSTRATIVES = {"this", "that", "these", "those"}
+FUNCTION_WORDS = set("""a an the and or but if so of to in on at by for from with as is are was were be been am
+do does did have has had i you he she it we they me him her us them my your his its our their what which who how
+why when where not no yes can could will would shall should may might must just than then there here also very
+really like um uh oh okay ok well right""".split())
+REPEAT_GAP = 4.0
+MAX_VOICED = 100000
 
 
 def normalized(text):
@@ -122,6 +133,108 @@ def clean_cues(analysis):
     return sorted(valid, key=lambda cue: cue["start"])
 
 
+def voiced_frames(analysis):
+    frames = analysis.get("voiced", [])
+    if not isinstance(frames, list) or len(frames) > MAX_VOICED:
+        return []
+    valid = [f for f in frames if isinstance(f, list) and len(f) == 3 and all(bounded_number(x) for x in f)
+             and 0 <= f[0] <= analysis["duration"] + .01 and 40 <= f[1] <= 1000 and -120 <= f[2] <= 10]
+    return valid if len(valid) == len(frames) else []
+
+
+def median(values):
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    return ordered[mid] if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) / 2
+
+
+def semitones(a, b):
+    return 12 * math.log2(a / b)
+
+
+def repeatable(token):
+    return token in DEMONSTRATIVES or (token not in FUNCTION_WORDS and len(token) >= 3)
+
+
+def repeat_candidate(text):
+    seen = set()
+    for token in tokens(text):
+        if repeatable(token) and token in seen:
+            return True
+        seen.add(token)
+    return False
+
+
+def measure(frames, start, end):
+    inside = [f for f in frames if start <= f[0] <= end]
+    if len(inside) < 3:
+        return None
+    pitch = [f[1] for f in inside]
+    third = max(1, len(pitch) // 3)
+    ordered = sorted(pitch)
+    return {"hz": median(pitch), "db": median(f[2] for f in inside), "durationS": end - start,
+            "rangeSemitones": semitones(ordered[-1 - len(ordered) // 10], ordered[len(ordered) // 10]),
+            "moveSemitones": semitones(median(pitch[-third:]), median(pitch[:third]))}
+
+
+def repeat_cues(words, frames, submitted):
+    """Compare closely repeated words using their own ASR times and pitched frames.
+
+    Occurrences the recognizer did not hear as the same word are not added, so a
+    disagreement leaves fewer takes, never interpolated ones."""
+    audio = []
+    for entry in words:
+        parts = tokens(entry.get("word", "")) if isinstance(entry.get("word"), str) else []
+        start, end = entry.get("start"), entry.get("end")
+        if len(parts) != 1 or not all(bounded_number(x) for x in (start, end)) or not 0 <= start < end:
+            return []
+        audio.append((parts[0], start, end))
+    text_counts = {}
+    for token in tokens(submitted):
+        text_counts[token] = text_counts.get(token, 0) + 1
+    trigrams = [{tuple(t for t, _, _ in audio[i + k - 2:i + k + 1]) for k in range(3)
+                 if i + k - 2 >= 0 and i + k < len(audio)} for i in range(len(audio))]
+    cues = []
+    for token in sorted({t for t, _, _ in audio if repeatable(t) and text_counts.get(t, 0) >= 2}):
+        runs, run = [], []
+        for i, (t, start, _) in enumerate(audio):
+            if t != token:
+                continue
+            if run and start - audio[run[-1]][2] > REPEAT_GAP:
+                runs.append(run)
+                run = []
+            run.append(i)
+        runs.append(run)
+        for run in runs:
+            # A repeated phrase ("how can you know" x3) is routine, not a deliberate take.
+            # Shared context must be other words: "this and this" is not a phrase repeat.
+            phrase = {i: {g for g in trigrams[i] if sum(t != token for t in g) >= 2} for i in run}
+            if len(run) < 2 or all(any(phrase[i] & phrase[j] for j in run if j != i) for i in run):
+                continue
+            takes = [(i, measure(frames, audio[i][1], audio[i][2])) for i in run]
+            takes = [(i, m) for i, m in takes if m]
+            if len(takes) < 2:
+                continue
+            spread = lambda key: max(m[key] for _, m in takes) - min(m[key] for _, m in takes)
+            pitch_spread = max(semitones(a["hz"], b["hz"]) for _, a in takes for _, b in takes)
+            durations = [m["durationS"] for _, m in takes]
+            if not (pitch_spread >= 2 or spread("rangeSemitones") >= 3 or spread("moveSemitones") >= 3
+                    or spread("db") >= 6 or max(durations) >= 1.5 * min(durations)):
+                continue
+            for n, (i, m) in enumerate(takes, 1):
+                others = [o for j, o in takes if j != i]
+                bound = lambda x, limit: round(max(-limit, min(limit, x)), 2)
+                cues.append({"kind": REPEAT_KIND, "start": round(audio[i][1], 2), "end": round(audio[i][2], 2),
+                             "confidence": .7, "take": n, "takes": len(takes), "textTakes": text_counts[token],
+                             "semitones": bound(semitones(m["hz"], median(o["hz"] for o in others)), 24),
+                             "rangeSemitones": bound(m["rangeSemitones"], 24),
+                             "moveSemitones": bound(m["moveSemitones"], 24),
+                             "levelDb": bound(m["db"] - median(o["db"] for o in others), 60),
+                             "durationS": bound(m["durationS"], 60),
+                             "durationRatio": bound(m["durationS"] / median(o["durationS"] for o in others), 20)})
+    return cues
+
+
 def tokens(text):
     return [s.casefold().replace("’", "'") for s in WORD.findall(text)]
 
@@ -202,7 +315,7 @@ def model_stamp(exe):
 def capture_key(row, analyzer, aligner):
     return digest(json.dumps([row["transcriptEntityId"], recording_text(row),
                               model_stamp(analyzer), model_stamp(aligner),
-                              model_stamp(os.environ.get("PITCH_NEUTRAL_REFERENCE", SUPPORT / "Pitch/calibration/normal.wav")), 2]))
+                              model_stamp(os.environ.get("PITCH_NEUTRAL_REFERENCE", SUPPORT / "Pitch/calibration/normal.wav")), 3]))
 
 
 def analyze(db, rows, budget, state=None, warm=False):
@@ -217,7 +330,7 @@ def analyze(db, rows, budget, state=None, warm=False):
             text = recording_text(row)
             cached = state.execute("SELECT cues FROM prepared WHERE capture = ?", (key,)).fetchone() if state else None
             if cached:
-                segments.append((None, text, json.loads(cached[0]), key))
+                segments.append((None, text, json.loads(cached[0]), key, []))
                 continue
             wav = db.execute("SELECT audio FROM History WHERE transcriptEntityId = ? AND length(audio) BETWEEN 44 AND ?",
                              (row["transcriptEntityId"], MAX_BYTES)).fetchone()
@@ -226,14 +339,17 @@ def analyze(db, rows, budget, state=None, warm=False):
             path = Path(tmp) / f"capture-{idx}.wav"
             path.write_bytes(wav[0])
             info = tool_json(analyzer, path, deadline, {**os.environ, "PITCH_NEUTRAL_REFERENCE": reference})
-            segments.append((path, text, clean_cues(info), key))
+            segments.append((path, text, clean_cues(info), key, voiced_frames(info)))
         # Preserve acoustics for all matched recordings before doing optional alignment.
         delivery = []
         offset = 0
-        for idx, (path, text, cues, key) in enumerate(segments, 1):
-            if path and cues and aligner.is_file():
+        for idx, (path, text, cues, key, voiced) in enumerate(segments, 1):
+            repeats = voiced and repeat_candidate(text)
+            if path and (cues or repeats) and aligner.is_file():
                 try:
                     words = tool_json(aligner, path, deadline).get("words", [])
+                    if repeats:
+                        cues.extend(repeat_cues(words, voiced, text))
                     word_positions(words, text, cues, 0)
                 except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
                     pass
@@ -267,14 +383,38 @@ def warm_recent():
         return count
 
 
+def emitted(cue):
+    out = {}
+    for key in CUE_KEYS & cue.keys():
+        value = cue[key]
+        if key == "kind":
+            if value not in KINDS | {REPEAT_KIND}:
+                return None
+        elif key in ("words", "betweenWords"):
+            if not (isinstance(value, list) and len(value) == 2 and all(type(i) is int and i > 0 for i in value)):
+                continue
+        elif not bounded_number(value) or abs(value) > 10000:
+            return None
+        out[key] = value
+    return out if {"kind", "start", "end", "confidence", "recording"} <= out.keys() else None
+
+
 def context(cues):
+    cues = [c for c in map(emitted, cues) if c]
     if not cues:
         return ""
-    strongest = sorted(cues, key=lambda item: -item["confidence"])[:16]
+    events = [c for c in cues if c["kind"] != REPEAT_KIND]
+    repeats = [c for c in cues if c["kind"] == REPEAT_KIND]
+    strongest = sorted(events, key=lambda item: -item["confidence"])[:16] + repeats[:12]
     strongest.sort(key=lambda item: (item["recording"], item["start"]))
     return ("Pitch observed the following acoustic events in this dictated message. "
             "Times are seconds within each recording in submission order. Optional words are "
-            "one-based inclusive indices in the submitted message. betweenWords gives exclusive flanking indices when only nearby words agree. Use these observations in context. "
+            "one-based inclusive indices in the submitted message. betweenWords gives exclusive flanking indices when only nearby words agree. "
+            "measured_delivery compares takes of one repeated word the recognizer heard (take of takes; textTakes counts "
+            "it in the text, and a larger count means some takes were not heard as that word): semitones and levelDb are "
+            "relative to the sibling takes, rangeSemitones is the within-word pitch span, moveSemitones the rise (+) or "
+            "fall (-) across the word, durationRatio is relative to siblings. These are measurements, not emotions. "
+            "Use these observations in context. "
             "A louder voice or a laugh alone does not establish intent or who made the sound. "
             + json.dumps(strongest, ensure_ascii=True, allow_nan=False, separators=(",", ":")))
 
