@@ -7,6 +7,7 @@ const player = byId('player');
 const transcript = byId('transcript');
 const canvas = byId('waveform');
 const cueList = byId('cues');
+const playContext = byId('play-context');
 const recordingState = byId('recording-state');
 const analysisState = byId('analysis-state');
 const cueNames = new Map(Object.entries({
@@ -93,6 +94,7 @@ function measure(buffer) {
 function resetAnalysis(message) {
   cues = [];
   currentCue = null;
+  playContext.hidden = true;
   if (clipEnd !== null) player.pause();
   clipEnd = null;
   cueList.replaceChildren();
@@ -173,7 +175,7 @@ function validateAnalysis(report, actualDuration) {
   }
   return report.cues.map(cue => {
     if (!cue || !cueNames.has(cue.kind) || !Number.isFinite(cue.start) || !Number.isFinite(cue.end) ||
-        cue.start < 0 || cue.end <= cue.start || cue.end > Math.min(report.duration, actualDuration) + 0.005 ||
+        cue.start < 0 || cue.start >= actualDuration || cue.end <= cue.start || cue.end > Math.min(report.duration, actualDuration) + 0.005 ||
         !Number.isFinite(cue.confidence) || cue.confidence < 0 || cue.confidence > 1) {
       throw new Error('A cue has an invalid kind, time range or score. Check the analyzer output.');
     }
@@ -204,20 +206,33 @@ function renderCues() {
       if (previous) previous.removeAttribute('aria-current');
       button.setAttribute('aria-current', 'true');
       currentCue = cue;
-      clipEnd = cue.end;
-      player.currentTime = cue.start;
-      paint();
-      player.play().catch(() => {
-        if (currentCue === cue) {
-          clipEnd = null;
-          analysisState.textContent = 'Playback was blocked. Use the recording player to listen.';
-        }
-      });
+      playContext.hidden = false;
+      playSegment(cue, cue.start, cue.end);
     });
     row.append(button);
     cueList.append(row);
   }
 }
+
+function playSegment(cue, start, end) {
+  describeAnalysis();
+  clipEnd = end;
+  player.currentTime = start;
+  paint();
+  player.play().catch(error => {
+    if (error.name === 'AbortError' || currentCue !== cue) return;
+    clipEnd = null;
+    analysisState.textContent = error.name === 'NotAllowedError'
+      ? 'Playback was blocked. Use the recording player to listen.'
+      : 'This passage could not play. Try the full recording player.';
+  });
+}
+
+playContext.addEventListener('click', () => {
+  if (currentCue) {
+    playSegment(currentCue, Math.max(0, currentCue.start - 2), Math.min(duration, currentCue.end + 2));
+  }
+});
 
 analysis.addEventListener('change', async () => {
   const file = analysis.files[0];
@@ -255,7 +270,13 @@ player.addEventListener('play', () => {
   cancelAnimationFrame(animation);
   playbackTick();
 });
-player.addEventListener('pause', () => { cancelAnimationFrame(animation); clipEnd = null; paint(); });
+player.addEventListener('pause', () => {
+  if (player.paused) {
+    cancelAnimationFrame(animation);
+    clipEnd = null;
+    paint();
+  }
+});
 player.addEventListener('timeupdate', paint);
 player.addEventListener('ended', () => { clipEnd = null; });
 transcript.addEventListener('input', renderPreview);
