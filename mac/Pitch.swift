@@ -30,12 +30,58 @@ struct Detail: Decodable {
         let kind: String
         let start: Double
         let end: Double
-        var label: String {
-            ["shout": "Shouted voice", "laughter": "Laughter", "rising_pitch": "Rising pitch",
-             "emphasis": "Emphasis", "pause": "Pause"][kind] ?? kind.replacingOccurrences(of: "_", with: " ")
+        let words: [Int]?
+        let betweenWords: [Int]?
+        let take: Int?
+        let takes: Int?
+        let textTakes: Int?
+        let semitones: Double?
+        let levelDb: Double?
+        let rangeSemitones: Double?
+        let moveSemitones: Double?
+        let durationS: Double?
+        let durationRatio: Double?
+
+        func label(tokens: [String]) -> String {
+            var anchor = ""
+            if let words, words.count == 2, words[0] >= 1, words[1] >= words[0], words[1] <= tokens.count {
+                anchor = "“" + tokens[(words[0] - 1)..<words[1]].joined(separator: " ") + "”"
+            } else if let betweenWords, betweenWords.count == 2, betweenWords[0] >= 1,
+                      betweenWords[0] <= betweenWords[1], betweenWords[1] <= tokens.count {
+                anchor = "between words \(betweenWords[0]) and \(betweenWords[1])"
+            }
+            if kind == "measured_delivery", let take, let takes {
+                return (anchor.isEmpty ? "Repeated word" : anchor) + " · take \(take) of \(takes)"
+            }
+            let name = ["shout": "Shouted voice", "laughter": "Laughter", "rising_pitch": "Rising pitch",
+                        "emphasis": "Emphasis", "pause": "Pause"][kind] ?? kind.replacingOccurrences(of: "_", with: " ")
+            return name + (anchor.isEmpty ? "" : " · " + anchor)
+        }
+
+        var measurement: String? {
+            guard kind == "measured_delivery", let semitones, let levelDb, let rangeSemitones,
+                  let moveSemitones, let durationS, let durationRatio else { return nil }
+            let comparison = String(format: "Compared with other takes, pitch is %+.1f semitones, level %+.1f dB, duration %.2f×.", semitones, levelDb, durationRatio)
+            let movement = String(format: "This take lasts %.2f s. Pitch change is %+.1f semitones from early to late, range %.1f semitones.", durationS, moveSemitones, rangeSemitones)
+            let difference: String
+            if let takes, let textTakes, takes != textTakes {
+                difference = " \(takes) takes measured, \(textTakes) occurrences in the transcript."
+            } else {
+                difference = ""
+            }
+            return comparison + "\n" + movement + difference
         }
         var timeRange: String { String(format: "%.2f–%.2f s", start, end) }
     }
+    var tokens: [String] {
+        let pattern = #"[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*"#
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return [] }
+        let source = text as NSString
+        return regex.matches(in: text, range: NSRange(location: 0, length: source.length)).map {
+            source.substring(with: $0.range)
+        }
+    }
+
     var prompt: String {
         context.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? text : text + "\n\n" + context
     }
@@ -261,11 +307,16 @@ struct PitchWindow: View {
                         if !detail.cues.isEmpty {
                             Text("\(detail.cues.count) \(detail.cues.count == 1 ? "detected cue" : "detected cues"). Play the recording to check what you hear.")
                                 .font(.caption).foregroundStyle(.secondary)
+                            let tokens = detail.tokens
                             ForEach(Array(detail.cues.enumerated()), id: \.offset) { _, cue in
                                 HStack {
-                                    Text(cue.label)
+                                    Text(cue.label(tokens: tokens))
                                     Spacer()
                                     Text(cue.timeRange).monospacedDigit().foregroundStyle(.secondary)
+                                }
+                                if let measurement = cue.measurement {
+                                    Text(measurement).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
                                 }
                             }
                         } else {

@@ -15,12 +15,14 @@ const cueNames = new Map(Object.entries({
   laughter: 'Laughter',
   rising_pitch: 'Rising pitch',
   emphasis: 'Emphasis',
-  pause: 'Pause'
+  pause: 'Pause',
+  measured_delivery: 'Repeated word'
 }));
 
 let duration = 0;
 let peaks = [];
 let cues = [];
+let sourceTranscript = '';
 let currentCue = null;
 let clipEnd = null;
 let audioURL = null;
@@ -36,6 +38,36 @@ function stamp(seconds, precise = true) {
   return minutes + ':' + rest.toFixed(precise ? 2 : 0).padStart(precise ? 5 : 2, '0');
 }
 
+function anchorLabel(cue, text) {
+  if (!text) return '';
+  const words = text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || [];
+  const valid = pair => Array.isArray(pair) && pair.length === 2 && pair.every(Number.isSafeInteger) &&
+    pair[0] >= 1 && pair[0] <= pair[1] && pair[1] <= words.length;
+  if (valid(cue.words)) return '“' + words.slice(cue.words[0] - 1, cue.words[1]).join(' ') + '”';
+  if (valid(cue.betweenWords)) return 'between words ' + cue.betweenWords.join(' and ');
+  return '';
+}
+
+function cueTitle(cue, text) {
+  const anchor = anchorLabel(cue, text);
+  if (cue.kind === 'measured_delivery') {
+    return (anchor || 'Repeated word') + ' · take ' + cue.take + ' of ' + cue.takes;
+  }
+  return cueNames.get(cue.kind) + (anchor ? ' · ' + anchor : '');
+}
+
+function measurement(cue, includeTextCount = true) {
+  if (cue.kind !== 'measured_delivery') return '';
+  const signed = value => (value > 0 ? '+' : '') + value.toFixed(1);
+  const compare = 'Compared with other takes, pitch is ' + signed(cue.semitones) + ' semitones, level ' +
+    signed(cue.levelDb) + ' dB, duration ' + cue.durationRatio.toFixed(2) + '×.';
+  const within = 'This take lasts ' + cue.durationS.toFixed(2) + ' s. Pitch change is ' +
+    signed(cue.moveSemitones) + ' semitones from early to late, range ' + cue.rangeSemitones.toFixed(1) + ' semitones.';
+  const missed = includeTextCount && cue.takes !== cue.textTakes
+    ? ' ' + cue.takes + ' takes measured, ' + cue.textTakes + ' occurrences in the transcript.' : '';
+  return compare + '\n' + within + missed;
+}
+
 function renderPreview() {
   const text = transcript.value;
   const preview = byId('preview-text');
@@ -45,7 +77,8 @@ function renderPreview() {
   const enriched = document.querySelector('input[name="mode"]:checked').value === 'enriched';
   context.hidden = !enriched || !text || cues.length === 0;
   context.textContent = cues.length ? 'Delivery in this recording\n' + cues.map(cue =>
-    stamp(cue.start) + '–' + stamp(cue.end) + '  ' + cueNames.get(cue.kind)
+    stamp(cue.start) + '–' + stamp(cue.end) + '  ' + cueTitle(cue, text === sourceTranscript ? text : '') +
+    (cue.kind === 'measured_delivery' ? '\n' + measurement(cue, text === sourceTranscript) : '')
   ).join('\n') : '';
 }
 
@@ -93,6 +126,7 @@ function measure(buffer) {
 
 function resetAnalysis(message) {
   cues = [];
+  sourceTranscript = '';
   currentCue = null;
   playContext.hidden = true;
   if (clipEnd !== null) player.pause();
@@ -179,7 +213,15 @@ function validateAnalysis(report, actualDuration) {
         !Number.isFinite(cue.confidence) || cue.confidence < 0 || cue.confidence > 1) {
       throw new Error('A cue has an invalid kind, time range or score. Check the analyzer output.');
     }
-    return {kind:cue.kind, start:cue.start, end:Math.min(actualDuration, cue.end), confidence:cue.confidence};
+    if (cue.kind === 'measured_delivery') {
+      const ordinals = [cue.take, cue.takes, cue.textTakes];
+      const measures = [cue.semitones, cue.levelDb, cue.rangeSemitones, cue.moveSemitones, cue.durationS, cue.durationRatio];
+      if (!ordinals.every(Number.isSafeInteger) || cue.take < 1 || cue.takes < cue.take || cue.textTakes < 1 ||
+          !measures.every(Number.isFinite) || cue.rangeSemitones < 0 || cue.durationS < 0 || cue.durationRatio < 0) {
+        throw new Error('A repeated take has incomplete measurements. Check the analyzer output.');
+      }
+    }
+    return {...cue, end:Math.min(actualDuration, cue.end)};
   }).sort((a, b) => a.start - b.start || a.end - b.end);
 }
 
@@ -189,7 +231,7 @@ function renderCues() {
     const button = document.createElement('button');
     button.className = 'cue';
     button.type = 'button';
-    const name = cueNames.get(cue.kind);
+    const name = cueTitle(cue, sourceTranscript);
     const range = stamp(cue.start) + '–' + stamp(cue.end);
     button.setAttribute('aria-label', 'Play ' + name + ', ' + range);
     const label = document.createElement('span');
@@ -199,7 +241,7 @@ function renderCues() {
     time.textContent = range;
     const score = document.createElement('span');
     score.className = 'score';
-    score.textContent = 'Analyzer score ' + cue.confidence.toFixed(2);
+    score.textContent = cue.kind === 'measured_delivery' ? measurement(cue) : 'Analyzer score ' + cue.confidence.toFixed(2);
     button.append(label, time, score);
     button.addEventListener('click', () => {
       const previous = cueList.querySelector('[aria-current]');
@@ -247,6 +289,7 @@ analysis.addEventListener('change', async () => {
     try { report = JSON.parse(contents); }
     catch { throw new Error('This file is not readable JSON. Choose a Pitch analysis file.'); }
     cues = validateAnalysis(report, duration);
+    sourceTranscript = transcript.value;
     renderCues();
     describeAnalysis();
     paint();
@@ -316,6 +359,7 @@ async function openBundle(readContents, name) {
     resetRecording();
     displayRecording(blob, decoded, name);
     transcript.value = bundle.transcript;
+    sourceTranscript = bundle.transcript;
     cues = validated;
     renderCues();
     describeAnalysis();
