@@ -275,8 +275,7 @@ struct Library {
         analyzing = true
         detailRequest = Task {
             do {
-                let data = try await library.run(["detail", id])
-                let value = try JSONDecoder().decode(Detail.self, from: data)
+                let value = try await readDetail(id)
                 guard !Task.isCancelled, version == selectionVersion else { return }
                 detail = value
                 analyzing = false
@@ -288,6 +287,11 @@ struct Library {
                 status = problem(error, fallback: "This recording could not be analyzed. Choose Refresh to retry.")
             }
         }
+    }
+
+    private func readDetail(_ id: String) async throws -> Detail {
+        let data = try await library.run(["detail", id])
+        return try JSONDecoder().decode(Detail.self, from: data)
     }
 
     var feedbackAvailable: Bool { FileManager.default.isReadableFile(atPath: feedbackTool.helper.path) }
@@ -312,6 +316,7 @@ struct Library {
             arguments += ["--kind", cue.kind, "--start", String(format: "%.2f", cue.start), "--end", String(format: "%.2f", cue.end)]
         }
         saving = true
+        status = "Updating the prompt with your label change…"
         feedbackRequest?.cancel()
         feedbackRequest = Task {
             do {
@@ -319,18 +324,30 @@ struct Library {
                 let value = try JSONDecoder().decode(Feedback.self, from: data)
                 guard !Task.isCancelled, version == selectionVersion else { return }
                 feedback = value
+                do {
+                    let updated = try await readDetail(id)
+                    guard !Task.isCancelled, version == selectionVersion else { return }
+                    detail = updated
+                } catch {
+                    guard !Task.isCancelled, version == selectionVersion else { return }
+                    detail = nil
+                    saving = false
+                    status = "Your label change was saved. Choose Refresh to reload the updated prompt."
+                    return
+                }
                 saving = false
                 status = intent.map { "Saved on this recording only: " + Feedback.title($0) + "." } ?? "Label removed."
             } catch {
                 guard !Task.isCancelled, version == selectionVersion else { return }
                 saving = false
-                status = problem(error, fallback: "Your label could not be saved. Try again.")
+                detail = nil
+                status = "Pitch could not verify your label change. Choose Refresh before copying."
             }
         }
     }
 
     func copyPrompt() {
-        guard let detail, !detail.text.isEmpty else { return }
+        guard !saving, let detail, !detail.text.isEmpty else { return }
         let clipboard = NSPasteboard.general
         clipboard.clearContents()
         if clipboard.setString(detail.prompt, forType: .string) {
@@ -486,7 +503,7 @@ struct PitchWindow: View {
                 Spacer()
                 Button("Copy prompt", systemImage: "doc.on.doc", action: model.copyPrompt)
                     .buttonStyle(.borderedProminent)
-                    .disabled(model.detail?.text.isEmpty ?? true)
+                    .disabled(model.saving || (model.detail?.text.isEmpty ?? true))
             }
         }
         .padding(24).frame(minWidth: 500, minHeight: 390)
