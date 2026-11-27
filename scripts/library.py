@@ -1,0 +1,59 @@
+"""Read recent Codex dictations and their delivery observations for the local Mac app."""
+import argparse
+import contextlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "plugin"))
+import pitch
+
+
+def history():
+    with contextlib.closing(pitch.flow_connection()) as db:
+        rows = db.execute("""SELECT transcriptEntityId AS id, timestamp AS date,
+                 substr(coalesce(nullif(pastedText,''), formattedText,''),1,100) AS title
+                 FROM History WHERE app=? AND status='formatted' AND isArchived=0
+                 AND length(audio) BETWEEN 44 AND ? ORDER BY timestamp DESC LIMIT 30""",
+                          (pitch.APP, pitch.MAX_BYTES))
+        return [dict(row) for row in rows]
+
+
+def selected(db, key):
+    row = db.execute(f"""SELECT {pitch.HISTORY_FIELDS} FROM History WHERE
+                       transcriptEntityId=? AND app=? AND isArchived=0 AND status='formatted'""",
+                     (key, pitch.APP)).fetchone()
+    if not row:
+        raise ValueError("This dictation is no longer available in local Flow history.")
+    return row
+
+
+def detail(key):
+    with contextlib.closing(pitch.flow_connection()) as db:
+        row = selected(db, key)
+        with contextlib.closing(pitch.state_connection()) as state:
+            cues = pitch.analyze(db, [row], 120, state=state, warm=True)
+    text = pitch.recording_text(row)
+    return {"id": key, "text": text, "context": pitch.context(cues), "cues": cues}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    commands = p.add_subparsers(dest="action", required=True)
+    commands.add_parser("list")
+    for command in ("detail", "review"):
+        commands.add_parser(command).add_argument("id")
+    a = p.parse_args()
+    try:
+        if a.action == "review":
+            import review
+            print(review.make_review(a.id))
+        else:
+            print(json.dumps(history() if a.action == "list" else detail(a.id), ensure_ascii=False))
+    except (OSError, ValueError, RuntimeError) as exc:
+        p.exit(1, str(exc) + "\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -31,3 +31,5 @@ Measure vocal effort, pitch contour, timing and laughter as local events. Apple 
 ## Independent design review
 
 Before implementation results arrived, the second reviewer identified a confound. A longer prompt might change an answer even if the vocal information is wrong. The product lead added the shuffled-cue condition, protected same-text pairs, and kept word-alignment accuracy separate from answer quality. The live dictation lookup also uncovered that one submitted message may combine several Flow bursts. Integration now has an explicit multi-burst assignment.
+
+A direct comparator emerged during the build. Pipecat's Voice Reader already sends tone and laughter readings to an LLM. Its tiny quantized variant is 14.2 MB. The publisher reports that short turns and quiet laughs remain difficult. Pitch's test is whether preserving delivery at the right words works inside everyday Wispr dictation, and whether that changes the answer. Whole-turn classification alone cannot establish either result. [Pipecat Voice Reader model card](https://huggingface.co/pipecat-ai/voice-reader)

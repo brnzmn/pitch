@@ -16,6 +16,8 @@ import tempfile
 import time
 import unicodedata
 
+from personal_reference import reference_for
+
 APP = "com.openai.codex"
 SUPPORT = Path.home() / "Library/Application Support"
 DEFAULT_FLOW = SUPPORT / "Wispr Flow/flow.sqlite"
@@ -180,11 +182,11 @@ def word_positions(words, submitted, cues, offset):
 
 
 
-def tool_json(exe, path, deadline):
+def tool_json(exe, path, deadline, env=None):
     remaining = deadline - time.monotonic()
     if remaining < .05:
         raise TimeoutError()
-    result = subprocess.run([str(exe), str(path)], check=True, timeout=remaining,
+    result = subprocess.run([str(exe), str(path)], check=True, timeout=remaining, env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     return json.loads(result.stdout)
 
@@ -210,7 +212,8 @@ def analyze(db, rows, budget, state=None, warm=False):
     segments = []
     with tempfile.TemporaryDirectory(prefix="pitch-") as tmp:
         for idx, row in enumerate(rows, 1):
-            key = capture_key(row, analyzer, aligner)
+            reference = reference_for(db, row["transcriptEntityId"])
+            key = digest(capture_key(row, analyzer, aligner) + "\n" + reference)
             text = recording_text(row)
             cached = state.execute("SELECT cues FROM prepared WHERE capture = ?", (key,)).fetchone() if state else None
             if cached:
@@ -222,7 +225,7 @@ def analyze(db, rows, budget, state=None, warm=False):
                 raise ValueError("Recording audio unavailable")
             path = Path(tmp) / f"capture-{idx}.wav"
             path.write_bytes(wav[0])
-            info = tool_json(analyzer, path, deadline)
+            info = tool_json(analyzer, path, deadline, {**os.environ, "PITCH_NEUTRAL_REFERENCE": reference})
             segments.append((path, text, clean_cues(info), key))
         # Preserve acoustics for all matched recordings before doing optional alignment.
         delivery = []
