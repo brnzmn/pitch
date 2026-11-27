@@ -13,6 +13,14 @@ import pitch
 
 
 class MeaningTests(unittest.TestCase):
+    def test_wording_is_read_back_only_from_the_submitted_message(self):
+        cue = dict(kind="emphasis", start=.4,end=.7,confidence=.8,recording=1,focusWord=2,
+                   focusedText="invented content")
+        rendered = pitch.context([cue], "The kids are going.")
+        self.assertIn('"focusedText":"kids"',rendered)
+        self.assertNotIn("invented content",rendered)
+        self.assertNotIn('"focusedText":', pitch.context([cue], "Only"))
+
     def test_window_laughter_never_promotes_itself_to_a_timed_event(self):
         scores = dict(reliability="short", start=0, end=1.5, final_contour="level",
                       tone_neutral=.9, tone_sad=.03,tone_positive=.04,tone_frustrated=.03,laughter=.70)
