@@ -1,0 +1,84 @@
+{
+  "batch": 2,
+  "model": "gpt-6.2-sol",
+  "user": [
+    {
+      "id": "ad18525970a1",
+      "previous_collaborator_message": "Please repeat your statement and stress the part you want me to check.",
+      "speaker_reply": "I work in front-end development."
+    },
+    {
+      "id": "1924fb487983",
+      "previous_collaborator_message": "Please repeat your statement and stress the part you want me to check.",
+      "speaker_reply": "They love baking and weightlifting together."
+    },
+    {
+      "id": "c67b4763d97a",
+      "previous_collaborator_message": "Please repeat your statement and stress the part you want me to check.",
+      "speaker_reply": "My job is customer support."
+    },
+    {
+      "id": "5bca95b152f6",
+      "previous_collaborator_message": "Please repeat your statement and stress the part you want me to check.",
+      "speaker_reply": "I just took this book."
+    },
+    {
+      "id": "a858706baf4f",
+      "previous_collaborator_message": "Please repeat your statement and stress the part you want me to check.",
+      "speaker_reply": "We barely touched the cake."
+    }
+  ],
+  "developer_sha256": "2e2cbc133c6588d037685106e8528c3b91cd50148441ee01a6eeb20c357b4c28",
+  "rows": [
+    {
+      "pair": "48060049-9ec7-45ed-a4ff-a69bc97c6a78",
+      "take": "83102b54-6c0d-4fc4-8d58-2d3f9ad041ec",
+      "condition": "correct",
+      "gold": "front-end",
+      "opposite": "development",
+      "id": "ad18525970a1",
+      "response": "UNABLE",
+      "grade": "unable"
+    },
+    {
+      "pair": "dda5ad55-33b9-49fc-89b6-24ca31dcd98f",
+      "take": "24f18f6c-6858-419d-b077-f00a735192eb",
+      "condition": "none",
+      "gold": "love",
+      "opposite": "and",
+      "id": "1924fb487983",
+      "response": "UNABLE",
+      "grade": "unable"
+    },
+    {
+      "pair": "7991714b-99ab-4de1-abb6-093182dbadf0",
+      "take": "9959fbc0-dda5-485e-bb9c-60e04c9a43c3",
+      "condition": "none",
+      "gold": "customer",
+      "opposite": "support",
+      "id": "c67b4763d97a",
+      "response": "UNABLE",
+      "grade": "unable"
+    },
+    {
+      "pair": "60d89be0-845a-4953-b183-ffb8e6c88716",
+      "take": "211e796a-ff83-45b1-abbf-1ad8e7e647ca",
+      "condition": "none",
+      "gold": "this",
+      "opposite": "just",
+      "id": "5bca95b152f6",
+      "response": "UNABLE",
+      "grade": "unable"
+    },
+    {
+      "pair": "885addd5-1acb-41ea-92a7-dd8d7fe018b8",
+      "take": "7c575af2-10d5-47ba-ade2-fd4b02b19e93",
+      "condition": "none",
+      "gold": "cake",
+      "opposite": "barely",
+      "id": "a858706baf4f",
+      "response": "UNABLE",
+      "grade": "unable"
+    }
+  ]
+}
