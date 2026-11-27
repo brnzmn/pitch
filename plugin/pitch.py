@@ -148,19 +148,36 @@ def word_positions(words, submitted, cues, offset):
     for cue in cues:
         overlap = [i for i, (start, end) in enumerate(intervals)
                    if min(end, cue["end"]) > max(start, cue["start"])]
-        if not overlap:
+        if overlap:
+            first, last = overlap[0], overlap[-1]
+            for pad in range(4):
+                left, right = max(0, first - pad), min(len(audio_words), last + pad + 1)
+                window = audio_words[left:right]
+                if len(window) < min(3, len(visible)) and audio_words != visible:
+                    continue
+                hits = positions(visible, window)
+                if len(hits) == 1 and len(positions(audio_words, window)) == 1:
+                    word = offset + hits[0] + first - left + 1
+                    cue["words"] = [word, word + last - first]
+                    break
+        else:
+            # A nonverbal sound can occur entirely between spoken words.
+            first = next((i for i, (start, _) in enumerate(intervals) if start >= cue["end"]), len(intervals))
+            last = first - 1
+        if "words" in cue or first < 3 or last + 3 >= len(intervals):
             continue
-        first, last = overlap[0], overlap[-1]
-        for pad in range(4):
-            left, right = max(0, first - pad), min(len(audio_words), last + pad + 1)
-            window = audio_words[left:right]
-            if len(window) < min(3, len(visible)) and audio_words != visible:
-                continue
-            hits = positions(visible, window)
-            if len(hits) == 1 and len(positions(audio_words, window)) == 1:
-                word = offset + hits[0] + first - left + 1
-                cue["words"] = [word, word + last - first]
-                break
+        if not overlap and (cue["start"] - intervals[first - 1][1] > 1.5 or intervals[last + 1][0] - cue["end"] > 1.5):
+            continue
+        # If ASR disagrees on a word, only report the surrounding verified
+        # bounds. This is useful for laughter, fillers and drawn-out sounds.
+        anchors = [audio_words[first - 3:first], audio_words[last + 1:last + 4]]
+        matches = [positions(visible, anchor) for anchor in anchors]
+        if not all(len(m) == 1 and len(positions(audio_words, a)) == 1 for m, a in zip(matches, anchors)):
+            continue
+        before, after = matches[0][0] + 2, matches[1][0]
+        if 0 < after - before <= 5:
+            cue["betweenWords"] = [offset + before + 1, offset + after + 1]
+
 
 
 def tool_json(exe, path, deadline):
@@ -183,7 +200,7 @@ def model_stamp(exe):
 def capture_key(row, analyzer, aligner):
     return digest(json.dumps([row["transcriptEntityId"], recording_text(row),
                               model_stamp(analyzer), model_stamp(aligner),
-                              model_stamp(os.environ.get("PITCH_NEUTRAL_REFERENCE", SUPPORT / "Pitch/calibration/normal.wav")), 1]))
+                              model_stamp(os.environ.get("PITCH_NEUTRAL_REFERENCE", SUPPORT / "Pitch/calibration/normal.wav")), 2]))
 
 
 def analyze(db, rows, budget, state=None, warm=False):
@@ -221,8 +238,9 @@ def analyze(db, rows, budget, state=None, warm=False):
                 with state:
                     state.execute("INSERT OR REPLACE INTO prepared VALUES (?, ?)", (key, json.dumps(cues)))
             for cue in cues:
-                if "words" in cue:
-                    cue["words"] = [i + offset for i in cue["words"]]
+                for field in ("words", "betweenWords"):
+                    if field in cue:
+                        cue[field] = [i + offset for i in cue[field]]
                 cue["recording"] = idx
                 delivery.append(cue)
             offset += len(tokens(text))
@@ -253,7 +271,7 @@ def context(cues):
     strongest.sort(key=lambda item: (item["recording"], item["start"]))
     return ("Pitch observed the following acoustic events in this dictated message. "
             "Times are seconds within each recording in submission order. Optional words are "
-            "one-based inclusive indices in the submitted message. Use these observations in context. "
+            "one-based inclusive indices in the submitted message. betweenWords gives exclusive flanking indices when only nearby words agree. Use these observations in context. "
             "A louder voice or a laugh alone does not establish intent or who made the sound. "
             + json.dumps(strongest, ensure_ascii=True, allow_nan=False, separators=(",", ":")))
 
