@@ -1,0 +1,318 @@
+'use strict';
+
+const byId = (id) => document.getElementById(id);
+const recording = byId('recording');
+const analysis = byId('analysis');
+const player = byId('player');
+const transcript = byId('transcript');
+const canvas = byId('waveform');
+const cueList = byId('cues');
+const recordingState = byId('recording-state');
+const analysisState = byId('analysis-state');
+const cueNames = new Map(Object.entries({
+  shout: 'Shouted voice',
+  laughter: 'Laughter',
+  rising_pitch: 'Rising pitch',
+  emphasis: 'Emphasis',
+  pause: 'Pause'
+}));
+
+let duration = 0;
+let peaks = [];
+let cues = [];
+let currentCue = null;
+let clipEnd = null;
+let audioURL = null;
+let recordingVersion = 0;
+let analysisVersion = 0;
+let animation = 0;
+
+function stamp(seconds, precise = true) {
+  const factor = precise ? 100 : 1;
+  const units = Math.round(seconds * factor);
+  const minutes = Math.floor(units / (60 * factor));
+  const rest = (units % (60 * factor)) / factor;
+  return minutes + ':' + rest.toFixed(precise ? 2 : 0).padStart(precise ? 5 : 2, '0');
+}
+
+function renderPreview() {
+  const text = transcript.value;
+  const preview = byId('preview-text');
+  preview.textContent = text || 'Your transcript will appear here.';
+  preview.classList.toggle('empty', !text);
+  const context = byId('preview-context');
+  const enriched = document.querySelector('input[name="mode"]:checked').value === 'enriched';
+  context.hidden = !enriched || !text || cues.length === 0;
+  context.textContent = cues.length ? 'Delivery in this recording\n' + cues.map(cue =>
+    stamp(cue.start) + '–' + stamp(cue.end) + '  ' + cueNames.get(cue.kind)
+  ).join('\n') : '';
+}
+
+function paint() {
+  const box = canvas.getBoundingClientRect();
+  const scale = window.devicePixelRatio || 1;
+  const width = Math.round(box.width * scale);
+  const height = Math.round(box.height * scale);
+  if (!width || !height) return;
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, width, height);
+  if (!peaks.length) return;
+  for (const cue of cues) {
+    ctx.fillStyle = cue === currentCue ? 'rgba(251,196,128,.39)' : 'rgba(177,235,191,.13)';
+    ctx.fillRect(width * cue.start / duration, 0, width * (cue.end - cue.start) / duration, height);
+  }
+  const center = height / 2;
+  const columns = Math.max(1, Math.min(peaks.length, Math.ceil(box.width / 2)));
+  ctx.fillStyle = '#b1ebbf';
+  for (let x = 0; x < columns; x++) {
+    const begin = Math.floor(x * peaks.length / columns);
+    const end = Math.max(begin + 1, Math.floor((x + 1) * peaks.length / columns));
+    const value = Math.max(...peaks.slice(begin, end)) * center * 0.94;
+    ctx.fillRect(x * width / columns, center - value, Math.max(1, width / columns * .72), Math.max(1, 2 * value));
+  }
+  ctx.fillStyle = '#fbc480';
+  ctx.fillRect(player.currentTime / duration * width, 0, Math.max(2, scale), height);
+}
+
+function measure(buffer) {
+  const result = new Array(Math.min(1800, buffer.length)).fill(0);
+  for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+    const data = buffer.getChannelData(channel);
+    for (let i = 0; i < data.length; i++) {
+      const column = Math.min(result.length - 1, Math.floor(i / data.length * result.length));
+      result[column] = Math.max(result[column], Math.abs(data[i]));
+    }
+  }
+  return result;
+}
+
+function resetAnalysis(message) {
+  cues = [];
+  currentCue = null;
+  if (clipEnd !== null) player.pause();
+  clipEnd = null;
+  cueList.replaceChildren();
+  analysisState.textContent = message;
+  paint();
+  renderPreview();
+}
+
+function resetRecording() {
+  analysisVersion++;
+  player.pause();
+  clipEnd = null;
+  player.removeAttribute('src');
+  player.load();
+  if (audioURL) URL.revokeObjectURL(audioURL);
+  audioURL = null;
+  duration = 0;
+  peaks = [];
+  player.hidden = true;
+  transcript.disabled = true;
+  transcript.value = '';
+  analysis.disabled = true;
+  byId('wave-empty').hidden = false;
+  byId('duration').textContent = '–:––';
+  resetAnalysis('Open a recording, then add its analysis.');
+}
+
+async function decodeRecording(bytes) {
+  const header = new TextDecoder('ascii').decode(bytes.slice(0, 12));
+  if (!/^(RIFF|RIFX|RF64)/.test(header) || header.slice(8) !== 'WAVE') throw new Error();
+  const decoder = new AudioContext();
+  try {
+    const buffer = await decoder.decodeAudioData(bytes);
+    if (!buffer.length || !Number.isFinite(buffer.duration) || buffer.duration <= 0) throw new Error();
+    return {duration: buffer.duration, peaks: measure(buffer)};
+  } finally {
+    decoder.close().catch(() => {});
+  }
+}
+
+function displayRecording(file, decoded, name) {
+  duration = decoded.duration;
+  peaks = decoded.peaks;
+  audioURL = URL.createObjectURL(file);
+  player.src = audioURL;
+  player.hidden = false;
+  transcript.disabled = false;
+  analysis.disabled = false;
+  byId('wave-empty').hidden = true;
+  byId('duration').textContent = stamp(duration);
+  recordingState.textContent = name;
+  analysisState.textContent = 'Choose the analyzer JSON for this recording.';
+  paint();
+}
+
+recording.addEventListener('change', async () => {
+  const file = recording.files[0];
+  if (!file) return;
+  const version = ++recordingVersion;
+  resetRecording();
+  recording.value = '';
+  byId('bundle-state').textContent = '';
+  recordingState.textContent = 'Opening ' + file.name + '…';
+  try {
+    const decoded = await decodeRecording(await file.arrayBuffer());
+    if (version === recordingVersion) displayRecording(file, decoded, file.name);
+  } catch {
+    if (version === recordingVersion) recordingState.textContent = 'This WAV could not be opened. Choose a playable WAV recording.';
+  }
+});
+
+function validateAnalysis(report, actualDuration) {
+  if (!report || !Number.isFinite(report.duration) || report.duration <= 0 || !Array.isArray(report.cues)) {
+    throw new Error('Expected a duration in seconds and a list of cues.');
+  }
+  if (Math.abs(report.duration - actualDuration) > 0.1) {
+    throw new Error('The durations differ. Open the analysis for this recording.');
+  }
+  return report.cues.map(cue => {
+    if (!cue || !cueNames.has(cue.kind) || !Number.isFinite(cue.start) || !Number.isFinite(cue.end) ||
+        cue.start < 0 || cue.end <= cue.start || cue.end > Math.min(report.duration, actualDuration) + 0.005 ||
+        !Number.isFinite(cue.confidence) || cue.confidence < 0 || cue.confidence > 1) {
+      throw new Error('A cue has an invalid kind, time range or score. Check the analyzer output.');
+    }
+    return {kind:cue.kind, start:cue.start, end:Math.min(actualDuration, cue.end), confidence:cue.confidence};
+  }).sort((a, b) => a.start - b.start || a.end - b.end);
+}
+
+function renderCues() {
+  for (const cue of cues) {
+    const row = document.createElement('li');
+    const button = document.createElement('button');
+    button.className = 'cue';
+    button.type = 'button';
+    const name = cueNames.get(cue.kind);
+    const range = stamp(cue.start) + '–' + stamp(cue.end);
+    button.setAttribute('aria-label', 'Play ' + name + ', ' + range);
+    const label = document.createElement('span');
+    label.textContent = '▸  ' + name;
+    const time = document.createElement('span');
+    time.className = 'stamp';
+    time.textContent = range;
+    const score = document.createElement('span');
+    score.className = 'score';
+    score.textContent = 'Analyzer score ' + cue.confidence.toFixed(2);
+    button.append(label, time, score);
+    button.addEventListener('click', () => {
+      const previous = cueList.querySelector('[aria-current]');
+      if (previous) previous.removeAttribute('aria-current');
+      button.setAttribute('aria-current', 'true');
+      currentCue = cue;
+      clipEnd = cue.end;
+      player.currentTime = cue.start;
+      paint();
+      player.play().catch(() => {
+        if (currentCue === cue) {
+          clipEnd = null;
+          analysisState.textContent = 'Playback was blocked. Use the recording player to listen.';
+        }
+      });
+    });
+    row.append(button);
+    cueList.append(row);
+  }
+}
+
+analysis.addEventListener('change', async () => {
+  const file = analysis.files[0];
+  if (!file || !duration) return;
+  const version = ++analysisVersion;
+  analysis.value = '';
+  resetAnalysis('Reading analysis…');
+  try {
+    const contents = await file.text();
+    if (version !== analysisVersion) return;
+    let report;
+    try { report = JSON.parse(contents); }
+    catch { throw new Error('This file is not readable JSON. Choose a Pitch analysis file.'); }
+    cues = validateAnalysis(report, duration);
+    renderCues();
+    describeAnalysis();
+    paint();
+    renderPreview();
+  } catch (error) {
+    if (version === analysisVersion) resetAnalysis(error.message);
+  }
+});
+
+function playbackTick() {
+  if (clipEnd !== null && player.currentTime >= clipEnd) {
+    const end = clipEnd;
+    clipEnd = null;
+    player.pause();
+    player.currentTime = end;
+  }
+  paint();
+  if (!player.paused && !player.ended) animation = requestAnimationFrame(playbackTick);
+}
+player.addEventListener('play', () => {
+  cancelAnimationFrame(animation);
+  playbackTick();
+});
+player.addEventListener('pause', () => { cancelAnimationFrame(animation); clipEnd = null; paint(); });
+player.addEventListener('timeupdate', paint);
+player.addEventListener('ended', () => { clipEnd = null; });
+transcript.addEventListener('input', renderPreview);
+document.querySelectorAll('input[name="mode"]').forEach(radio => radio.addEventListener('change', renderPreview));
+new ResizeObserver(paint).observe(canvas);
+
+function describeAnalysis() {
+  analysisState.textContent = cues.length
+    ? 'Select a cue to replay its time span.'
+    : 'Analysis loaded. The analyzer returned no delivery cues.';
+}
+
+async function openBundle(readContents, name) {
+  const version = ++recordingVersion;
+  const status = byId('bundle-state');
+  status.textContent = 'Opening review…';
+  try {
+    let bundle;
+    try { bundle = JSON.parse(await readContents()); }
+    catch { throw new Error('Choose a readable .pitch.json review bundle.'); }
+    if (!bundle || typeof bundle.transcript !== 'string' || typeof bundle.audioBase64 !== 'string' ||
+        !bundle.audioBase64 || !bundle.analysis) {
+      throw new Error('The bundle needs a transcript, WAV audio and its analysis.');
+    }
+    let decoded;
+    let blob;
+    try {
+      const binary = atob(bundle.audioBase64);
+      const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+      blob = new Blob([bytes], {type:'audio/wav'});
+      decoded = await decodeRecording(bytes.buffer);
+    } catch {
+      throw new Error('The bundle audio could not be opened. Recreate the bundle from a playable WAV.');
+    }
+    if (version !== recordingVersion) return;
+    const validated = validateAnalysis(bundle.analysis, decoded.duration);
+    resetRecording();
+    displayRecording(blob, decoded, name);
+    transcript.value = bundle.transcript;
+    cues = validated;
+    renderCues();
+    describeAnalysis();
+    document.querySelector('input[value="enriched"]').checked = true;
+    renderPreview();
+    paint();
+    status.textContent = 'Review loaded.';
+  } catch (error) {
+    if (version === recordingVersion) status.textContent = 'Review could not be loaded. ' + error.message;
+  }
+}
+
+const bundleInput = byId('bundle');
+bundleInput.addEventListener('change', () => {
+  const file = bundleInput.files[0];
+  if (!file) return;
+  bundleInput.value = '';
+  openBundle(() => file.text(), file.name);
+});
+const embedded = byId('pitch-review-data');
+if (embedded) openBundle(() => embedded.textContent, 'Bundled recording');

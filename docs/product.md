@@ -25,3 +25,9 @@ Give the tasks individually. Let the tester find the controls. Record the first 
 | Without a pointer, open a WAV, enter a transcript, load a report and listen to one cue. Repeat with a narrow window. | Keyboard focus remains visible, playback is usable, and every action still fits within the viewport. |
 
 To test whether answers improve, keep input text identical across conditions. Include ordinary speech, uncertain delivery, a quotation and a cue followed by a separate instruction. Generate answers independently, shuffle their order and keep condition labels from the scorer. Report observations per case. Baran’s judgement of his original meaning remains a separate outcome from simulated preference.
+
+## Run a local review
+
+Open `ux/index.html` in a desktop browser and choose **Open review bundle**, or choose a WAV, paste its transcript and open the analyzer JSON. The inspector shows the time reference from the start of the WAV. A model score is the value supplied by the analyzer. Matching durations are a consistency check and cannot prove two separately selected files came from the same take.
+
+A `.pitch.json` bundle contains `transcript` as a string, `audioBase64` as Base64 WAV bytes and `analysis` as the analyzer’s JSON object. Load fails atomically if any part is unreadable. To share a self-contained review locally, run `python3 ux/package_review.py INPUT.pitch.json OUTPUT.html` from the checkout. The output must be a new file. Opening it loads the transcript, recorded waveform and delivery preview together. It contains the audio and transcript in full.
