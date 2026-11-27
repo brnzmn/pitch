@@ -133,3 +133,25 @@ Calibrated shout recall per speaker: Spk13 0/3, Spk14 2/2, Spk15 3/3, Spk16 0/3,
 2. S1/S3 uncalibrated: still 0%. This is moot only if the auto mic reference is guaranteed to exist before the first shout.
 3. Mismatched reference (product default on another voice or microphone): 2/16 ordinary sentences flagged as shouts, and G1 fails. The auto reference must match the person and microphone that are dictating.
 4. No held-out shout material remains (see `qa/reserved.md`). A run 3 needs a newly sourced corpus.
+
+### Run 3: frozen effort head, model sha256 `d755db1ddf2cbaa7538176cc43feb2151060c0f59b1482a52f27308d2a860259` (2026-11-27)
+
+The panel was pre-reserved by the lead, and its IDs were not changed. RISC (t-fukumori.net `RISC.zip`, 310,717,776 bytes) speakers f2 f3 f10 f12 m2 m3 m10 m12; test sentences 16, 22, 32 and 42 in normal and shout; reference = same-speaker normal 13. Development used speakers f1 f7 m1 m7 with sentences 6-45, so the panel is held out by speaker but **not by sentence text**. All 72 files were pulled by HTTP range reads and CRC-checked by zipfile; per-file sha256 values are in `qa/evidence/run3-risc-panel-lock.json`. The audio sits in `/tmp/pitch-qa-risc`, not `~/Library/Caches`, because this session's sandbox only allows the qa worktree and `/tmp`. Scored through `speech/effort/score.py --serve` with the alignment venv Python (`-B`); the model hash was checked before scoring. Gain-only = the normal take scaled to its shouted twin's RMS (+7.7 to +28.3 dB, no clipping, so no attenuation). Runner: `qa/risc_panel.py fetch|score|replay`; detail: `qa/risc_detail.py`.
+
+| With same-speaker reference | flagged shout | not flagged |
+|---|---|---|
+| Shouted (32) | TP 32 | FN 0 |
+| Normal (32) | FP 2 | TN 30 |
+| Gain-only normal (32) | FP 2 | TN 30 |
+
+Sensitivity 32/32 (95% CI 0.89-1.00); FPR normal 2/32 = 6.2% (CI 0.02-0.20); FPR gain-only 2/32 = 6.2% (CI 0.02-0.20). **The frozen gate (>=80% sensitivity, <=10% false positives) passes on point estimates.** The upper confidence bound on false positives (20%) is above the gate, so 32 negatives cannot rule out a true rate above 10%.
+
+**Failures:** both false positives are sentence 32 in female speakers. f3 had one cue at 0.24-0.98 s, confidence 0.851; f10 had one at 0.24-0.82 s, confidence 0.794. The decision threshold sits below both scores. Gain-only gives identical outcomes and confidences to the unscaled normal take, so the head is invariant to level, which closes run 2's loudness-meter failure mode. Worst speakers are f3 and f10 (1/4 false positives each); every speaker hit 4/4 shouts. The weakest true positive had confidence 0.956, the median was 1.0.
+
+**No reference:** the scorer returns `status: missing_normal_reference` with no cues for all 96 clips. That is 0% sensitivity, and the gate fails. The product only uses the head when a reference exists (`plugin/pitch.py` checks `effort ... and reference`); otherwise it falls back to the Swift analyzer's shout.
+
+**Performance:** 192 requests in 14.1 s, of which the first (with model warm-up) took 4.27 s. Median 0.044 s per clip, max 0.328 s, covering 230 s of 48 kHz mono audio; real-time factor 0.061.
+
+**Replay after integration:** master (fast-forwarded into `claude/pitch-qa`) ships the same `effort/head.npz` hash. Five known cases were replayed: shout f3:32 and m10:42, normal f2:16, gain-only m3:22, and the false-positive f3:32 normal. The single-shot `score.py` CLI and the installed `~/Library/Application Support/Pitch/effort/bin/pitch-effort` (the tool `plugin/pitch.py` calls, with `PITCH_NEUTRAL_REFERENCE`) both return cues identical to the panel run.
+
+**Caveats:** RISC is Japanese read speech, and I have not read its labelling protocol. Sentence texts were seen in development, and n=32 per class. Usable verdict: **usable with a reference**, gate met, but the false-positive bound is wide. **Not usable without a reference.**
