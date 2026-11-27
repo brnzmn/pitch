@@ -1,0 +1,52 @@
+# Native macOS UI QA: Pitch.app (first installed build)
+
+Run: 2026-11-27, 06:34–06:38 CET (Darwin 27.0.0). Tester: independent native QA (Claude), worktree `claude/pitch-nativeqa`.
+Verdict: **PASS on the native surface**, with three non-blocking defects (below). Browser rendering of the waveform page is **unverified**.
+
+![Synthetic fixture, publication-safe](assets/native-qa-fixture.png)
+
+*Synthetic fixture data only (3 invented dictations); no real history is in this screenshot.*
+
+## Target
+
+| Item | Observed |
+|---|---|
+| Bundle | `~/Applications/Pitch.app`, id `local.baran.pitch`, arm64, ad-hoc signature (`codesign -dv`) |
+| Binary mtime / running pid | 06:34:24 / pid 13199 started 06:34:48 (the installed build, not the builder's tree) |
+| Open path | `open -a ~/Applications/Pitch.app` (Finder-equivalent LaunchServices open); window `AXIdentifier=library` |
+| Accessibility | `AXIsProcessTrusted()` = 1 for the test host; no OS permission changed |
+| Helper | `library.py list` returns 30 rows |
+
+Method: a Swift AX walker (`AXUIElementCopyAttributeValue` over the app's tree) and a Swift driver issuing `AXPress` on the native popup, menu items and buttons, then reading state back from the AX tree. No synthetic keystrokes, no messages submitted, no other app's windows touched.
+
+## Results
+
+| Check | Result | Evidence |
+|---|---|---|
+| Native list | PASS | Popup `AXPopUpButton desc=Recording` has **30** menu items; item order and first title match the helper's 30 rows; ✓ mark on item 0 |
+| Detail visible | PASS | `Transcript` + text, `Delivery` + cue rows (e.g. "Shouted voice 5.12–5.72 s") as `AXStaticText` |
+| Selection switches promptly | PASS | 12 sequential selections (items 0–11): press-to-matching-detail **0.42–1.99 s** (median ≈0.5 s); popup value and transcript both matched the chosen item each time |
+| Latest choice wins | PASS | Selected item 3 then item 5 within 80 ms: settled on item 5 in 0.49 s; checked again 1.5 s later, popup and transcript still on item 5 |
+| No-cue state | PASS | 7 of 12 items show "No delivery context to add. The transcript is available to copy." |
+| Disabled state | PASS | With the helper missing: popup `en=0` "No recordings", Open waveform `en=0`, Copy prompt `en=0`, message "The Pitch library helper is missing. Install the local runtime and choose Refresh."; Refresh then recovered the list |
+| Copy enriched prompt | PASS | Item 0 (1 cue): pasteboard changeCount +1, 711 chars; contains the helper's `text` and its 471-char `context` verbatim; status "Transcript and delivery context copied." |
+| Copy ordinary prompt | PASS | Item 1 (0 cues): 30 chars, exactly equal to the helper's `text`; status "Transcript copied." |
+| Clipboard preserved | PASS | Prior pasteboard (1 item, `public.utf8-plain-text` + `org.nspasteboard.ConcealedType`) saved before each copy and restored **byte-identical** (`identical=true`) both times; restore was guarded on our own changeCount |
+| Open waveform (once) | PASS | One `AXPress` on item 0 → status "Waveform review opened in your browser." in 0.25 s; new file `Reviews/Dictation 2026-11-27 06-37-21-320426.html` (1,332,717 bytes) |
+| Waveform HTML + audio | PASS | 1 `<audio aria-label="Full recording playback">`, 1 `<canvas>`, 2 scripts, **0** external http(s) refs; embedded `audioBase64` decodes to RIFF/WAVE, 1 ch 16 kHz Int16, **30.744 s** (`afinfo`); transcript and the 5.12 s shout cue are in the page |
+| Focus | PASS | Pitch stayed frontmost after the press (`NSWorkspace.frontmostApplication`); no other window was raised by the test |
+| Page in the browser | UNVERIFIED | The app reports it opened the page; I did not read browser tabs. Verify by opening the HTML above and pressing play |
+
+Native window screenshot of real history (680×540) and copied prompts are stored privately in `~/Library/Application Support/Pitch/Reviews/nativeqa-20261127/` (mode 700), along with the helper's `detail` JSON used for cross-checks. Nothing from real history left the machine or entered this repo.
+
+## Defects filed
+
+1. **Duplicated accessibility text (minor, a11y).** The status line and the transcript each appear as an `AXStaticText` containing a child `AXStaticText` with the same value, so VoiceOver can read them twice. Repro: AX dump of window `library` after any copy ("Transcript copied." appears twice).
+2. **Cue hint points at a control that is not there (copy nit).** "1 detected cue. Play the recording to check what you hear." The window has no play control; playback lives behind Open waveform. Suggest "Open the waveform to hear it."
+3. **Popup needs two presses after a prior AX menu interaction (test-harness note, not confirmed as a product bug).** Pressing the popup immediately after a selection sometimes returned 0 menu items; the second press opened it. Not seen as a user-facing failure; recorded so a rerun doesn't misread it.
+
+No blocking defect. Nothing to rerun yet; re-test items 1–2 when the builder lands a fix.
+
+## Rerun
+
+Scripts (Swift AX walker `ax`, driver `drive {list|walk N|rapid|pick I|copy FILE|review}`, synthetic `fixture/library.py`) were kept with the private evidence folder. The fixture instance was launched with `open -n -g --env PITCH_LIBRARY_HELPER=<fixture> ~/Applications/Pitch.app` and quit by pid afterwards; the user's instance (pid 13199) was left running.
