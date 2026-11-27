@@ -20,7 +20,7 @@ Stdout contains one JSON object. Invalid or unreadable audio exits nonzero and w
 | Cue | Measurement |
 | --- | --- |
 | `laughter` | Apple's laughter, chuckle, snicker or belly-laugh classifications. |
-| `shout` | Apple's shout or yell classification, or a sustained increase in measured vocal effort relative to a reference. This comparison requires an increase in level together with increased pitch or spectral brightness. |
+| `shout` | Apple's shout or yell classification, or a sustained increase in measured vocal effort relative to a reference. This comparison requires a sustained loss of fundamental-frequency prominence, brighter upper harmonics and either a particularly marked change in spectral balance or a rise in pitch. These ratios preserve their values when a recording is amplified without distortion. |
 | `pause` | Sustained low energy between intervals of voiced speech. Leading and trailing silence are omitted. |
 | `rising_pitch` | A sustained upward pitch movement across consecutive voiced frames. |
 | `emphasis` | A short voiced segment that is both louder and higher than preceding speech. |
@@ -57,9 +57,21 @@ Development results on macOS 27.0, measured Nov 27, 2026. These clips informed t
 | Matched normally spoken sentence with the same reference | 0/4 |
 | Same normal recording amplified with both pitch and timbre preserved and the same reference | 0/4 |
 | Isolated shouted sentence with external calibration disabled | 0/4 |
-| Normal, normal, shouted sequence with external calibration disabled and event localized to the final take | 4/4 |
+| Normal, normal, shouted sequence with external calibration disabled and event localized to the final take | 3/4 |
 | Isolated laughs | 3/3 |
 | Cough and clap controls | 0/2 laughter |
 | Silence and 12.5 ms of silence | Both returned no cues |
 
 Speech recordings use the microphone channel of speakers 1–4 from Shikha Baghel, S. R. Mahadeva Prasanna and Prithwijit Guha's SNE-Speech Corpus at IIT Guwahati. The experiment uses their research-use recordings locally. No corpus audio ships with Pitch. The laughter and control cases come from Karol J. Piczak's ESC-50, fold 1. [SNE-Speech Corpus](https://github.com/shikhabaghel/SNE-Speech-Corpus) · [Shouted and normal speech study](https://doi.org/10.1121/10.0000757) · [ESC-50](https://github.com/karolpiczak/ESC-50)
+
+## Gain-only regression
+
+The original effort rule mislabeled several amplified recordings of ordinary sentences as shouting. A single vowel could exceed the short-window brightness or pitch criterion, and stronger microphone gain supplied the remaining evidence. The revised rule compares a longer span with the more expressive part of the normal reference and measures harmonic balance. Raw recording level does not vote for a shout. Borderline delivery yields no shout cue.
+
+```sh
+python3 tests/audio/gain_controls.py /tmp/pitch-analyze
+```
+
+On four public Harvard-sentence recordings, the revised rule labeled 0/24 ordinary phrases as shouting at a target RMS of −32 dBFS and 0/24 at −16 dBFS with peaks limited. The original rule flagged 4/24 in the louder condition. When using another recording’s voice as the reference, the revised detector flagged 0/24 controls versus 9/24 previously. Binding a personal reference to its microphone remains important. [Open Speech Repository](https://www.voiptroubleshooter.com/open_speech/american.html)
+
+A secondary Japanese speech check shows the cost in recall. The Ritsumeikan Shout Corpus takes from speakers f1, f7, m1 and m7 used neutral sentence 12 as reference and sentences 21 and 26 for the paired comparison. The revised rule detected 2/8 shouted takes, down from 4/8, with 0/8 ordinary and 0/8 gain-matched ordinary false shouts. These corpora and measurements concern acoustic effort. They provide no validation of conversational intent. [Ritsumeikan Shout Corpus](https://t-fukumori.net/t-fukumori-web/corpus/RISC/en.html)
