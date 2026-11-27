@@ -1,0 +1,5 @@
+# Third-party components
+
+- **Pipecat Voice Reader rc6, `voice-reader-tiny/model.int8.onnx`.** Source: https://huggingface.co/pipecat-ai/voice-reader at revision `268fea4e14ce57410f033f75f8026060e5cc3419`. Model sha256: `ca218fa645bc278422dff45a2f6bad50305d87fc6c2628f24b7ee2b6d0881d13`. License: BSD-2-Clause (model card), © Daily. The model is downloaded at setup and is not redistributed in this repo. The upstream card lists the training data: Open Yap 1K, otoSpeech, HarperValleyBank (CC BY 4.0), Emilia/Emolia YODAS English (CC BY 4.0), and CREMA-D (ODbL/DbCL).
+- **`whisper_features.py`.** Vendored unchanged from pipecat-ai 1.17.0 (`pipecat/audio/turn/smart_turn/_whisper_features.py`, sha256 `139b047d10dee42ad5b4894489012e515a882d8f5e2bffe8ad27b30728fc9968`). License: BSD-2-Clause, © 2024–2026 Daily (see `LICENSE-pipecat`). It contains portions derived from Hugging Face Transformers, Apache-2.0.
+- **`reader.read()`.** Mirrors `PipecatVoiceReaderModel.read` from pipecat-ai 1.17.0 (BSD-2-Clause). It is verified bit-identical on the development controls.
