@@ -346,7 +346,7 @@ def analyze(db, rows, budget, state=None, warm=False):
     with tempfile.TemporaryDirectory(prefix="pitch-") as tmp:
         for idx, row in enumerate(rows, 1):
             reference = reference_for(db, row["transcriptEntityId"])
-            key = digest(capture_key(row, analyzer, aligner) + "\n" + reference + str(model_stamp(laugher) if laugher else None) + "6")
+            key = digest(capture_key(row, analyzer, aligner) + "\n" + reference + str(model_stamp(laugher) if laugher else None) + "7")
             text = recording_text(row)
             cached = state.execute("SELECT cues FROM prepared WHERE capture = ?", (key,)).fetchone() if state else None
             if cached:
@@ -384,8 +384,11 @@ def analyze(db, rows, budget, state=None, warm=False):
             repeats = voiced and repeat_candidate(text)
             if path and (cues or repeats) and aligner.is_file():
                 try:
-                    words = tool_json(aligner, path, deadline).get("words", [])
+                    aligned = tool_json(aligner, path, deadline)
+                    words = aligned.get("words", [])
                     if repeats:
+                        if "voiced" in aligned:
+                            voiced = voiced_frames({"voiced": aligned["voiced"], "duration": MAX_CAPTURE})
                         cues.extend(repeat_cues(words, voiced, text))
                     word_positions(words, text, cues, 0)
                 except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):

@@ -5,13 +5,9 @@ import plistlib
 import subprocess
 import sys
 
-support, market = map(Path, sys.argv[1:3])
-cache = Path.home() / ".codex/plugins/cache/pitch-local/pitch"
-versions = sorted((v for v in cache.glob("*") if (v / "pitch.py").exists()),
-                  key=lambda v: v.stat().st_mtime, reverse=True)
-if not versions:
-    raise SystemExit("Cannot locate the installed Pitch plugin cache.")
-plugin = versions[0]
+support, plugin = map(Path, sys.argv[1:3])
+if not (plugin / "pitch.py").is_file():
+    raise SystemExit("The installed plugin entry point is missing.")
 label = "local.pitch.flow-warmer"
 agent = Path.home() / "Library/LaunchAgents" / (label + ".plist")
 agent.parent.mkdir(exist_ok=True)

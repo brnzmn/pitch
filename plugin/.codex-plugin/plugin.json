@@ -1,6 +1,6 @@
 {
   "name": "pitch",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Adds local vocal delivery cues to Wispr Flow dictations in Codex.",
   "hooks": "./hooks/hooks.json",
   "interface": {

@@ -151,4 +151,19 @@ class Engine:
 
     def align_file(self, path: str) -> dict:
         audio = load_audio(path)
-        return {"words": self.words(audio)}
+        words = self.words(audio)
+        if len(audio) < SR // 10:
+            return {"words": words, "voiced": []}
+        # Praat tracks a sequence of pitch candidates across time. An independent
+        # frame-by-frame estimate can halve F0 at the onset of a rising vowel.
+        import parselmouth
+        frame_pitch = parselmouth.Sound(audio, sampling_frequency=SR).to_pitch_ac(
+            time_step=.02, pitch_floor=70, pitch_ceiling=450)
+        voiced = []
+        for t, hz in zip(frame_pitch.xs(), frame_pitch.selected_array["frequency"]):
+            if hz > 0:
+                mid = int(t * SR)
+                window = audio[max(0, mid - SR // 50):mid + SR // 50]
+                level = 10 * np.log10(max(1e-12, float(np.mean(window ** 2))))
+                voiced.append([round(float(t), 3), round(float(hz), 1), round(float(level), 1)])
+        return {"words": words, "voiced": voiced}
