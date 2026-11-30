@@ -434,6 +434,7 @@ struct MeaningMenu: View {
 
 struct PitchWindow: View {
     @StateObject private var model = PitchModel()
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -523,13 +524,21 @@ struct PitchWindow: View {
         }
         .padding(24).frame(minWidth: 500, minHeight: 390)
         .onAppear { model.refresh() }
+        .onOpenURL { url in
+            guard url.absoluteString == PitchApp.libraryURL else { return }
+            openWindow(id: "library")
+            NSApp.activate()
+        }
     }
 }
 
 @main struct PitchApp: App {
+    static let libraryURL = "pitch-dictation://open"
+
     var body: some Scene {
         Window("Pitch", id: "library") { PitchWindow() }
             .defaultSize(width: 680, height: 540)
             .windowResizability(.contentMinSize)
+            .handlesExternalEvents(matching: [Self.libraryURL])
     }
 }
