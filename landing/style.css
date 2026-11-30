@@ -106,6 +106,15 @@ h1 em {
 .br-m { display: none; }
 .lede { margin: 0 0 .4em; font-size: clamp(1.02rem, 1.3vw, 1.18rem); line-height: 1.45; color: var(--ink-2); font-weight: 380; }
 
+.app-launch { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 16px; }
+.open-app {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px;
+  background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 600; text-decoration: none;
+}
+.open-app:hover { background: white; }
+.app-launch p { flex: 1 1 10rem; margin: 0; max-width: 24em; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.app-launch code { font: inherit; white-space: nowrap; }
+
 /* Player */
 .player[data-take="amused"] { --sig: var(--mint); --sig-hi: var(--mint-hi); --sig-ink: #06231a; --sig-rgb: 125, 232, 192; }
 .player {
