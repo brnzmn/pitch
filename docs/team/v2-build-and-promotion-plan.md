@@ -1,0 +1,49 @@
+# Pitch v2 · Part three · Scope, build ownership, and promotion
+
+The [team charter](v2-team-charter.md) assigns the seats. The [review plan](v2-review-plan.md) establishes the baseline. This plan starts when Mira receives the audited review. The feature list stays open until then. Today's installed Pitch is the incumbent, including its matching rules, cue wording, timeouts, and plain-text fallbacks.
+
+## 1. How a finding earns a place in v2
+
+Mira and Rae will put each consequential finding on one card. A card contains a real example or an identified evidence gap, the first point where the experience went wrong, the reply Baran wanted, how often or severely the failure mattered, the smallest plausible intervention, how it might make another reply worse, and a development comparison that could disprove the idea. Each card names a builder, an independent checker, and the expected cost on the Mac.
+
+| Disposition | Decision rule |
+|---|---|
+| **Build a candidate** | The review reproduced a meaningful failure. The team can trace it to a boundary, describe an observable improvement, and test a change within the local resource budget. |
+| **Investigate first** | The complaint matters, but multiple causes still fit. Name the cheapest observation that would distinguish them and the person who will obtain it. |
+| **Defer or drop** | Evidence is weak, both replies serve the task equally well, or the cost and likely regressions outweigh the benefit. Rae records what new evidence would reopen the decision. |
+
+Mira ranks eligible cards by how much rework they would save Baran in ordinary use, frequency, and confidence in the cause. Severity can outweigh frequency, particularly for an attachment from the wrong recording. Effort and reversibility break close calls. Mira proposes the smallest coherent scope and owns routine tradeoffs. Baran decides product priorities when the alternatives imply materially different experiences. Eli challenges unsupported claims. A credible reliability fix can earn its own release claim even if a general reply-quality gain remains unproven.
+
+**Worked example.** In the existing *kids / France* pair, Pitch found the stressed word on both takes and Codex answered about France twice. If the review confirms that the intended word reached the receiver, a card could ask whether a different way of presenting the cue changes the subject of the reply. Leila would define what counts as engaging the travelers versus the destination. Sam would own this candidate. This familiar pair can reject a bad idea during development. Fresh cases decide whether the idea generalizes. [Original replies](dialogue-qa.md)
+
+## 2. Who builds and who can sign off
+
+| Work | Accountable owner | Handoff and independent check |
+|---|---|---|
+| Scope and acceptance briefs | **Mira**, with **Rae** maintaining the decision record | **Eli** checks the link from evidence to claim. Each brief states the expected reply difference, unchanged behavior to protect, local cost limit, and reason to abandon it. |
+| Acoustic measurement and local models | **Dev** builds. **Ivo** supplies acoustic references, timing tolerances, counterexamples, and uncertainty. | **Jo** reproduces cue and resource measurements on Baran’s Mac. **Nadia** owns the held-out comparison. |
+| Cue meaning and how Codex receives it | **Leila** defines the intended conversational behavior and acceptable ambiguity. **Sam** implements the cue representation and hook wording. | **Jo** inspects exact received prompts. **Nadia** checks whether replies change in the intended direction, including neutral or quoted speech. |
+| Capture, matching, worker, hook, Mac UI and launch path | **Sam** builds the approved systems changes and assembles the integrated candidate. | **Jo** verifies the installed path, correct take ownership, graceful fallback, and restoration of the incumbent. A replay and a real Send have separate evidence. |
+| Evaluation and promotion record | **Nadia** owns assignment, scoring, and the sealed answer key. **Leila** presents blind reply pairs. **Rae** records builds and decisions. | **Jo** verifies actual inputs. **Eli** recomputes results from the locked votes and issues an independent verdict. **Mira** owns the ship, hold, or drop recommendation. |
+
+Mira schedules at most three active specialists at once. Builders work on development conversations and controlled pairs. Each change must first move its own acceptance case. Where multiple changes overlap, the team compares the integrated candidate with each disputed change removed on development cases. Sam freezes one candidate for the personal trial. Any tuning prompted by revealed trial results requires fresh conversations for the next confirmation.
+
+## 3. What would count as better than today's Pitch
+
+**Primary question.** On an ordinary dictated turn from Baran, which reply would he rather have received to move his task forward? His blind choice is the primary outcome. Nadia will also record whether each reply addressed his stated task, and why a preferred reply helped when he volunteers a reason.
+
+1. **Freeze the comparison before scoring.** Pin the installed incumbent, candidate, receiving Codex model, instructions, generation settings, and timing budgets. Reserve conversations from different sessions and days that were unavailable for selection, tuning, and the part-two review. Select turns before looking at whether either system detected a cue. One submitted turn may contain several Wispr recordings.
+2. **Give both versions the same opportunity.** Supply the same recording, Wispr history available at Send, submitted words, and preceding conversation. Each version must earn its own match within its normal time budget. Preserve a timeout or plain-text fallback exactly as the user would experience it. Run the two replies in isolated sessions without executing external actions. Jo checks that neither real hook appended a second cue and that no intent label, future message, or version identifier leaked into the respondent input. Pin or interleave generations on the same receiver revision. If its revision changes, rerun the affected pair together before grading.
+3. **Collect the smallest useful set of judgments.** As a proposed starting design, sample **24 fresh conversations**, one qualifying turn each. Leila shows the preceding context and the two replies in randomized order, in batches of four. Baran picks **A**, **B**, **equally good**, or **neither acceptable**. Private explanations of intent are collected before the replies are shown. Builders see aggregate development feedback only. Nadia locks votes before revealing which version wrote which reply.
+4. **Count the whole experience.** Publish v2 wins, v1 wins, equally good, neither acceptable, and missing observations. Both kinds of tie contribute zero to net wins and remain in the denominator. Identical input to the receiver can share one completion when its settings match, giving both versions the same reply and preserving the turn in the trial. A product failure to return a reply is shown as that version’s outcome. Missing research evidence is marked separately. The decision must withstand assigning missing votes against v2, or remain inconclusive. Show the matched-only breakdown alongside the all-turn result. On a small, preselected subset, repeat paired generations to check sensitivity to receiver randomness. Repeat generations are diagnostics and add no independent conversations.
+5. **Apply the rule chosen in advance.** My proposed bar for the 24-turn design is **at least six more v2 wins than v1 wins**, plus a paired one-sided exact sign test at 5% on decisive preferences. The first is a minimum *observed* net benefit across all 24 turns. The second asks whether the direction is distinguishable from an even split under the test’s assumptions. For example, 9 wins, 3 losses and 12 ties meets the net-win floor but falls short on uncertainty. Nadia will check the design against the part-two development tie rate and expected voting burden before reserving the final sample. If a smaller gain is worth detecting, she will specify a larger fixed sample and its rule at that point. Results stay sealed until that sample is complete.
+
+**Why keep the other controls?** Text alone measures the value of voice context. Correct versus swapped cues on compatible same-word pairs shows whether the voice evidence actually drove the response. Neither comparison answers the primary question on its own. Historic pairs, synthetic voices, and automated judges get their own diagnostic results. The personal claim concerns Baran’s ordinary dictations with the tested Codex receiver.
+
+## 4. What ships, what waits
+
+- **Promote** when the frozen candidate clears the personal preference rule, Jo verifies the actual installed flow and rollback, and the predeclared limits on Send latency, peak memory, and local model size hold on the target Mac. A confirmed wrong-recording attachment or a cue that causes Codex to override an explicit instruction holds promotion pending an independent retest. Eli audits the verdict. Sam retains the known-good version for rollback if ordinary use reveals a regression.
+- **Hold** when the observed gain is too small, uncertainty is too wide, the result reverses across receiver repeats without explanation, or a guardrail fails. The incumbent continues as the default. Mira identifies the single unresolved question and the fresh evidence that would change the decision.
+- **Drop or narrow** when independent reproduction contradicts the hypothesis, or a gain exists only for a specific task. A targeted benefit can be described and scoped to that task. It earns a separate decision from replacing everyday Pitch.
+
+Baran receives one recommendation with the raw vote counts, the guardrail results, a representative win and loss when available, and the limits of the claim. Mira owns the follow-through.
