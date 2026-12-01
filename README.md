@@ -2,6 +2,8 @@
 
 Pitch lets a Codex reply take account of how you said something in Wispr Flow. It uses the recording Flow already made on your Mac. Keep using the same dictation shortcut.
 
+Try the audio demo or launch the installed Mac app at [pitch.prtkl.co](https://pitch.prtkl.co/) or [pitch.prtkl.ai](https://pitch.prtkl.ai/).
+
 ## Use it
 
 1. Focus the **Codex** message box. On Baran’s Mac, hold **left Control + left Command**, speak, release both keys and send the pasted text within 90 seconds of finishing. This is the configured Wispr push-to-talk shortcut. The Codex microphone button uses a separate dictation path. You can join consecutive Wispr dictations. If you edit the words, or two recordings could match, Pitch leaves the chat alone.
@@ -34,6 +36,10 @@ bash "/Users/baranozmen/Documents/ChatGPT/pitch/scripts/install.sh"
 ```
 
 This installs the local application, pinned models, a background worker and the Pitch plugin for the desktop-bundled Codex runtime. The first install downloads model weights. Codex shows the named **Checking dictated delivery** command under **UserPromptSubmit** in the hooks screen. It can be disabled there. The regular dictation and the standalone replay app work when the hook is disabled.
+
+## Publish the demo
+
+The public demo lives in `landing/` and runs on the `brnzmn/pitch-landing` Vercel project. After verifying a new staging build, use `vercel alias set` with `--scope brnzmn` to point `pitch-landing-brnzmn.vercel.app`, `pitch.prtkl.co`, and `pitch.prtkl.ai` at that deployment. Check both custom domains over HTTPS after moving the aliases.
 
 ## Evidence and team
 
