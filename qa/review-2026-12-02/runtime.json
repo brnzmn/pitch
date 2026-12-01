@@ -1,0 +1,700 @@
+{
+  "historical_recount_and_separate_duration_sample": {
+    "archived_laughter": {
+      "comparison/laugh": {
+        "n": 24,
+        "zencastr": 14,
+        "pipecat": 20,
+        "either": 21
+      },
+      "comparison/mixed": {
+        "n": 17,
+        "zencastr": 8,
+        "pipecat": 9,
+        "either": 10
+      },
+      "comparison/speech": {
+        "n": 24,
+        "zencastr": 0,
+        "pipecat": 0,
+        "either": 0
+      },
+      "held_out/laugh": {
+        "n": 48,
+        "zencastr": 30,
+        "pipecat": 42,
+        "either": 43
+      },
+      "held_out/mixed": {
+        "n": 7,
+        "zencastr": 1,
+        "pipecat": 2,
+        "either": 2
+      },
+      "held_out/speech": {
+        "n": 48,
+        "zencastr": 0,
+        "pipecat": 0,
+        "either": 0
+      }
+    },
+    "archived_effort": {
+      "noref/gain_only": {
+        "n": 32,
+        "flagged": 0,
+        "missing_reference": 32
+      },
+      "noref/normal": {
+        "n": 32,
+        "flagged": 0,
+        "missing_reference": 32
+      },
+      "noref/shout": {
+        "n": 32,
+        "flagged": 0,
+        "missing_reference": 32
+      },
+      "ref/gain_only": {
+        "n": 32,
+        "flagged": 2,
+        "missing_reference": 0
+      },
+      "ref/normal": {
+        "n": 32,
+        "flagged": 2,
+        "missing_reference": 0
+      },
+      "ref/shout": {
+        "n": 32,
+        "flagged": 32,
+        "missing_reference": 0
+      }
+    },
+    "effort_false_positives": [
+      {
+        "speaker": "f3",
+        "sentence": 32,
+        "variant": "normal",
+        "answer": {
+          "duration": 1.1405625,
+          "cues": [
+            {
+              "kind": "shout",
+              "start": 0.24,
+              "end": 0.98,
+              "confidence": 0.8511
+            }
+          ],
+          "status": "ok"
+        }
+      },
+      {
+        "speaker": "f3",
+        "sentence": 32,
+        "variant": "gain_only",
+        "answer": {
+          "duration": 1.1405625,
+          "cues": [
+            {
+              "kind": "shout",
+              "start": 0.24,
+              "end": 0.98,
+              "confidence": 0.851
+            }
+          ],
+          "status": "ok"
+        }
+      },
+      {
+        "speaker": "f10",
+        "sentence": 32,
+        "variant": "normal",
+        "answer": {
+          "duration": 1.03875,
+          "cues": [
+            {
+              "kind": "shout",
+              "start": 0.24,
+              "end": 0.82,
+              "confidence": 0.7943
+            }
+          ],
+          "status": "ok"
+        }
+      },
+      {
+        "speaker": "f10",
+        "sentence": 32,
+        "variant": "gain_only",
+        "answer": {
+          "duration": 1.03875,
+          "cues": [
+            {
+              "kind": "shout",
+              "start": 0.24,
+              "end": 0.82,
+              "confidence": 0.7942
+            }
+          ],
+          "status": "ok"
+        }
+      }
+    ],
+    "flow_7day_durations": {
+      "window_utc": [
+        "2026-11-24T23:49:21.744339+00:00",
+        "2026-12-01T23:49:21.744339+00:00"
+      ],
+      "finalized_nonempty_codex_captures": 155,
+      "usable_blob_size": 155,
+      "seconds": {
+        "minimum": 1.04,
+        "median": 12.56,
+        "p90_nearest_rank": 53.6,
+        "p95_nearest_rank": 75.92,
+        "maximum": 366.6
+      },
+      "counts": {
+        "at_most_8s": 56,
+        "over_8s": 99,
+        "over_24s": 45,
+        "over_77p28s": 7
+      }
+    }
+  },
+  "timed_hook_runs": [
+    {
+      "label": "negative-mismatch",
+      "exit": 0,
+      "wall_s": 0.08,
+      "max_process_rss_bytes": 17694720,
+      "peak_footprint_bytes": 13271424
+    },
+    {
+      "label": "hook-46-uncached",
+      "exit": 0,
+      "wall_s": 7.58,
+      "max_process_rss_bytes": 1849950208,
+      "peak_footprint_bytes": 13238680
+    },
+    {
+      "label": "hook-46-same-turn",
+      "exit": 0,
+      "wall_s": 0.05,
+      "max_process_rss_bytes": 17334272,
+      "peak_footprint_bytes": 12943744
+    },
+    {
+      "label": "prepare-46",
+      "exit": 0,
+      "wall_s": 3.2,
+      "max_process_rss_bytes": 2220261376,
+      "peak_footprint_bytes": 13582720
+    },
+    {
+      "label": "hook-46-prepared",
+      "exit": 0,
+      "wall_s": 0.05,
+      "max_process_rss_bytes": 17448960,
+      "peak_footprint_bytes": 13042024
+    },
+    {
+      "label": "hook-47-uncached",
+      "exit": 0,
+      "wall_s": 4.47,
+      "max_process_rss_bytes": 2206023680,
+      "peak_footprint_bytes": 13549952
+    },
+    {
+      "label": "hook-47-same-turn",
+      "exit": 0,
+      "wall_s": 0.07,
+      "max_process_rss_bytes": 17383424,
+      "peak_footprint_bytes": 12992896
+    },
+    {
+      "label": "prepare-47",
+      "exit": 0,
+      "wall_s": 4.12,
+      "max_process_rss_bytes": 2219704320,
+      "peak_footprint_bytes": 13746584
+    },
+    {
+      "label": "hook-47-prepared",
+      "exit": 0,
+      "wall_s": 0.05,
+      "max_process_rss_bytes": 17383424,
+      "peak_footprint_bytes": 12976488
+    },
+    {
+      "label": "hook-39-uncached",
+      "exit": 0,
+      "wall_s": 3.73,
+      "max_process_rss_bytes": 2220539904,
+      "peak_footprint_bytes": 13664640
+    },
+    {
+      "label": "hook-39-same-turn",
+      "exit": 0,
+      "wall_s": 0.05,
+      "max_process_rss_bytes": 17448960,
+      "peak_footprint_bytes": 13042024
+    },
+    {
+      "label": "hook-long-uncached",
+      "exit": 0,
+      "wall_s": 4.83,
+      "max_process_rss_bytes": 2219376640,
+      "peak_footprint_bytes": 19136872
+    },
+    {
+      "label": "hook-long-same-turn",
+      "exit": 0,
+      "wall_s": 0.06,
+      "max_process_rss_bytes": 17514496,
+      "peak_footprint_bytes": 13107560
+    },
+    {
+      "label": "prepare-long",
+      "exit": 0,
+      "wall_s": 5.85,
+      "max_process_rss_bytes": 2220228608,
+      "peak_footprint_bytes": 19120488
+    },
+    {
+      "label": "hook-long-prepared",
+      "exit": 0,
+      "wall_s": 0.05,
+      "max_process_rss_bytes": 17399808,
+      "peak_footprint_bytes": 13009256
+    },
+    {
+      "label": "trace-46",
+      "exit": 0,
+      "wall_s": 3.28,
+      "max_process_rss_bytes": 2220621824,
+      "peak_footprint_bytes": 10715520
+    },
+    {
+      "label": "trace-long",
+      "exit": 0,
+      "wall_s": 4.36,
+      "max_process_rss_bytes": 2181152768,
+      "peak_footprint_bytes": 16023912
+    }
+  ],
+  "hardware": "Apple M4 Max, 36 GiB",
+  "weight_files": [
+    {
+      "path": "/Users/baranozmen/Library/Application Support/Pitch/align/model/model.safetensors",
+      "bytes": 1261938680,
+      "sha256": "1e9b8c762c6d1c68c5a71c00668b436443338de34ce3ce07ba482bbed3bf3ff1"
+    },
+    {
+      "path": "/Users/baranozmen/Library/Application Support/Pitch/laugh/model/model.onnx",
+      "bytes": 362287206,
+      "sha256": "fa6445a9738c66b319d36b716d860b21703fba1fe41e1137e82ca288b04cb74f"
+    },
+    {
+      "path": "/Users/baranozmen/Library/Application Support/Pitch/meaning/model/model.int8.onnx",
+      "bytes": 14150616,
+      "sha256": "ca218fa645bc278422dff45a2f6bad50305d87fc6c2628f24b7ee2b6d0881d13"
+    },
+    {
+      "path": "/Users/baranozmen/Library/Application Support/Pitch/effort/releases/e918a48c06d2d81b/head.npz",
+      "bytes": 25062,
+      "sha256": "d755db1ddf2cbaa7538176cc43feb2151060c0f59b1482a52f27308d2a860259"
+    }
+  ],
+  "parameter_inventory": {
+    "align_parameters": 315471520,
+    "effort_encoder_shared_weights": 63514240,
+    "zencastr_initializer_elements": 89974274,
+    "pipecat_initializer_elements": 13356104,
+    "allocated_mib": "3227\t/Users/baranozmen/Library/Application Support/Pitch/align\n1204\t/Users/baranozmen/Library/Application Support/Pitch/align/model\n1204\t/Users/baranozmen/Library/Application Support/Pitch/align/models\n820\t/Users/baranozmen/Library/Application Support/Pitch/align/venv\n458\t/Users/baranozmen/Library/Application Support/Pitch/laugh\n126\t/Users/baranozmen/Library/Application Support/Pitch/meaning\n1\t/Users/baranozmen/Library/Application Support/Pitch/effort\n1\t/Users/baranozmen/Library/Application Support/Pitch/runtime\n1\t/Users/baranozmen/Applications/Pitch.app"
+  },
+  "component_probes": [
+    {
+      "label": "align-warm-short-1",
+      "wall": 0.6362,
+      "word_count": 6
+    },
+    {
+      "label": "align-warm-short-2",
+      "wall": 0.0529,
+      "word_count": 6
+    },
+    {
+      "label": "align-warm-long-1",
+      "wall": 0.6111,
+      "word_count": 115
+    },
+    {
+      "label": "align-warm-long-2",
+      "wall": 0.4806,
+      "word_count": 115
+    },
+    {
+      "label": "alignment-daemon-pin"
+    },
+    {
+      "label": "swift-short",
+      "wall": 0.33,
+      "max_rss_bytes": 43155456,
+      "peak_footprint_bytes": 25363272
+    },
+    {
+      "label": "swift-long",
+      "wall": 0.63,
+      "max_rss_bytes": 43761664,
+      "peak_footprint_bytes": 27837256
+    },
+    {
+      "label": "zencastr-short",
+      "wall": 0.63,
+      "max_rss_bytes": 470106112,
+      "peak_footprint_bytes": 442614864
+    },
+    {
+      "label": "zencastr-long",
+      "wall": 1.42,
+      "max_rss_bytes": 549814272,
+      "peak_footprint_bytes": 521110728
+    },
+    {
+      "label": "voice-reader-short",
+      "wall": 0.25,
+      "max_rss_bytes": 127385600,
+      "peak_footprint_bytes": 97534744
+    },
+    {
+      "label": "voice-reader-long",
+      "wall": 0.37,
+      "max_rss_bytes": 178634752,
+      "peak_footprint_bytes": 148849504
+    },
+    {
+      "label": "align-cold-short",
+      "wall": 6.08,
+      "max_rss_bytes": 1996439552,
+      "peak_footprint_bytes": 2852357944
+    },
+    {
+      "label": "align-cold-long",
+      "wall": 3.57,
+      "max_rss_bytes": 2219638784,
+      "peak_footprint_bytes": 2863023952
+    },
+    {
+      "label": "effort-cold-short",
+      "wall": 5.81,
+      "max_rss_bytes": 2071838720,
+      "peak_footprint_bytes": 2334672528
+    },
+    {
+      "label": "effort-stdio-1",
+      "wall": 4.594
+    },
+    {
+      "label": "effort-stdio-2",
+      "wall": 0.0947
+    },
+    {
+      "label": "effort-stdio-3",
+      "wall": 0.067
+    },
+    {
+      "label": "effort-stdio-4",
+      "wall": 0.0706
+    },
+    {
+      "label": "effort-stdio-5",
+      "wall": 0.0645
+    },
+    {
+      "label": "effort-stdio-6",
+      "wall": 0.1946
+    },
+    {
+      "label": "effort-stdio-7",
+      "wall": 0.2277
+    },
+    {
+      "label": "effort-stdio-8",
+      "wall": 0.1074
+    },
+    {
+      "label": "effort-stdio-9",
+      "wall": 0.104
+    },
+    {
+      "label": "buckeye-1810-apple",
+      "wall": 0.37,
+      "max_rss_bytes": 44138496,
+      "peak_footprint_bytes": 26264392
+    },
+    {
+      "label": "buckeye-1810-zencastr",
+      "wall": 0.74,
+      "max_rss_bytes": 484442112,
+      "peak_footprint_bytes": 455672960
+    },
+    {
+      "label": "buckeye-1810-voice-reader",
+      "wall": 0.48,
+      "max_rss_bytes": 137543680,
+      "peak_footprint_bytes": 107725640
+    },
+    {
+      "label": "buckeye-1810-decision",
+      "source_class": "mixed",
+      "output": [
+        [
+          "apple",
+          []
+        ],
+        [
+          "zencastr",
+          []
+        ],
+        [
+          "voice-reader",
+          [
+            [
+              0.0,
+              4.335,
+              0.9665
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "label": "buckeye-1382-apple",
+      "wall": 0.32,
+      "max_rss_bytes": 44269568,
+      "peak_footprint_bytes": 26444616
+    },
+    {
+      "label": "buckeye-1382-zencastr",
+      "wall": 0.81,
+      "max_rss_bytes": 483917824,
+      "peak_footprint_bytes": 455181464
+    },
+    {
+      "label": "buckeye-1382-voice-reader",
+      "wall": 0.55,
+      "max_rss_bytes": 139722752,
+      "peak_footprint_bytes": 109904688
+    },
+    {
+      "label": "buckeye-1382-decision",
+      "source_class": "mixed",
+      "output": [
+        [
+          "apple",
+          []
+        ],
+        [
+          "zencastr",
+          []
+        ],
+        [
+          "voice-reader",
+          []
+        ]
+      ]
+    },
+    {
+      "label": "buckeye-1262-apple",
+      "wall": 0.54,
+      "max_rss_bytes": 45449216,
+      "peak_footprint_bytes": 27657032
+    },
+    {
+      "label": "buckeye-1262-zencastr",
+      "wall": 0.99,
+      "max_rss_bytes": 469499904,
+      "peak_footprint_bytes": 443696256
+    },
+    {
+      "label": "buckeye-1262-voice-reader",
+      "wall": 0.28,
+      "max_rss_bytes": 124272640,
+      "peak_footprint_bytes": 94470984
+    },
+    {
+      "label": "buckeye-1262-decision",
+      "source_class": "mixed",
+      "output": [
+        [
+          "apple",
+          []
+        ],
+        [
+          "zencastr",
+          [
+            [
+              1.12,
+              1.92,
+              0.9983
+            ]
+          ]
+        ],
+        [
+          "voice-reader",
+          [
+            [
+              0.0,
+              3.221,
+              0.6854
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "label": "buckeye-1222-apple",
+      "wall": 0.27,
+      "max_rss_bytes": 44105728,
+      "peak_footprint_bytes": 26215240
+    },
+    {
+      "label": "buckeye-1222-zencastr",
+      "wall": 0.72,
+      "max_rss_bytes": 494501888,
+      "peak_footprint_bytes": 465732760
+    },
+    {
+      "label": "buckeye-1222-voice-reader",
+      "wall": 0.94,
+      "max_rss_bytes": 145522688,
+      "peak_footprint_bytes": 115688240
+    },
+    {
+      "label": "buckeye-1222-decision",
+      "source_class": "laugh",
+      "output": [
+        [
+          "apple",
+          [
+            [
+              5.75,
+              6.75,
+              0.6667667031288147
+            ]
+          ]
+        ],
+        [
+          "zencastr",
+          [
+            [
+              4.96,
+              6.72,
+              0.9996
+            ]
+          ]
+        ],
+        [
+          "voice-reader",
+          [
+            [
+              0.0,
+              7.103,
+              0.9927
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "label": "buckeye-1202-apple",
+      "wall": 0.26,
+      "max_rss_bytes": 51101696,
+      "peak_footprint_bytes": 33276744
+    },
+    {
+      "label": "buckeye-1202-zencastr",
+      "wall": 1.04,
+      "max_rss_bytes": 470401024,
+      "peak_footprint_bytes": 441664664
+    },
+    {
+      "label": "buckeye-1202-voice-reader",
+      "wall": 0.2,
+      "max_rss_bytes": 123682816,
+      "peak_footprint_bytes": 93848344
+    },
+    {
+      "label": "buckeye-1202-decision",
+      "source_class": "speech",
+      "output": [
+        [
+          "apple",
+          []
+        ],
+        [
+          "zencastr",
+          []
+        ],
+        [
+          "voice-reader",
+          []
+        ]
+      ]
+    },
+    {
+      "label": "forced-core-timeout",
+      "wall": 7.59,
+      "max_rss_bytes": 17940480,
+      "peak_footprint_bytes": 13500800,
+      "output": null
+    }
+  ],
+  "cold_vs_prepared": {
+    "hook-46-uncached.stdout": [
+      {
+        "confidence": 0,
+        "deliveryTone": "uncertain",
+        "end": 3.63,
+        "kind": "voice_reading",
+        "phraseEnding": "rise",
+        "recording": 1,
+        "start": 0.63,
+        "syllablesPerSecond": 4.2
+      }
+    ],
+    "hook-46-prepared.stdout": [
+      {
+        "confidence": 0,
+        "deliveryTone": "uncertain",
+        "end": 3.63,
+        "kind": "voice_reading",
+        "phraseEnding": "rise",
+        "recording": 1,
+        "start": 0.63,
+        "syllablesPerSecond": 4.2,
+        "words": [
+          1,
+          6
+        ]
+      },
+      {
+        "confidence": 0.85,
+        "durationRatio": 1.76,
+        "end": 1.42,
+        "focusWord": 2,
+        "focusedText": "think",
+        "kind": "emphasis",
+        "levelDb": 7.75,
+        "recording": 1,
+        "semitones": 6.33,
+        "start": 1.12,
+        "words": [
+          2,
+          2
+        ]
+      }
+    ]
+  }
+}

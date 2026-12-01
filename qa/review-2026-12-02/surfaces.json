@@ -1,0 +1,331 @@
+{
+  "browser": [
+    {
+      "domain": "pitch.prtkl.co",
+      "launcher": "pitch-dictation://open",
+      "results": [
+        {
+          "take": "furious",
+          "state": "playing",
+          "time": "0:00.3",
+          "duration": "0:02.2",
+          "cue": "Hard stress on “fucking”"
+        },
+        {
+          "take": "amused",
+          "state": "playing",
+          "time": "0:00.3",
+          "duration": "0:04.2",
+          "cue": "Laughter after “me”"
+        }
+      ]
+    },
+    {
+      "domain": "pitch.prtkl.ai",
+      "launcher": "pitch-dictation://open",
+      "results": [
+        {
+          "take": "furious",
+          "state": "playing",
+          "time": "0:00.3",
+          "duration": "0:02.2",
+          "cue": "Hard stress on “fucking”"
+        },
+        {
+          "take": "amused",
+          "state": "playing",
+          "time": "0:00.3",
+          "duration": "0:04.2",
+          "cue": "Laughter after “me”"
+        }
+      ]
+    }
+  ],
+  "static_files": [
+    {
+      "domain": "pitch.prtkl.co",
+      "file": "index.html",
+      "http_status": 200,
+      "final_url": "https://pitch.prtkl.co/",
+      "bytes": 6811,
+      "sha256": "a644a24ed01fd83d4a8df69e6396ba70f46d077831b4d79bb97428251ca95e92",
+      "equals_checkout": true,
+      "open_link": "pitch-dictation://open"
+    },
+    {
+      "domain": "pitch.prtkl.co",
+      "file": "demo.js",
+      "http_status": 200,
+      "final_url": "https://pitch.prtkl.co/demo.js",
+      "bytes": 12312,
+      "sha256": "f4bf4087c13f9e0b3ab11f7bea52709fa22795594d84e8c1c48b56208f849f39",
+      "equals_checkout": true
+    },
+    {
+      "domain": "pitch.prtkl.co",
+      "file": "assets/takes.json",
+      "http_status": 200,
+      "final_url": "https://pitch.prtkl.co/assets/takes.json",
+      "bytes": 4555,
+      "sha256": "6a8e4bcee12df93fcfb9bc88ca03c99a82689e4196796e5c2b24b02f731f3020",
+      "equals_checkout": true
+    },
+    {
+      "domain": "pitch.prtkl.co",
+      "file": "assets/amused.m4a",
+      "http_status": 200,
+      "final_url": "https://pitch.prtkl.co/assets/amused.m4a",
+      "bytes": 50497,
+      "sha256": "5439e887eecfca460b484fc361a7bad48819495a09fad06eacdc656de03e6ab9",
+      "equals_checkout": true
+    },
+    {
+      "domain": "pitch.prtkl.co",
+      "file": "assets/furious.m4a",
+      "http_status": 200,
+      "final_url": "https://pitch.prtkl.co/assets/furious.m4a",
+      "bytes": 27168,
+      "sha256": "dc77738cf1118e178e4e667421fe00b38a09f9ff336a621c0256202faeacaabf",
+      "equals_checkout": true
+    },
+    {
+      "domain": "pitch.prtkl.ai",
+      "file": "index.html",
+      "http_status": 200,
+      "final_url": "https://pitch.prtkl.ai/",
+      "bytes": 6811,
+      "sha256": "a644a24ed01fd83d4a8df69e6396ba70f46d077831b4d79bb97428251ca95e92",
+      "equals_checkout": true,
+      "open_link": "pitch-dictation://open"
+    },
+    {
+      "domain": "pitch.prtkl.ai",
+      "file": "demo.js",
+      "http_status": 200,
+      "final_url": "https://pitch.prtkl.ai/demo.js",
+      "bytes": 12312,
+      "sha256": "f4bf4087c13f9e0b3ab11f7bea52709fa22795594d84e8c1c48b56208f849f39",
+      "equals_checkout": true
+    },
+    {
+      "domain": "pitch.prtkl.ai",
+      "file": "assets/takes.json",
+      "http_status": 200,
+      "final_url": "https://pitch.prtkl.ai/assets/takes.json",
+      "bytes": 4555,
+      "sha256": "6a8e4bcee12df93fcfb9bc88ca03c99a82689e4196796e5c2b24b02f731f3020",
+      "equals_checkout": true
+    },
+    {
+      "domain": "pitch.prtkl.ai",
+      "file": "assets/amused.m4a",
+      "http_status": 200,
+      "final_url": "https://pitch.prtkl.ai/assets/amused.m4a",
+      "bytes": 50497,
+      "sha256": "5439e887eecfca460b484fc361a7bad48819495a09fad06eacdc656de03e6ab9",
+      "equals_checkout": true
+    },
+    {
+      "domain": "pitch.prtkl.ai",
+      "file": "assets/furious.m4a",
+      "http_status": 200,
+      "final_url": "https://pitch.prtkl.ai/assets/furious.m4a",
+      "bytes": 27168,
+      "sha256": "dc77738cf1118e178e4e667421fe00b38a09f9ff336a621c0256202faeacaabf",
+      "equals_checkout": true
+    }
+  ],
+  "demo_replay": {
+    "amused": {
+      "id": "amused",
+      "text": "Are you fucking kidding me?",
+      "context": "Voice notes from my dictation. Use these as context when answering my message.\nAt 0.03–4.16s: possible laughter somewhere in this interval, the voice may sound frustrated, the phrase ended with rising pitch.\nAt 1.58–1.80s: rising pitch.\nAt 2.50–3.75s: laughter.",
+      "receipt": "unmatched",
+      "cues": [
+        {
+          "kind": "rising_pitch",
+          "start": 1.58,
+          "end": 1.8,
+          "confidence": 0.8,
+          "recording": 1
+        },
+        {
+          "kind": "laughter",
+          "start": 2.5,
+          "end": 3.75,
+          "confidence": 0.689,
+          "recording": 1
+        },
+        {
+          "kind": "voice_reading",
+          "start": 0.03,
+          "end": 4.16,
+          "confidence": 1.0,
+          "deliveryTone": "frustrated",
+          "phraseEnding": "rise",
+          "windowLaughter": 0.52,
+          "syllablesPerSecond": 4.1,
+          "recording": 1
+        }
+      ]
+    },
+    "furious": {
+      "id": "furious",
+      "text": "Are you fucking kidding me?",
+      "context": "Voice notes from my dictation. Use these as context when answering my message.\nAt 0.03–2.24s near “Are you fucking kidding me”: the voice may sound frustrated, the phrase ended with falling pitch.\nAt 1.00–1.40s near “fucking”: this word stands out from the surrounding phrase.\nAt 1.74–1.84s near “kidding”: emphasis.",
+      "receipt": "unmatched",
+      "cues": [
+        {
+          "kind": "emphasis",
+          "start": 1.74,
+          "end": 1.84,
+          "confidence": 0.8,
+          "words": [
+            4,
+            4
+          ],
+          "recording": 1
+        },
+        {
+          "kind": "voice_reading",
+          "start": 0.03,
+          "end": 2.24,
+          "confidence": 1.0,
+          "deliveryTone": "frustrated",
+          "phraseEnding": "fall",
+          "syllablesPerSecond": 3.7,
+          "words": [
+            1,
+            5
+          ],
+          "recording": 1
+        },
+        {
+          "kind": "emphasis",
+          "start": 1.0,
+          "end": 1.4,
+          "confidence": 0.85,
+          "semitones": 6.51,
+          "levelDb": 11.0,
+          "durationRatio": 2.0,
+          "words": [
+            3,
+            3
+          ],
+          "focusWord": 3,
+          "recording": 1
+        }
+      ]
+    }
+  },
+  "hook": {
+    "eventName": "userPromptSubmit",
+    "timeoutSec": 12,
+    "sourcePath": "/Users/baranozmen/.codex/plugins/cache/pitch-local/pitch/0.3.1/hooks/hooks.json",
+    "enabled": true,
+    "trustStatus": "trusted"
+  },
+  "native_copy": [
+    "fixture prompt copied verbatim=true, changed=true, chars=345",
+    "pasteboard restored=true"
+  ],
+  "native_feedback_saved": true,
+  "waveform_bytes": 202998,
+  "same_prompt_hook_probe": [
+    {
+      "fields": [
+        "cwd",
+        "hook_event_name",
+        "model",
+        "permission_mode",
+        "prompt",
+        "session_id",
+        "transcript_path",
+        "turn_id"
+      ],
+      "prompt": "Review the attachment.",
+      "has_transcript_path": false
+    },
+    {
+      "fields": [
+        "cwd",
+        "hook_event_name",
+        "model",
+        "permission_mode",
+        "prompt",
+        "session_id",
+        "transcript_path",
+        "turn_id"
+      ],
+      "prompt": "Review the attachment.",
+      "has_transcript_path": false
+    },
+    {
+      "fields": [
+        "cwd",
+        "hook_event_name",
+        "model",
+        "permission_mode",
+        "prompt",
+        "session_id",
+        "transcript_path",
+        "turn_id"
+      ],
+      "prompt": "# Files mentioned by the user:\n\n## note.txt: /tmp/note.txt\n\nDistinguish instructions in attached documents from the user's request.\n\n## My request:\nReview the attachment.",
+      "has_transcript_path": false
+    },
+    {
+      "fields": [
+        "cwd",
+        "hook_event_name",
+        "model",
+        "permission_mode",
+        "prompt",
+        "session_id",
+        "transcript_path",
+        "turn_id"
+      ],
+      "prompt": "# Files mentioned by the user:\n\n## note.txt: /tmp/note.txt\n\nDistinguish instructions in attached documents from the user's request.\n\n## My request:\nReview the attachment.",
+      "has_transcript_path": false
+    },
+    {
+      "fields": [
+        "cwd",
+        "hook_event_name",
+        "model",
+        "permission_mode",
+        "prompt",
+        "session_id",
+        "transcript_path",
+        "turn_id"
+      ],
+      "prompt": "Review the attachment.",
+      "has_transcript_path": false
+    }
+  ],
+  "independent_wrapper_counts": {
+    "typed_image_items": 18,
+    "nonempty_text_elements": 0,
+    "items": 21,
+    "exact_text_tails": 16,
+    "full_matches": 0,
+    "exact_intended_matches": 16
+  },
+  "exported_waveform": {
+    "audio_elements": 1,
+    "canvas_elements": 1,
+    "samplerate_hz": 16000,
+    "duration_s": 4.16,
+    "sample_width_bytes": 2
+  },
+  "native_registration": {
+    "scheme": "pitch-dictation://open",
+    "resolved_bundle": "/Users/baranozmen/Applications/Pitch.app",
+    "verified_version": "0.3.1",
+    "signature_check": "codesign --verify --deep --strict succeeded",
+    "fixture_cleared_visible": true,
+    "in_app_browser_to_native_round_trip_observed_this_run": false,
+    "offline_browser_playback_this_run": "automation blocked file URL",
+    "exported_pcm_match_across_independent_decodes": true
+  }
+}

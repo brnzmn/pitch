@@ -1,0 +1,2328 @@
+{
+  "window_utc": [
+    "2026-11-27T05:27:01Z",
+    "2026-12-01T23:41:57Z"
+  ],
+  "target_capture_rows": 104,
+  "excluded_unformatted": 1,
+  "capture_categories": {
+    "verbatim miss": 1,
+    "claimed": 36,
+    "attachment wrapper": 28,
+    "no credible original send evidence": 17,
+    "edited or composed": 16,
+    "unconfirmed retake": 2,
+    "serialization or structured reply": 3
+  },
+  "known_exact_sends": 30,
+  "claimed_sends": [
+    {
+      "send": "24d821698732",
+      "captures": [
+        "d6e2b5b19672"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2192,
+      "guide_chars": 2004,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0.609,
+          "end": 30.92,
+          "focusWord": 57,
+          "kind": "emphasis",
+          "recording": 1,
+          "start": 30.48,
+          "words": [
+            57,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "send": "24a12bcbc9d6",
+      "captures": [
+        "31d18402f720"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 1927,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 18.54,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 12.49
+        }
+      ]
+    },
+    {
+      "send": "eadf1535416c",
+      "captures": [
+        "088f3333a475",
+        "e73471af4727"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2154,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0.8,
+          "end": 2.22,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 2
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 10.51,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 5.49
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 4.05,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 2,
+          "start": 0.05
+        }
+      ]
+    },
+    {
+      "send": "f3f0efbb2b28",
+      "captures": [
+        "a449d195feec"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 3973,
+      "guide_chars": 2256,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": false,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 5.15,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 0.05
+        },
+        {
+          "confidence": 0.8,
+          "end": 1.5,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 1.28,
+          "words": [
+            2,
+            2
+          ]
+        },
+        {
+          "confidence": 0.8,
+          "end": 2.7,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 2.48,
+          "words": [
+            3,
+            3
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 3.74,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 3.5
+        },
+        {
+          "confidence": 0.7,
+          "end": 6.3,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 6.2,
+          "words": [
+            10,
+            10
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 6.66,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 6.46,
+          "words": [
+            12,
+            12
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 7.64,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 7.46,
+          "words": [
+            17,
+            17
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 9.2,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 9.08
+        },
+        {
+          "confidence": 0.68,
+          "end": 16.18,
+          "focusWord": 30,
+          "kind": "emphasis",
+          "recording": 1,
+          "start": 15.8,
+          "words": [
+            30,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "send": "d7492ec78a07",
+      "captures": [
+        "a7bdb89144f1",
+        "b9eed35f71e6"
+      ],
+      "has_receipt": true,
+      "notes": false,
+      "actual_developer_match": false,
+      "payload_chars": 0,
+      "guide_chars": 0,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": []
+    },
+    {
+      "send": "e5043e329b1b",
+      "captures": [
+        "e336fb6c8f7d",
+        "d14c370f092f"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 3626,
+      "guide_chars": 2023,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": false,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 6.69,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 0.05
+        },
+        {
+          "confidence": 0.7,
+          "end": 1.12,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 0.92,
+          "words": [
+            3,
+            3
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 3.92,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 3.76
+        },
+        {
+          "confidence": 0.85,
+          "end": 8.14,
+          "kind": "pause",
+          "recording": 1,
+          "start": 6.6
+        },
+        {
+          "confidence": 0.85,
+          "end": 10.72,
+          "kind": "pause",
+          "recording": 1,
+          "start": 9.46
+        },
+        {
+          "confidence": 0.85,
+          "end": 14.88,
+          "kind": "pause",
+          "recording": 1,
+          "start": 11.12
+        },
+        {
+          "confidence": 0.85,
+          "end": 19.86,
+          "kind": "pause",
+          "recording": 1,
+          "start": 18.16
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 21.19,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 19.81
+        },
+        {
+          "confidence": 0.85,
+          "end": 22.66,
+          "kind": "pause",
+          "recording": 1,
+          "start": 20.92
+        },
+        {
+          "confidence": 0.8,
+          "end": 26.38,
+          "kind": "emphasis",
+          "recording": 1,
+          "start": 26.28,
+          "words": [
+            39,
+            39
+          ]
+        },
+        {
+          "confidence": 0.85,
+          "end": 3.14,
+          "kind": "pause",
+          "recording": 2,
+          "start": 1.38
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 5.28,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 2,
+          "start": 3.09,
+          "words": [
+            53,
+            56
+          ]
+        },
+        {
+          "confidence": 0.8,
+          "end": 3.42,
+          "kind": "rising_pitch",
+          "recording": 2,
+          "start": 3.2,
+          "words": [
+            53,
+            53
+          ]
+        }
+      ]
+    },
+    {
+      "send": "9e284fe88f0f",
+      "captures": [
+        "3800f54e6cf8"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2071,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": false,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 1.41,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 0.03
+        },
+        {
+          "confidence": 0.85,
+          "end": 2.24,
+          "kind": "pause",
+          "recording": 1,
+          "start": 1.32
+        },
+        {
+          "confidence": 0.85,
+          "end": 4.66,
+          "kind": "pause",
+          "recording": 1,
+          "start": 3.92
+        }
+      ]
+    },
+    {
+      "send": "bbd53e6482c1",
+      "captures": [
+        "28c2b5e35e8a"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2515,
+      "guide_chars": 2023,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": false,
+      "cues": [
+        {
+          "confidence": 0.7,
+          "end": 1.74,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 1.58,
+          "words": [
+            4,
+            4
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 5.22,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 5.06,
+          "words": [
+            17,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "send": "b7f1f89bda98",
+      "captures": [
+        "f1e9285a6443"
+      ],
+      "has_receipt": true,
+      "notes": false,
+      "actual_developer_match": false,
+      "payload_chars": 0,
+      "guide_chars": 0,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": false,
+      "cues": []
+    },
+    {
+      "send": "d7a856f01441",
+      "captures": [
+        "eb1147e2c328"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2004,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0.8,
+          "end": 1.68,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 1.46
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 9.94,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 7.93
+        }
+      ]
+    },
+    {
+      "send": "f2f0a4db1ec5",
+      "captures": [
+        "6b4557edf350"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 3691,
+      "guide_chars": 2023,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0.8,
+          "end": 1.5,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 1.28,
+          "words": [
+            4,
+            4
+          ]
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 10.43,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 8.21
+        },
+        {
+          "confidence": 0.85,
+          "end": 13.08,
+          "kind": "pause",
+          "recording": 1,
+          "start": 10.32
+        },
+        {
+          "confidence": 0.85,
+          "end": 18.16,
+          "kind": "pause",
+          "recording": 1,
+          "start": 16.78
+        },
+        {
+          "confidence": 0.8,
+          "end": 21.1,
+          "kind": "emphasis",
+          "recording": 1,
+          "start": 20.88
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 30.17,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 23.87,
+          "words": [
+            41,
+            49
+          ]
+        },
+        {
+          "confidence": 0.85,
+          "end": 26.68,
+          "kind": "pause",
+          "recording": 1,
+          "start": 25.94
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 32.39,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 30.39
+        },
+        {
+          "confidence": 0.85,
+          "end": 33.66,
+          "kind": "pause",
+          "recording": 1,
+          "start": 32.12
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 37.62,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 33.61,
+          "words": [
+            54,
+            60
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 34.0,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 33.76
+        },
+        {
+          "confidence": 0.7,
+          "end": 34.34,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 34.06,
+          "words": [
+            55,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "send": "471746ca3b38",
+      "captures": [
+        "13f1ae013746",
+        "b31f5f9ae695",
+        "6b51b26eeb6f"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 3249,
+      "guide_chars": 2023,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0.7,
+          "end": 1.62,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 1.04,
+          "words": [
+            3,
+            3
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 2.32,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 1.92,
+          "words": [
+            5,
+            5
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 3.42,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 2.92,
+          "words": [
+            8,
+            8
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 3.94,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 3.52,
+          "words": [
+            9,
+            9
+          ]
+        },
+        {
+          "confidence": 0.8,
+          "end": 7.48,
+          "kind": "emphasis",
+          "recording": 1,
+          "start": 7.32,
+          "words": [
+            17,
+            17
+          ]
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 16.81,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 12.89
+        }
+      ]
+    },
+    {
+      "send": "52599455e046",
+      "captures": [
+        "19ee73cd62f6"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2337,
+      "guide_chars": 2004,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": false,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 5.07,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 0.11
+        },
+        {
+          "confidence": 0.806,
+          "end": 1.82,
+          "focusWord": 4,
+          "kind": "emphasis",
+          "recording": 1,
+          "start": 1.52,
+          "words": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "send": "57fd1c9c034b",
+      "captures": [
+        "05d894769dbc"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 1925,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 2.78,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 0.05
+        }
+      ]
+    },
+    {
+      "send": "830988bdcf86",
+      "captures": [
+        "847e3b3fe8cd"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 3992,
+      "guide_chars": 2023,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 4.11,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 0.09
+        },
+        {
+          "confidence": 0.7,
+          "end": 0.86,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 0.68,
+          "words": [
+            3,
+            3
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 1.38,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 1.22,
+          "words": [
+            6,
+            6
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 2.4,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 2.26
+        },
+        {
+          "confidence": 0.7,
+          "end": 3.2,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 3.04,
+          "words": [
+            13,
+            13
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 3.8,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 3.62,
+          "words": [
+            16,
+            16
+          ]
+        },
+        {
+          "confidence": 0.85,
+          "end": 5.56,
+          "kind": "pause",
+          "recording": 1,
+          "start": 3.9
+        },
+        {
+          "confidence": 0.97,
+          "deliveryTone": "frustrated",
+          "end": 8.49,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 5.51
+        },
+        {
+          "confidence": 0.85,
+          "end": 9.1,
+          "kind": "pause",
+          "recording": 1,
+          "start": 7.62
+        },
+        {
+          "confidence": 0.8,
+          "end": 9.54,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 9.26,
+          "words": [
+            25,
+            25
+          ]
+        },
+        {
+          "confidence": 0.8,
+          "end": 9.7,
+          "kind": "emphasis",
+          "recording": 1,
+          "start": 9.36,
+          "words": [
+            25,
+            25
+          ]
+        },
+        {
+          "confidence": 0.8,
+          "end": 11.94,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 11.72,
+          "words": [
+            32,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "send": "a4ece4fd0777",
+      "captures": [
+        "e0b8093af013"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 3591,
+      "guide_chars": 2256,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": false,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 9.85,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 4.77
+        },
+        {
+          "confidence": 0.708,
+          "end": 6.2,
+          "focusWord": 8,
+          "kind": "emphasis",
+          "recording": 1,
+          "start": 5.84,
+          "words": [
+            8,
+            8
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 6.2,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 5.84,
+          "words": [
+            8,
+            8
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 7.16,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 6.88,
+          "words": [
+            11,
+            11
+          ]
+        },
+        {
+          "confidence": 0.85,
+          "end": 11.4,
+          "kind": "pause",
+          "recording": 1,
+          "start": 9.28
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 12.63,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 11.33,
+          "words": [
+            16,
+            18
+          ]
+        },
+        {
+          "confidence": 0.85,
+          "end": 13.42,
+          "kind": "pause",
+          "recording": 1,
+          "start": 12.38
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 14.54,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 13.37,
+          "words": [
+            19,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "send": "dfec02789e08",
+      "captures": [
+        "ce6fdcff3b36"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 1939,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 2.06,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 0.11,
+          "words": [
+            1,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "send": "18da03f0e5ee",
+      "captures": [
+        "887a1814c13a"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2177,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 14.67,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 12.27
+        },
+        {
+          "confidence": 0.85,
+          "end": 15.96,
+          "kind": "pause",
+          "recording": 1,
+          "start": 14.36
+        },
+        {
+          "confidence": 0.86,
+          "deliveryTone": "frustrated",
+          "end": 18.62,
+          "kind": "voice_reading",
+          "phraseEnding": "level",
+          "recording": 1,
+          "start": 15.51,
+          "words": [
+            41,
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "send": "877e6878f265",
+      "captures": [
+        "eb0bbccce350"
+      ],
+      "has_receipt": true,
+      "notes": false,
+      "actual_developer_match": false,
+      "payload_chars": 0,
+      "guide_chars": 0,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": []
+    },
+    {
+      "send": "fcff18259182",
+      "captures": [
+        "d8a29ea40156"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2018,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 11.25,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 4.27
+        },
+        {
+          "confidence": 0.8,
+          "end": 4.62,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 4.4,
+          "words": [
+            7,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "send": "a6d5eaa7a6cb",
+      "captures": [
+        "48711d7d1169",
+        "dfd69268ea65"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2070,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 1.11,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 2,
+          "start": 0.03
+        },
+        {
+          "confidence": 0.85,
+          "end": 2.6,
+          "kind": "pause",
+          "recording": 2,
+          "start": 1.02
+        },
+        {
+          "confidence": 0.85,
+          "end": 5.22,
+          "kind": "pause",
+          "recording": 2,
+          "start": 3.74
+        }
+      ]
+    },
+    {
+      "send": "c17d236df092",
+      "captures": [
+        "00202594d0a2"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2346,
+      "guide_chars": 2004,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 17.09,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 12.89
+        },
+        {
+          "confidence": 0.794,
+          "end": 19.18,
+          "focusWord": 51,
+          "kind": "emphasis",
+          "recording": 1,
+          "start": 18.94,
+          "words": [
+            51,
+            51
+          ]
+        }
+      ]
+    },
+    {
+      "send": "4d424bb29559",
+      "captures": [
+        "3aa6342dd81f"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 1852,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0.8,
+          "end": 5.34,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 5.06
+        }
+      ]
+    },
+    {
+      "send": "93807afb6e96",
+      "captures": [
+        "6c2ecca17712"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 1926,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 10.37,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 4.63
+        }
+      ]
+    },
+    {
+      "send": "d702b1522a22",
+      "captures": [
+        "1d06f786d022"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 1925,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 4.22,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 1,
+          "start": 0.03
+        }
+      ]
+    },
+    {
+      "send": "42ddc039bc66",
+      "captures": [
+        "685d9136c184",
+        "4cb59239e2b8"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2193,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0.8,
+          "end": 7.32,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 7.1,
+          "words": [
+            11,
+            11
+          ]
+        },
+        {
+          "confidence": 0.78,
+          "deliveryTone": "frustrated",
+          "end": 10.83,
+          "kind": "voice_reading",
+          "phraseEnding": "level",
+          "recording": 1,
+          "start": 7.57,
+          "words": [
+            12,
+            21
+          ]
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 1.05,
+          "kind": "voice_reading",
+          "phraseEnding": "fall",
+          "recording": 2,
+          "start": 0.05
+        }
+      ]
+    },
+    {
+      "send": "60c8a7a653c3",
+      "captures": [
+        "09617ced487e"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2353,
+      "guide_chars": 2004,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 2.82,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 0.05,
+          "words": [
+            1,
+            7
+          ]
+        },
+        {
+          "confidence": 0.745,
+          "end": 1.66,
+          "focusWord": 3,
+          "kind": "emphasis",
+          "recording": 1,
+          "start": 1.32,
+          "words": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "send": "e9453720b354",
+      "captures": [
+        "39d084ddd1d7"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 3526,
+      "guide_chars": 2023,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0.7,
+          "end": 10.18,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 9.88
+        },
+        {
+          "confidence": 0.7,
+          "end": 12.18,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 12.04,
+          "words": [
+            26,
+            26
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 12.66,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 12.28,
+          "words": [
+            27,
+            27
+          ]
+        },
+        {
+          "confidence": 0.7,
+          "end": 15.58,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 15.4
+        },
+        {
+          "confidence": 0.7,
+          "end": 17.5,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 17.34
+        },
+        {
+          "confidence": 0.7,
+          "end": 18.1,
+          "kind": "measured_delivery",
+          "recording": 1,
+          "start": 17.92
+        },
+        {
+          "confidence": 0.849,
+          "end": 20.68,
+          "kind": "shout",
+          "recording": 1,
+          "start": 18.1
+        }
+      ]
+    },
+    {
+      "send": "f0e8bb756a61",
+      "captures": [
+        "46ae7276ff63"
+      ],
+      "has_receipt": true,
+      "notes": true,
+      "actual_developer_match": true,
+      "payload_chars": 2454,
+      "guide_chars": 1771,
+      "model": "gpt-6.2-astra",
+      "replied": true,
+      "final_before_next_user_item": true,
+      "cues": [
+        {
+          "confidence": 0.85,
+          "end": 9.66,
+          "kind": "pause",
+          "recording": 1,
+          "start": 8.34
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 11.01,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 9.43,
+          "words": [
+            18,
+            21
+          ]
+        },
+        {
+          "confidence": 0.85,
+          "end": 11.52,
+          "kind": "pause",
+          "recording": 1,
+          "start": 10.66
+        },
+        {
+          "confidence": 0.8,
+          "end": 13.98,
+          "kind": "rising_pitch",
+          "recording": 1,
+          "start": 13.76,
+          "words": [
+            34,
+            34
+          ]
+        },
+        {
+          "confidence": 0.85,
+          "end": 19.32,
+          "kind": "pause",
+          "recording": 1,
+          "start": 18.5
+        },
+        {
+          "confidence": 0,
+          "deliveryTone": "uncertain",
+          "end": 20.65,
+          "kind": "voice_reading",
+          "phraseEnding": "rise",
+          "recording": 1,
+          "start": 19.25,
+          "words": [
+            41,
+            44
+          ]
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "capture": "008c842421d8",
+      "category": "verbatim miss",
+      "send": "5c9c405f5071",
+      "duration_s": 27.88
+    },
+    {
+      "capture": "d6e2b5b19672",
+      "category": "claimed",
+      "send": "24d821698732",
+      "duration_s": 32.36
+    },
+    {
+      "capture": "efab0340b696",
+      "category": "attachment wrapper",
+      "send": "abdd90b6bccd",
+      "duration_s": 9.36
+    },
+    {
+      "capture": "31d18402f720",
+      "category": "claimed",
+      "send": "24a12bcbc9d6",
+      "duration_s": 18.56
+    },
+    {
+      "capture": "aae4f56d73c1",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 6.4
+    },
+    {
+      "capture": "39c285f6dec4",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 17.24
+    },
+    {
+      "capture": "e3c1127ac8fb",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 28.88
+    },
+    {
+      "capture": "bf3713984215",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 36.36
+    },
+    {
+      "capture": "e4011edbdc58",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 6.04
+    },
+    {
+      "capture": "439fa5590817",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 11.92
+    },
+    {
+      "capture": "9a6fec167965",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 16.36
+    },
+    {
+      "capture": "5f5ab752849f",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 7.48
+    },
+    {
+      "capture": "b14ffce8af34",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 3.28
+    },
+    {
+      "capture": "c46436f8c81a",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 1.84
+    },
+    {
+      "capture": "88f5668609bb",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 4.52
+    },
+    {
+      "capture": "687cedd7d6ed",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 8.08
+    },
+    {
+      "capture": "8f76e9729c36",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 9.36
+    },
+    {
+      "capture": "5826de20e8d3",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 3.4
+    },
+    {
+      "capture": "7d14029efced",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 3.12
+    },
+    {
+      "capture": "088f3333a475",
+      "category": "claimed",
+      "send": "eadf1535416c",
+      "duration_s": 10.52
+    },
+    {
+      "capture": "e73471af4727",
+      "category": "claimed",
+      "send": "eadf1535416c",
+      "duration_s": 4.08
+    },
+    {
+      "capture": "a097bbe99ded",
+      "category": "edited or composed",
+      "send": "2e22ffcbc022",
+      "duration_s": 75.92
+    },
+    {
+      "capture": "2faddfef1948",
+      "category": "edited or composed",
+      "send": "2e22ffcbc022",
+      "duration_s": 23.0
+    },
+    {
+      "capture": "95673f52fda1",
+      "category": "attachment wrapper",
+      "send": "6dad90db6615",
+      "duration_s": 36.96
+    },
+    {
+      "capture": "2d82caa15f8e",
+      "category": "attachment wrapper",
+      "send": "6dad90db6615",
+      "duration_s": 6.48
+    },
+    {
+      "capture": "b772fac390af",
+      "category": "attachment wrapper",
+      "send": "6dad90db6615",
+      "duration_s": 2.56
+    },
+    {
+      "capture": "a449d195feec",
+      "category": "claimed",
+      "send": "f3f0efbb2b28",
+      "duration_s": 22.64
+    },
+    {
+      "capture": "a7bdb89144f1",
+      "category": "claimed",
+      "send": "d7492ec78a07",
+      "duration_s": 6.08
+    },
+    {
+      "capture": "b9eed35f71e6",
+      "category": "claimed",
+      "send": "d7492ec78a07",
+      "duration_s": 1.36
+    },
+    {
+      "capture": "e336fb6c8f7d",
+      "category": "claimed",
+      "send": "e5043e329b1b",
+      "duration_s": 32.04
+    },
+    {
+      "capture": "d14c370f092f",
+      "category": "claimed",
+      "send": "e5043e329b1b",
+      "duration_s": 5.28
+    },
+    {
+      "capture": "3800f54e6cf8",
+      "category": "claimed",
+      "send": "9e284fe88f0f",
+      "duration_s": 8.64
+    },
+    {
+      "capture": "28c2b5e35e8a",
+      "category": "claimed",
+      "send": "bbd53e6482c1",
+      "duration_s": 7.12
+    },
+    {
+      "capture": "89e158f72fe5",
+      "category": "edited or composed",
+      "send": "a9e0d7120d38",
+      "duration_s": 70.04
+    },
+    {
+      "capture": "9fe5c2069889",
+      "category": "edited or composed",
+      "send": "a9e0d7120d38",
+      "duration_s": 15.0
+    },
+    {
+      "capture": "f1e9285a6443",
+      "category": "claimed",
+      "send": "b7f1f89bda98",
+      "duration_s": 1.32
+    },
+    {
+      "capture": "eb1147e2c328",
+      "category": "claimed",
+      "send": "d7a856f01441",
+      "duration_s": 9.96
+    },
+    {
+      "capture": "6b4557edf350",
+      "category": "claimed",
+      "send": "f2f0a4db1ec5",
+      "duration_s": 37.64
+    },
+    {
+      "capture": "a9b006e2ed17",
+      "category": "unconfirmed retake",
+      "send": "6765deca3aae",
+      "duration_s": 4.84
+    },
+    {
+      "capture": "acff7b6575c4",
+      "category": "edited or composed",
+      "send": "6765deca3aae",
+      "duration_s": 6.84
+    },
+    {
+      "capture": "be4e36ac1f03",
+      "category": "attachment wrapper",
+      "send": "a5ad274ef6fc",
+      "duration_s": 6.84
+    },
+    {
+      "capture": "13f1ae013746",
+      "category": "claimed",
+      "send": "471746ca3b38",
+      "duration_s": 16.84
+    },
+    {
+      "capture": "b31f5f9ae695",
+      "category": "claimed",
+      "send": "471746ca3b38",
+      "duration_s": 1.04
+    },
+    {
+      "capture": "6b51b26eeb6f",
+      "category": "claimed",
+      "send": "471746ca3b38",
+      "duration_s": 2.48
+    },
+    {
+      "capture": "baef7a009be5",
+      "category": "attachment wrapper",
+      "send": "be1a407fb51d",
+      "duration_s": 5.92
+    },
+    {
+      "capture": "19ee73cd62f6",
+      "category": "claimed",
+      "send": "52599455e046",
+      "duration_s": 5.48
+    },
+    {
+      "capture": "0df6569c2483",
+      "category": "edited or composed",
+      "send": "87decf67125a",
+      "duration_s": 4.72
+    },
+    {
+      "capture": "05d894769dbc",
+      "category": "claimed",
+      "send": "57fd1c9c034b",
+      "duration_s": 2.8
+    },
+    {
+      "capture": "847e3b3fe8cd",
+      "category": "claimed",
+      "send": "830988bdcf86",
+      "duration_s": 15.32
+    },
+    {
+      "capture": "e0b8093af013",
+      "category": "claimed",
+      "send": "a4ece4fd0777",
+      "duration_s": 14.56
+    },
+    {
+      "capture": "ce6fdcff3b36",
+      "category": "claimed",
+      "send": "dfec02789e08",
+      "duration_s": 2.08
+    },
+    {
+      "capture": "dd5b6b92fdd6",
+      "category": "attachment wrapper",
+      "send": "df3adf1b3623",
+      "duration_s": 10.48
+    },
+    {
+      "capture": "16929e4d1972",
+      "category": "attachment wrapper",
+      "send": "b9f277fa71aa",
+      "duration_s": 45.64
+    },
+    {
+      "capture": "887a1814c13a",
+      "category": "claimed",
+      "send": "18da03f0e5ee",
+      "duration_s": 18.64
+    },
+    {
+      "capture": "458f469baeb9",
+      "category": "serialization or structured reply",
+      "send": "e0f68771e45f",
+      "duration_s": 61.84
+    },
+    {
+      "capture": "36c859eb0a40",
+      "category": "edited or composed",
+      "send": "14463991edeb",
+      "duration_s": 2.6
+    },
+    {
+      "capture": "eb0bbccce350",
+      "category": "claimed",
+      "send": "877e6878f265",
+      "duration_s": 3.84
+    },
+    {
+      "capture": "d8a29ea40156",
+      "category": "claimed",
+      "send": "fcff18259182",
+      "duration_s": 11.28
+    },
+    {
+      "capture": "f133d109aaf7",
+      "category": "attachment wrapper",
+      "send": "e68e7f7a656c",
+      "duration_s": 2.68
+    },
+    {
+      "capture": "28bf6913194a",
+      "category": "attachment wrapper",
+      "send": "f99f197af2e8",
+      "duration_s": 33.4
+    },
+    {
+      "capture": "48711d7d1169",
+      "category": "claimed",
+      "send": "a6d5eaa7a6cb",
+      "duration_s": 5.68
+    },
+    {
+      "capture": "dfd69268ea65",
+      "category": "claimed",
+      "send": "a6d5eaa7a6cb",
+      "duration_s": 10.0
+    },
+    {
+      "capture": "bcb9695884d9",
+      "category": "attachment wrapper",
+      "send": "407cb61451dc",
+      "duration_s": 7.44
+    },
+    {
+      "capture": "a6fb8158bccb",
+      "category": "attachment wrapper",
+      "send": "f74fc97e8c4b",
+      "duration_s": 4.4
+    },
+    {
+      "capture": "4c08f82ba4b6",
+      "category": "attachment wrapper",
+      "send": "4282fedfc791",
+      "duration_s": 13.48
+    },
+    {
+      "capture": "5c57b0f1b4b4",
+      "category": "attachment wrapper",
+      "send": "f2028d36bbbc",
+      "duration_s": 4.4
+    },
+    {
+      "capture": "c4c3b7273f7b",
+      "category": "attachment wrapper",
+      "send": "6e2a0993abab",
+      "duration_s": 5.88
+    },
+    {
+      "capture": "296849cdb2b3",
+      "category": "edited or composed",
+      "send": "f77c063e7b26",
+      "duration_s": 7.72
+    },
+    {
+      "capture": "44af4a7b1a62",
+      "category": "edited or composed",
+      "send": "d6f87989c48d",
+      "duration_s": 24.08
+    },
+    {
+      "capture": "09f6fea11ce6",
+      "category": "attachment wrapper",
+      "send": "3c200be751fe",
+      "duration_s": 8.32
+    },
+    {
+      "capture": "37761e6659fd",
+      "category": "serialization or structured reply",
+      "send": "16ab67648ba9",
+      "duration_s": 107.12
+    },
+    {
+      "capture": "6eedcbfe6aa3",
+      "category": "serialization or structured reply",
+      "send": "c6bc6b3f27fb",
+      "duration_s": 18.48
+    },
+    {
+      "capture": "00202594d0a2",
+      "category": "claimed",
+      "send": "c17d236df092",
+      "duration_s": 20.2
+    },
+    {
+      "capture": "5dc43e2748a7",
+      "category": "attachment wrapper",
+      "send": "b33c6e22dfcd",
+      "duration_s": 29.0
+    },
+    {
+      "capture": "3aa6342dd81f",
+      "category": "claimed",
+      "send": "4d424bb29559",
+      "duration_s": 33.8
+    },
+    {
+      "capture": "b5e71c9ade8e",
+      "category": "edited or composed",
+      "send": "77ec034bd5b6",
+      "duration_s": 18.72
+    },
+    {
+      "capture": "2108b75b1ad7",
+      "category": "edited or composed",
+      "send": "77ec034bd5b6",
+      "duration_s": 26.24
+    },
+    {
+      "capture": "e6c6622a9a2d",
+      "category": "edited or composed",
+      "send": "42a4f6cdebcf",
+      "duration_s": 5.08
+    },
+    {
+      "capture": "6c2ecca17712",
+      "category": "claimed",
+      "send": "93807afb6e96",
+      "duration_s": 10.4
+    },
+    {
+      "capture": "4d55522891bb",
+      "category": "attachment wrapper",
+      "send": "64180266e4a4",
+      "duration_s": 18.2
+    },
+    {
+      "capture": "93cafbcd50d2",
+      "category": "attachment wrapper",
+      "send": "ce1cf777e96a",
+      "duration_s": 70.96
+    },
+    {
+      "capture": "930c20deb67d",
+      "category": "edited or composed",
+      "send": "b1fc78369b0a",
+      "duration_s": 13.68
+    },
+    {
+      "capture": "52c1e1415d4c",
+      "category": "edited or composed",
+      "send": "b1fc78369b0a",
+      "duration_s": 12.56
+    },
+    {
+      "capture": "1d06f786d022",
+      "category": "claimed",
+      "send": "d702b1522a22",
+      "duration_s": 4.24
+    },
+    {
+      "capture": "685d9136c184",
+      "category": "claimed",
+      "send": "42ddc039bc66",
+      "duration_s": 10.84
+    },
+    {
+      "capture": "4cb59239e2b8",
+      "category": "claimed",
+      "send": "42ddc039bc66",
+      "duration_s": 1.08
+    },
+    {
+      "capture": "e99df6e53afe",
+      "category": "attachment wrapper",
+      "send": "8958ec53d809",
+      "duration_s": 22.92
+    },
+    {
+      "capture": "fff8c3c8f96b",
+      "category": "attachment wrapper",
+      "send": "197866b67764",
+      "duration_s": 2.2
+    },
+    {
+      "capture": "ec33da66730f",
+      "category": "attachment wrapper",
+      "send": "d2e490c47ff1",
+      "duration_s": 10.2
+    },
+    {
+      "capture": "290d587d6fca",
+      "category": "attachment wrapper",
+      "send": "d2e490c47ff1",
+      "duration_s": 19.84
+    },
+    {
+      "capture": "3770ed07ae40",
+      "category": "attachment wrapper",
+      "send": "d2e490c47ff1",
+      "duration_s": 45.96
+    },
+    {
+      "capture": "e52f08c002dd",
+      "category": "edited or composed",
+      "send": "ae084435ddff",
+      "duration_s": 15.16
+    },
+    {
+      "capture": "42d4c566bb3c",
+      "category": "unconfirmed retake",
+      "send": "60c8a7a653c3",
+      "duration_s": 2.0
+    },
+    {
+      "capture": "09617ced487e",
+      "category": "claimed",
+      "send": "60c8a7a653c3",
+      "duration_s": 2.84
+    },
+    {
+      "capture": "39d084ddd1d7",
+      "category": "claimed",
+      "send": "e9453720b354",
+      "duration_s": 20.76
+    },
+    {
+      "capture": "487103605d1d",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 27.72
+    },
+    {
+      "capture": "46ae7276ff63",
+      "category": "claimed",
+      "send": "f0e8bb756a61",
+      "duration_s": 20.68
+    },
+    {
+      "capture": "e61784f1d60a",
+      "category": "attachment wrapper",
+      "send": "2581118f7eac",
+      "duration_s": 10.48
+    },
+    {
+      "capture": "2c7f0adea235",
+      "category": "attachment wrapper",
+      "send": "2581118f7eac",
+      "duration_s": 9.64
+    },
+    {
+      "capture": "effb193a04cd",
+      "category": "attachment wrapper",
+      "send": "2581118f7eac",
+      "duration_s": 122.24
+    },
+    {
+      "capture": "220822cff1a8",
+      "category": "attachment wrapper",
+      "send": "2581118f7eac",
+      "duration_s": 10.04
+    },
+    {
+      "capture": "99dfcc8c2b1c",
+      "category": "no credible original send evidence",
+      "send": null,
+      "duration_s": 4.16
+    },
+    {
+      "capture": "86dd227d5a67",
+      "category": "edited or composed",
+      "send": "fe9533eec504",
+      "duration_s": 4.6
+    }
+  ],
+  "wrapper_replay": [
+    {
+      "send": "abdd90b6bccd",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "6dad90db6615",
+      "recording_count": 3,
+      "full_matched": false,
+      "body_matched_correct_recordings": false,
+      "body_equal": false
+    },
+    {
+      "send": "a5ad274ef6fc",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "be1a407fb51d",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "df3adf1b3623",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "b9f277fa71aa",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "e68e7f7a656c",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "f99f197af2e8",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": false,
+      "body_equal": false
+    },
+    {
+      "send": "407cb61451dc",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "f74fc97e8c4b",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "4282fedfc791",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "f2028d36bbbc",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "6e2a0993abab",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "3c200be751fe",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "b33c6e22dfcd",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "64180266e4a4",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "ce1cf777e96a",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": false,
+      "body_equal": false
+    },
+    {
+      "send": "8958ec53d809",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "197866b67764",
+      "recording_count": 1,
+      "full_matched": false,
+      "body_matched_correct_recordings": true,
+      "body_equal": true
+    },
+    {
+      "send": "d2e490c47ff1",
+      "recording_count": 3,
+      "full_matched": false,
+      "body_matched_correct_recordings": false,
+      "body_equal": false
+    },
+    {
+      "send": "2581118f7eac",
+      "recording_count": 4,
+      "full_matched": false,
+      "body_matched_correct_recordings": false,
+      "body_equal": false
+    }
+  ],
+  "cue_counts": {
+    "emphasis": 10,
+    "voice_reading": 34,
+    "rising_pitch": 12,
+    "measured_delivery": 28,
+    "pause": 22,
+    "shout": 1
+  },
+  "tone_counts": {
+    "uncertain": 31,
+    "frustrated": 3
+  },
+  "voice_only_sends": 5,
+  "wispr_stages": {
+    "asrText_to_formattedText": {
+      "both_present": 103,
+      "differ_after_whitespace_and_NFC_normalization": 95,
+      "differ_after_casefold_and_word_tokenization": 49
+    },
+    "formattedText_to_pastedText": {
+      "both_present": 103,
+      "differ_after_whitespace_and_NFC_normalization": 3,
+      "differ_after_casefold_and_word_tokenization": 2
+    }
+  },
+  "placement_and_response": {
+    "total_cues": 107,
+    "by_type": {
+      "emphasis": 10,
+      "voice_reading": 34,
+      "rising_pitch": 12,
+      "measured_delivery": 28,
+      "pause": 22,
+      "shout": 1
+    },
+    "submissions_by_type": {
+      "emphasis": 10,
+      "voice_reading": 22,
+      "rising_pitch": 10,
+      "measured_delivery": 8,
+      "pause": 8,
+      "shout": 1
+    },
+    "stats": {
+      "receipts": 26,
+      "voice_reading_only": 5,
+      "has_assistant_output_before_next_user_item": 26,
+      "final_answer_before_next_user_item": 20,
+      "commentary_before_next_user_item": 23,
+      "word_or_between_words": 55,
+      "emphasis_word_span": 9,
+      "emphasis_quoted": 6,
+      "repetitions_with_word_span": 19
+    },
+    "structural_issues": []
+  }
+}

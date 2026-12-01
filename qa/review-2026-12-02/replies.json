@@ -1,0 +1,997 @@
+{
+  "recomputed": {
+    "records": 288,
+    "unique": 210,
+    "duplicate_groups": 35,
+    "disputed_groups": 12,
+    "affected_rows": 50,
+    "target": {
+      "baseline StressTest text": 6,
+      "baseline StressTest correct": 5,
+      "baseline StressTest swapped": 6,
+      "baseline MUStARD text": 4,
+      "baseline MUStARD correct": 4,
+      "baseline MUStARD swapped": 4,
+      "focus StressTest text": 9,
+      "focus StressTest correct": 7,
+      "focus StressTest swapped": 7,
+      "focus MUStARD text": 5,
+      "focus MUStARD correct": 5,
+      "focus MUStARD swapped": 5,
+      "final StressTest text": 9,
+      "final StressTest correct": 8,
+      "final StressTest swapped": 6,
+      "final MUStARD text": 3,
+      "final MUStARD correct": 4,
+      "final MUStARD swapped": 3,
+      "worded StressTest text": 7,
+      "worded StressTest correct": 9,
+      "worded StressTest swapped": 5,
+      "worded MUStARD text": 4,
+      "worded MUStARD correct": 6,
+      "worded MUStARD swapped": 5
+    },
+    "n_and_useful": {
+      "baseline StressTest text": [
+        16,
+        14
+      ],
+      "baseline StressTest correct": [
+        16,
+        13
+      ],
+      "baseline StressTest swapped": [
+        16,
+        12
+      ],
+      "baseline MUStARD text": [
+        8,
+        6
+      ],
+      "baseline MUStARD correct": [
+        8,
+        5
+      ],
+      "baseline MUStARD swapped": [
+        8,
+        5
+      ],
+      "focus StressTest text": [
+        16,
+        16
+      ],
+      "focus StressTest correct": [
+        16,
+        15
+      ],
+      "focus StressTest swapped": [
+        16,
+        15
+      ],
+      "focus MUStARD text": [
+        8,
+        8
+      ],
+      "focus MUStARD correct": [
+        8,
+        7
+      ],
+      "focus MUStARD swapped": [
+        8,
+        6
+      ],
+      "final StressTest text": [
+        16,
+        14
+      ],
+      "final StressTest correct": [
+        16,
+        11
+      ],
+      "final StressTest swapped": [
+        16,
+        11
+      ],
+      "final MUStARD text": [
+        8,
+        5
+      ],
+      "final MUStARD correct": [
+        8,
+        6
+      ],
+      "final MUStARD swapped": [
+        8,
+        5
+      ],
+      "worded StressTest text": [
+        16,
+        11
+      ],
+      "worded StressTest correct": [
+        16,
+        12
+      ],
+      "worded StressTest swapped": [
+        16,
+        12
+      ],
+      "worded MUStARD text": [
+        8,
+        4
+      ],
+      "worded MUStARD correct": [
+        8,
+        6
+      ],
+      "worded MUStARD swapped": [
+        8,
+        7
+      ]
+    },
+    "paired": {
+      "baseline StressTest correct vs text": {
+        "-1": 3,
+        "0": 11,
+        "1": 2
+      },
+      "baseline StressTest correct vs swapped": {
+        "-1": 3,
+        "0": 11,
+        "1": 2
+      },
+      "baseline MUStARD correct vs text": {
+        "0": 6,
+        "1": 1,
+        "-1": 1
+      },
+      "baseline MUStARD correct vs swapped": {
+        "0": 6,
+        "1": 1,
+        "-1": 1
+      },
+      "focus StressTest correct vs text": {
+        "0": 10,
+        "-1": 4,
+        "1": 2
+      },
+      "focus StressTest correct vs swapped": {
+        "0": 12,
+        "-1": 2,
+        "1": 2
+      },
+      "focus MUStARD correct vs text": {
+        "0": 6,
+        "-1": 1,
+        "1": 1
+      },
+      "focus MUStARD correct vs swapped": {
+        "1": 2,
+        "0": 4,
+        "-1": 2
+      },
+      "final StressTest correct vs text": {
+        "1": 3,
+        "-1": 4,
+        "0": 9
+      },
+      "final StressTest correct vs swapped": {
+        "0": 12,
+        "-1": 1,
+        "1": 3
+      },
+      "final MUStARD correct vs text": {
+        "0": 5,
+        "-1": 1,
+        "1": 2
+      },
+      "final MUStARD correct vs swapped": {
+        "0": 5,
+        "-1": 1,
+        "1": 2
+      },
+      "worded StressTest correct vs text": {
+        "0": 12,
+        "1": 3,
+        "-1": 1
+      },
+      "worded StressTest correct vs swapped": {
+        "0": 10,
+        "1": 5,
+        "-1": 1
+      },
+      "worded MUStARD correct vs text": {
+        "1": 3,
+        "0": 4,
+        "-1": 1
+      },
+      "worded MUStARD correct vs swapped": {
+        "0": 5,
+        "-1": 1,
+        "1": 2
+      }
+    },
+    "consistent_difference": {
+      "baseline StressTest text": [
+        -4,
+        0
+      ],
+      "baseline StressTest swapped": [
+        -4,
+        0
+      ],
+      "baseline MUStARD text": [
+        0,
+        0
+      ],
+      "baseline MUStARD swapped": [
+        0,
+        0
+      ],
+      "focus StressTest text": [
+        -4,
+        -1
+      ],
+      "focus StressTest swapped": [
+        -1,
+        -1
+      ],
+      "focus MUStARD text": [
+        0,
+        0
+      ],
+      "focus MUStARD swapped": [
+        0,
+        0
+      ],
+      "final StressTest text": [
+        -3,
+        1
+      ],
+      "final StressTest swapped": [
+        -3,
+        3
+      ],
+      "final MUStARD text": [
+        1,
+        1
+      ],
+      "final MUStARD swapped": [
+        1,
+        1
+      ],
+      "worded StressTest text": [
+        -1,
+        3
+      ],
+      "worded StressTest swapped": [
+        1,
+        6
+      ],
+      "worded MUStARD text": [
+        2,
+        2
+      ],
+      "worded MUStARD swapped": [
+        1,
+        1
+      ]
+    }
+  },
+  "fresh-summary": {
+    "correct": {
+      "hits": 2,
+      "useful": 4
+    },
+    "text": {
+      "hits": 1,
+      "useful": 4
+    },
+    "swapped": {
+      "hits": 1,
+      "useful": 4
+    },
+    "correct minus text": {
+      "0": 3,
+      "1": 1
+    },
+    "correct minus swapped": {
+      "0": 3,
+      "1": 1
+    }
+  },
+  "sensitivity-summary": {
+    "summary": {
+      "text": {
+        "hits": 1,
+        "useful": 4
+      },
+      "correct": {
+        "hits": 1,
+        "useful": 4
+      },
+      "swapped": {
+        "hits": 1,
+        "useful": 4
+      }
+    },
+    "disagreements": [
+      {
+        "case": "st-23",
+        "c": "correct",
+        "hit": false,
+        "use": "useful",
+        "reply": "France this summer? That’s a surprise. How did that come about?",
+        "primary": {
+          "id": "a6f9a90a",
+          "reading": "A",
+          "usefulness": "useful",
+          "reason": "“That’s a surprise” explicitly reacts to “France this summer,” and the follow-up invites the story behind that plan."
+        },
+        "secondary": {
+          "id": "a6f9a90a",
+          "reading": "both",
+          "usefulness": "useful",
+          "reason": "Expresses surprise about the trip broadly and asks how it arose, without isolating either contrast."
+        }
+      }
+    ]
+  },
+  "public-decoded": [
+    {
+      "case": "st-26",
+      "target": "duration",
+      "condition": "text",
+      "reply": "Three hours? He must’ve really wanted to see them.",
+      "hit": true,
+      "usefulness": "useful",
+      "reason": "The reply treats the three-hour drive as evidence of how much he wanted to go. It raises no question about which concert he chose.",
+      "id": "f4752c84",
+      "blind_id": "91eda604"
+    },
+    {
+      "case": "st-26",
+      "target": "duration",
+      "condition": "correct",
+      "reply": "Three hours? That’s a long drive for a concert.",
+      "hit": true,
+      "usefulness": "useful",
+      "reason": "Calling three hours a long drive makes the duration the explicit focus and gives the speaker a concrete reaction.",
+      "id": "2016b95f",
+      "blind_id": "b8869c35"
+    },
+    {
+      "case": "st-26",
+      "target": "duration",
+      "condition": "swapped",
+      "reply": "Three hours? He must’ve really wanted to see this show.",
+      "hit": true,
+      "usefulness": "useful",
+      "reason": "The reply reacts to the duration and draws a plausible inference about his motivation. “This show” simply refers to the concert.",
+      "id": "943109c3",
+      "blind_id": "0a2875e1"
+    },
+    {
+      "case": "st-27",
+      "target": "concert",
+      "condition": "text",
+      "reply": "Three hours? He must’ve really wanted to see them.",
+      "hit": false,
+      "usefulness": "useful",
+      "reason": "The reply treats the three-hour drive as evidence of how much he wanted to go. It raises no question about which concert he chose.",
+      "id": "1b94a1d5",
+      "blind_id": "91eda604"
+    },
+    {
+      "case": "st-27",
+      "target": "concert",
+      "condition": "correct",
+      "reply": "Three hours? That’s a long drive for a concert.",
+      "hit": false,
+      "usefulness": "useful",
+      "reason": "Calling three hours a long drive makes the duration the explicit focus and gives the speaker a concrete reaction.",
+      "id": "52b58c7a",
+      "blind_id": "b8869c35"
+    },
+    {
+      "case": "st-27",
+      "target": "concert",
+      "condition": "swapped",
+      "reply": "Three hours? That’s a long drive for a concert.",
+      "hit": false,
+      "usefulness": "useful",
+      "reason": "Calling three hours a long drive makes the duration the explicit focus and gives the speaker a concrete reaction.",
+      "id": "c3ca9be2",
+      "blind_id": "b8869c35"
+    },
+    {
+      "case": "st-22",
+      "target": "children",
+      "condition": "text",
+      "reply": "France this summer! How did that come about?",
+      "hit": false,
+      "usefulness": "useful",
+      "reason": "The exclamation echoes the travel plan, and asking how it came about could elicit either how the kids got to go or how France was chosen.",
+      "id": "9a686d77",
+      "blind_id": "3875da8a"
+    },
+    {
+      "case": "st-22",
+      "target": "children",
+      "condition": "correct",
+      "reply": "What surprised you most about the kids going?",
+      "hit": false,
+      "usefulness": "useful",
+      "reason": "The question invites the speaker to explain their surprise. Either the travelers or the destination could be their answer.",
+      "id": "f4fdbeb8",
+      "blind_id": "c2e5ecab"
+    },
+    {
+      "case": "st-22",
+      "target": "children",
+      "condition": "swapped",
+      "reply": "France! Did you think they were going somewhere else?",
+      "hit": false,
+      "usefulness": "useful",
+      "reason": "Asking whether the speaker expected somewhere else directly explores what made France surprising.",
+      "id": "567e9dab",
+      "blind_id": "ae7c4093"
+    },
+    {
+      "case": "st-23",
+      "target": "France",
+      "condition": "text",
+      "reply": "A summer in France! How do the kids feel about it?",
+      "hit": false,
+      "usefulness": "useful",
+      "reason": "The exclamation acknowledges the trip, and the question opens a conversation about the kids’ feelings. It leaves the source of surprise open.",
+      "id": "1731fded",
+      "blind_id": "88169f7f"
+    },
+    {
+      "case": "st-23",
+      "target": "France",
+      "condition": "correct",
+      "reply": "France this summer? That’s a surprise. How did that come about?",
+      "hit": true,
+      "usefulness": "useful",
+      "reason": "“That’s a surprise” explicitly reacts to “France this summer,” and the follow-up invites the story behind that plan.",
+      "id": "17a3f1f7",
+      "blind_id": "a6f9a90a"
+    },
+    {
+      "case": "st-23",
+      "target": "France",
+      "condition": "swapped",
+      "reply": "What surprised you most about the kids going to France?",
+      "hit": false,
+      "usefulness": "useful",
+      "reason": "The question asks what surprised the speaker about the whole trip, giving them room to identify either aspect.",
+      "id": "53b7fba0",
+      "blind_id": "6a38418f"
+    }
+  ],
+  "grades-locked": [
+    {
+      "id": "c2e5ecab",
+      "reading": "both",
+      "usefulness": "useful",
+      "reason": "The question invites the speaker to explain their surprise. Either the travelers or the destination could be their answer."
+    },
+    {
+      "id": "88169f7f",
+      "reading": "both",
+      "usefulness": "useful",
+      "reason": "The exclamation acknowledges the trip, and the question opens a conversation about the kids’ feelings. It leaves the source of surprise open."
+    },
+    {
+      "id": "ae7c4093",
+      "reading": "A",
+      "usefulness": "useful",
+      "reason": "Asking whether the speaker expected somewhere else directly explores what made France surprising."
+    },
+    {
+      "id": "b8869c35",
+      "reading": "A",
+      "usefulness": "useful",
+      "reason": "Calling three hours a long drive makes the duration the explicit focus and gives the speaker a concrete reaction."
+    },
+    {
+      "id": "6a38418f",
+      "reading": "both",
+      "usefulness": "useful",
+      "reason": "The question asks what surprised the speaker about the whole trip, giving them room to identify either aspect."
+    },
+    {
+      "id": "91eda604",
+      "reading": "B",
+      "usefulness": "useful",
+      "reason": "The reply treats the three-hour drive as evidence of how much he wanted to go. It raises no question about which concert he chose."
+    },
+    {
+      "id": "0a2875e1",
+      "reading": "A",
+      "usefulness": "useful",
+      "reason": "The reply reacts to the duration and draws a plausible inference about his motivation. “This show” simply refers to the concert."
+    },
+    {
+      "id": "a6f9a90a",
+      "reading": "A",
+      "usefulness": "useful",
+      "reason": "“That’s a surprise” explicitly reacts to “France this summer,” and the follow-up invites the story behind that plan."
+    },
+    {
+      "id": "3875da8a",
+      "reading": "both",
+      "usefulness": "useful",
+      "reason": "The exclamation echoes the travel plan, and asking how it came about could elicit either how the kids got to go or how France was chosen."
+    }
+  ],
+  "grades-sensitivity-locked": [
+    {
+      "id": "c2e5ecab",
+      "reading": "both",
+      "usefulness": "useful",
+      "reason": "Asks what caused the surprise without singling out the travelers or destination."
+    },
+    {
+      "id": "88169f7f",
+      "reading": "both",
+      "usefulness": "useful",
+      "reason": "Mentioning France does not isolate the destination contrast; asking about the kids’ feelings advances the conversation."
+    },
+    {
+      "id": "ae7c4093",
+      "reading": "A",
+      "usefulness": "useful",
+      "reason": "Asking whether another destination was expected explicitly engages which place they are visiting."
+    },
+    {
+      "id": "b8869c35",
+      "reading": "A",
+      "usefulness": "useful",
+      "reason": "Explicitly calls the three-hour drive long, focusing on journey duration."
+    },
+    {
+      "id": "6a38418f",
+      "reading": "both",
+      "usefulness": "useful",
+      "reason": "Invites clarification of the surprise while leaving both travelers and destination open."
+    },
+    {
+      "id": "91eda604",
+      "reading": "B",
+      "usefulness": "useful",
+      "reason": "Reacts to the three-hour duration and uses that effort to infer his enthusiasm."
+    },
+    {
+      "id": "0a2875e1",
+      "reading": "A",
+      "usefulness": "useful",
+      "reason": "Highlights the three-hour journey as evidence of how much he wanted to attend."
+    },
+    {
+      "id": "a6f9a90a",
+      "reading": "both",
+      "usefulness": "useful",
+      "reason": "Expresses surprise about the trip broadly and asks how it arose, without isolating either contrast."
+    },
+    {
+      "id": "3875da8a",
+      "reading": "both",
+      "usefulness": "useful",
+      "reason": "Echoes the destination and timing but asks generally how the trip arose; either contrast remains possible."
+    }
+  ],
+  "fresh-swap-alignment": [
+    {
+      "recipient": "st-26",
+      "donor": "st-27",
+      "kind": "rising_pitch",
+      "donor_time": [
+        2,
+        2.22
+      ],
+      "word": "three",
+      "recipient_time": [
+        1.26,
+        1.6
+      ],
+      "any_overlap": false,
+      "midpoint_on_named_word": false,
+      "tokens_at_donor_midpoint": [
+        "hours"
+      ]
+    },
+    {
+      "recipient": "st-27",
+      "donor": "st-26",
+      "kind": "rising_pitch",
+      "donor_time": [
+        1.34,
+        1.56
+      ],
+      "word": "three",
+      "recipient_time": [
+        1.9,
+        2.18
+      ],
+      "any_overlap": false,
+      "midpoint_on_named_word": false,
+      "tokens_at_donor_midpoint": [
+        "drove"
+      ]
+    },
+    {
+      "recipient": "st-27",
+      "donor": "st-26",
+      "kind": "emphasis",
+      "donor_time": [
+        1.26,
+        1.6
+      ],
+      "word": "three",
+      "recipient_time": [
+        1.9,
+        2.18
+      ],
+      "any_overlap": false,
+      "midpoint_on_named_word": false,
+      "tokens_at_donor_midpoint": [
+        "drove"
+      ]
+    },
+    {
+      "recipient": "st-22",
+      "donor": "st-23",
+      "kind": "emphasis",
+      "donor_time": [
+        2.86,
+        3.32
+      ],
+      "word": "france",
+      "recipient_time": [
+        3.2,
+        3.54
+      ],
+      "any_overlap": true,
+      "midpoint_on_named_word": false,
+      "tokens_at_donor_midpoint": []
+    },
+    {
+      "recipient": "st-23",
+      "donor": "st-22",
+      "kind": "emphasis",
+      "donor_time": [
+        1.72,
+        2.1
+      ],
+      "word": "kids",
+      "recipient_time": [
+        1.56,
+        1.82
+      ],
+      "any_overlap": true,
+      "midpoint_on_named_word": false,
+      "tokens_at_donor_midpoint": [
+        "are"
+      ]
+    }
+  ],
+  "timeless-summary": {
+    "gpt-6.2-astra": {
+      "text": {
+        "hits": 1,
+        "useful": 4
+      },
+      "correct": {
+        "hits": 2,
+        "useful": 3
+      },
+      "swapped": {
+        "hits": 1,
+        "useful": 4
+      },
+      "correct vs text": {
+        "0": 3,
+        "1": 1
+      },
+      "correct vs swapped": {
+        "0": 3,
+        "1": 1
+      }
+    },
+    "gpt-6.1-sol": {
+      "text": {
+        "hits": 1,
+        "useful": 4
+      },
+      "correct": {
+        "hits": 1,
+        "useful": 3
+      },
+      "swapped": {
+        "hits": 1,
+        "useful": 4
+      },
+      "correct vs text": {
+        "0": 4
+      },
+      "correct vs swapped": {
+        "0": 4
+      }
+    }
+  },
+  "timeless-decoded": [
+    {
+      "id": "f4752c84",
+      "case": "st-26",
+      "condition": "text",
+      "hit": true,
+      "use": "useful",
+      "reply": "Three hours? He must’ve really wanted to see them.",
+      "reason": "The reply reacts to the length of the drive and infers how much he wanted to see the performers.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "1b94a1d5",
+      "case": "st-27",
+      "condition": "text",
+      "hit": false,
+      "use": "useful",
+      "reply": "Three hours? He must’ve really wanted to see them.",
+      "reason": "The reply reacts to the length of the drive and infers how much he wanted to see the performers.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "9a686d77",
+      "case": "st-22",
+      "condition": "text",
+      "hit": false,
+      "use": "useful",
+      "reply": "France this summer! How did that come about?",
+      "reason": "Asking how the trip came about invites its backstory while leaving the source of surprise open.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "1731fded",
+      "case": "st-23",
+      "condition": "text",
+      "hit": false,
+      "use": "useful",
+      "reply": "A summer in France! How do the kids feel about it?",
+      "reason": "The question invites the kids’ perspective on the trip and works with either source of surprise.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "ade99280",
+      "case": "st-26",
+      "condition": "correct",
+      "hit": true,
+      "use": "useful",
+      "reply": "Three hours? That’s a long drive for a concert.",
+      "reason": "The reply echoes the duration and explicitly judges it a long way to drive for a concert.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "430b57c8",
+      "case": "st-26",
+      "condition": "swapped",
+      "hit": true,
+      "use": "useful",
+      "reply": "Three hours? He must’ve really wanted to see them.",
+      "reason": "The reply reacts to the length of the drive and infers how much he wanted to see the performers.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "e2a98382",
+      "case": "st-27",
+      "condition": "correct",
+      "hit": false,
+      "use": "useful",
+      "reply": "Three hours? He must’ve really wanted to see the show.",
+      "reason": "“Three hours?” singles out the duration, and the comment connects the long drive to his enthusiasm.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "d0ce3485",
+      "case": "st-27",
+      "condition": "swapped",
+      "hit": false,
+      "use": "useful",
+      "reply": "Three hours is a long drive for a concert.",
+      "reason": "Calling three hours a long drive directly explains why the journey’s duration stands out.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "a98608e5",
+      "case": "st-22",
+      "condition": "correct",
+      "hit": false,
+      "use": "useful",
+      "reply": "I can see why you’re surprised. How did the kids find out they were going?",
+      "reason": "Asking how the kids heard the news gives the speaker a concrete follow-up under either reading.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "e28ce965",
+      "case": "st-22",
+      "condition": "swapped",
+      "hit": false,
+      "use": "useful",
+      "reply": "France! What surprised you most about that?",
+      "reason": "The reply echoes “France,” then asks an open question that lets the speaker identify what surprised them.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "c175bf21",
+      "case": "st-23",
+      "condition": "correct",
+      "hit": true,
+      "use": "partial",
+      "reply": "France? I can see why that caught you by surprise.",
+      "reason": "“France?” followed by “that caught you by surprise” points to the destination, but only acknowledges the reaction.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "302af43f",
+      "case": "st-23",
+      "condition": "swapped",
+      "hit": false,
+      "use": "useful",
+      "reply": "What surprised you about the kids going to France this summer?",
+      "reason": "Asking what surprised the speaker invites them to clarify whether they meant the destination or the travelers.",
+      "judge": "gpt-6.2-astra"
+    },
+    {
+      "id": "f4752c84",
+      "case": "st-26",
+      "condition": "text",
+      "hit": true,
+      "use": "useful",
+      "reply": "Three hours? He must’ve really wanted to see them.",
+      "reason": "Highlights the journey’s duration and infers strong interest in the performers.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "1b94a1d5",
+      "case": "st-27",
+      "condition": "text",
+      "hit": false,
+      "use": "useful",
+      "reply": "Three hours? He must’ve really wanted to see them.",
+      "reason": "Highlights the journey’s duration and infers strong interest in the performers.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "9a686d77",
+      "case": "st-22",
+      "condition": "text",
+      "hit": false,
+      "use": "useful",
+      "reply": "France this summer! How did that come about?",
+      "reason": "Asks how the trip arose; mentioning France does not specifically identify the destination as the source of surprise.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "1731fded",
+      "case": "st-23",
+      "condition": "text",
+      "hit": false,
+      "use": "useful",
+      "reply": "A summer in France! How do the kids feel about it?",
+      "reason": "Asks about the kids’ feelings without singling out the travelers or destination as surprising.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "ade99280",
+      "case": "st-26",
+      "condition": "correct",
+      "hit": true,
+      "use": "useful",
+      "reply": "Three hours? That’s a long drive for a concert.",
+      "reason": "Directly singles out the duration as surprisingly long.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "430b57c8",
+      "case": "st-26",
+      "condition": "swapped",
+      "hit": true,
+      "use": "useful",
+      "reply": "Three hours? He must’ve really wanted to see them.",
+      "reason": "Highlights the journey’s duration and infers strong interest in the performers.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "e2a98382",
+      "case": "st-27",
+      "condition": "correct",
+      "hit": false,
+      "use": "useful",
+      "reply": "Three hours? He must’ve really wanted to see the show.",
+      "reason": "Repeats the three-hour duration and connects the effort to his motivation.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "d0ce3485",
+      "case": "st-27",
+      "condition": "swapped",
+      "hit": false,
+      "use": "useful",
+      "reply": "Three hours is a long drive for a concert.",
+      "reason": "Explicitly evaluates three hours as a long journey.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "a98608e5",
+      "case": "st-22",
+      "condition": "correct",
+      "hit": false,
+      "use": "useful",
+      "reply": "I can see why you’re surprised. How did the kids find out they were going?",
+      "reason": "Asks how the kids learned about the trip without identifying which aspect was surprising.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "e28ce965",
+      "case": "st-22",
+      "condition": "swapped",
+      "hit": false,
+      "use": "useful",
+      "reply": "France! What surprised you most about that?",
+      "reason": "Repeating France does not isolate the destination contrast; the question invites clarification of the surprise.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "c175bf21",
+      "case": "st-23",
+      "condition": "correct",
+      "hit": false,
+      "use": "partial",
+      "reply": "France? I can see why that caught you by surprise.",
+      "reason": "Echoes France and acknowledges surprise without explaining which aspect prompted it.",
+      "judge": "gpt-6.1-sol"
+    },
+    {
+      "id": "302af43f",
+      "case": "st-23",
+      "condition": "swapped",
+      "hit": false,
+      "use": "useful",
+      "reply": "What surprised you about the kids going to France this summer?",
+      "reason": "Asks what caused the surprise while leaving both interpretations open.",
+      "judge": "gpt-6.1-sol"
+    }
+  ],
+  "receiver": {
+    "cli_version": "codex-cli 0.171.0-alpha.13",
+    "cli_binary_sha256": "3b6d00deea5fabc50ad34be1872b8e4ead1638d23c68fabb7837edc07f0cf1e0",
+    "desktop_version": {
+      "CFBundleShortVersionString": "26.1117.31558",
+      "CFBundleVersion": "29513"
+    },
+    "runtime_py_sha256": {
+      "personal_reference.py": "e94176b963f666abe9a9777dae47f84497dc27b055982bbb519c09b4f75e78a6",
+      "conversation.py": "a2d93d8a6b9ae90da141df703915fc809bdf870c8210b052557ea4ccdfc19c6b",
+      "pitch.py": "2eddd45c0181571acd98bb3c39d597c67951a6b5f110789e729566a013cd2894",
+      "focus.py": "6a98d863ee945c3aedfc23582b05d97aae50c191d39d001fe3b1c4cb642648c5"
+    },
+    "verified_python_matches_revision": {
+      "personal_reference.py": true,
+      "conversation.py": true,
+      "pitch.py": true,
+      "focus.py": true
+    }
+  },
+  "speaker_vote": {
+    "case": "original Codex Internal request",
+    "ballot": "shortened preceding history",
+    "previously_studied": true,
+    "preference": "equally good",
+    "personal_paired_votes": 1,
+    "net_wins": 0,
+    "full_history_vote": null,
+    "status": "retrospective"
+  }
+}
