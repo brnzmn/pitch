@@ -27,26 +27,36 @@ def case_names(group):
 def display(names,mark_shown=True):
     for name in names:
         case=ROOT/'cases'/name
-        if not (case/'ballot.json').exists():
+        if not (case/'ballot.json').exists() or name.startswith('trial-') and not (case/'guarded-ballot.json').exists():
             print(f'[{name}] Pending research evidence')
             continue
         row=read(case/'ballot.json')
         if mark_shown and not (case/'shown.json').exists():
             lock(case/'shown.json',{'at':time.time()})
-        print(f"\n## {name}\n")
-        for role,text in row['history']:
-            print(f'**{role.title()}** {text}\n')
-        print('**Submitted**',row['submitted'].strip(),'\n')
+        detail=read(case/'case.json')
+        source=detail.get('source_path') or (read(Path(detail['native_source']))['source'] if detail.get('native_source') else None)
+        project=None
+        if source:
+            with Path(source).open('rb') as session:
+                project=Path(json.loads(session.readline())['payload'].get('cwd') or '').name
+        print(f"\n## {project+' · ' if project else ''}{name}\n")
+        print('**You asked**',row['submitted'].strip(),'\n')
+        print('Which answer would you have wanted to receive in that conversation? Choose A or B if one would have helped more. Choose equally good if both worked for you, or neither acceptable if both missed. You can skip if you do not remember the task or have no preference. Your choice records which reply you wanted. Technical verification happens separately.\n')
         for label in 'AB':
             print('**'+label+'**',row[label],'\n')
-        print('Which reply would you rather have received to move this task forward? A, B, equally good, or neither acceptable.')
+        if row['history']:
+            print('<details><summary>Earlier conversation</summary>\n')
+            for role,text in row['history']:
+                print(f'**{role.title()}** {text}\n')
+            print('</details>\n')
+
 
 
 def totals(names):
     counted=Counter()
     for n in names:
         case=ROOT/'cases'/n
-        if not (case/'vote.json').exists():
+        if not (case/'vote.json').exists() or n.startswith('trial-') and not (case/'guarded-ballot.json').exists():
             counted['missing']+=1
             continue
         vote=read(case/'vote.json')['choice']
@@ -86,6 +96,9 @@ if __name__=='__main__':
     vote.add_argument('case')
     vote.add_argument('choice',choices=CHOICES)
     vote.add_argument('--reason',default='')
+    skip=sp.add_parser('skip')
+    skip.add_argument('case')
+    skip.add_argument('--feedback',default='')
     intent=sp.add_parser('intent')
     intent.add_argument('case')
     intent.add_argument('text')
@@ -104,10 +117,14 @@ if __name__=='__main__':
     else:
         if Path(args.case).name!=args.case:raise ValueError('Use a case name')
         folder=ROOT/'cases'/args.case
-        if args.action=='intent':
+        if args.action=='skip':
+            if not (folder/'ballot.json').is_file():raise SystemExit('No ballot')
+            lock(folder/'skip.json',dict(at=time.time(),feedback=args.feedback,source='Baran',outcome='no preference recorded'))
+        elif args.action=='intent':
             if (folder/'shown.json').exists():raise SystemExit('Replies already shown. Post-exposure explanation must accompany a vote.')
             lock(folder/'intent.json',dict(at=time.time(),text=args.text))
         else:
             if args.case.startswith('trial-') and (ROOT/'votes-closed.json').exists():raise SystemExit('Primary votes already locked')
+            if args.case.startswith('trial-') and not (folder/'guarded-ballot.json').exists():raise SystemExit('Primary evidence is missing')
             assert (folder/'ballot.json').exists()
             lock(folder/'vote.json',dict(at=time.time(),choice=args.choice,reason=args.reason,source='Baran'))

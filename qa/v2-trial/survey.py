@@ -18,43 +18,12 @@ def command(script,*args):
     subprocess.run([sys.executable,str(HERE/script),*args],check=True,cwd=HERE)
 
 
-def prior_context(e):
-    history=[]
-    current_seen=False
-    has_attachment=bool(e['nontext'])
-    with Path(e['path']).open('rb') as f:
-        for i,raw in enumerate(f,1):
-            if i>=e['line']:break
-            if b'"response_item"' not in raw and b'"SessionCompacted"' not in raw:continue
-            d=json.loads(raw)
-            m=d.get('payload',{})
-            if d['type']!='response_item':continue
-            kind=m.get('type','')
-            if kind=='message':
-                role=m.get('role')
-                parts=m.get('content',[])
-                if any(c['type'] in ('input_image','input_file','output_image') for c in parts):
-                    has_attachment=True
-                text='\n'.join(c['text'] for c in parts if c.get('type') in ('input_text','output_text'))
-                if role=='user' and text.strip()==e['text'].strip() and i>=e['line']-2:
-                    current_seen=True
-                    continue
-                if role=='developer' and text.startswith(('Pitch delivery observations','Voice notes from the dictation')) and e['started'] and epoch(d['timestamp'])>=e['started']:
-                    continue
-                if role not in ('user','assistant','developer') or not text:continue
-                if role=='developer' and i<15:continue  # host-global model instructions are frozen separately
-                if text.startswith(('<environment_context>','<codex_internal_context')):continue
-                history.append([role,text])
-            elif kind in ('function_call','custom_tool_call'):
-                history.append(['assistant tool invocation',json.dumps({k:m.get(k) for k in ('name','arguments' if kind=='function_call' else 'input')},ensure_ascii=False)])
-            elif kind in ('function_call_output','custom_tool_call_output'):
-                out=m.get('output')
-                if not isinstance(out,str) or len(out)>15000 or '[Image' in out:
-                    has_attachment=True
-                else:history.append(['tool result',out])
-    if not current_seen or has_attachment or sum(len(s) for _,s in history)>40000:
+def prior_context(e,destination=None):
+    from native import extract
+    try:return extract(e,destination)
+    except (ValueError,TypeError,KeyError,OSError) as exc:
+        if destination:save(destination/'context-missing.json',dict(reason=str(exc)))
         return None
-    return history  # [] is valid for a new conversation
 
 
 def identify(e, by_id):
@@ -125,13 +94,14 @@ def review_sources():
         by_id={r['transcriptEntityId']:r for r in snapshot}
         ids=ownership[k]['recordings']
         if not all(i in by_id and 'claimed_by' in by_id[i] and by_id[i]['claimed_by'] is None for i in ids):continue
-        hist=prior_context(e)
+        dest=ROOT/'source-receipts'/k
+        hist=prior_context(e,dest)
         if hist is None:continue
         dest=ROOT/'source-receipts'/k
         save(dest/'prior-dialogue.json',hist)
         save(dest/'dispatch.json',dict(path=e['path'],item_line=e['line'],dispatch=send,receipt=e['at'],measure='host task dispatch preceding hook; OS click time unavailable'))
         save(dest/'ownership.json',dict(at=send,matched_ids=ids,bounds=bound))
-        proofs[k]=dict(submit_epoch=send,submit_receipt=str(dest/'dispatch.json'),full_context_receipt=str(dest/'prior-dialogue.json'),prior_ownership_receipt=str(dest/'ownership.json'),complete_conversation=True,no_prior_owner=True,verified_by='original-host and observed-Flow join')
+        proofs[k]=dict(submit_epoch=send,submit_receipt=str(dest/'dispatch.json'),full_context_receipt=str(dest/'prior-dialogue.json'),prior_ownership_receipt=str(dest/'ownership.json'),native_source=str(dest/'native.json'),complete_conversation=True,no_prior_owner=True,verified_by='original-host and observed-Flow join')
     save(ROOT/'ownership.json',ownership)
     save(ROOT/'source-proofs.json',proofs)
 
@@ -152,9 +122,39 @@ def materialize():
         if slot['status']!='ready':continue
         name=slot['case']
         folder=ROOT/'cases'/name
-        if not (folder/'ballot.json').exists():
-            for v in ('v1','v2'):command('replay.py',v,name)
-            command('receiver.py',name,'--judge')
+        from components import verify
+        if (folder/'unavailable.json').exists():
+            slot['status']=read(folder/'unavailable.json')['reason']
+            continue
+        if not (folder/'guarded-ballot.json').exists():
+            failures=verify()
+            if not failures:
+                if not (folder/'ballot.json').exists():
+                    try:
+                        for v in ('v1','v2'):command('replay.py',v,name)
+                        command('receiver.py',name)
+                    except (subprocess.SubprocessError,OSError) as exc:
+                        pending=folder/'generation-attempts.json'
+                        attempts=read(pending) if pending.exists() else []
+                        attempts.append(dict(at=time.time(),error=str(exc)))
+                        save(pending,attempts)
+                        slot['status']='pending receiver verification'
+                        if len(attempts)>=2:
+                            save(folder/'unavailable.json',dict(reason='receiver verification failed twice',at=time.time()))
+                            slot['status']='missing receiver evidence'
+                        continue
+                failures=verify()
+            if failures:
+                save(folder/'unavailable.json',dict(reason='frozen local component changed or missing',details=failures,at=time.time()))
+                slot['status']='missing frozen component evidence'
+                continue
+            save(folder/'guarded-ballot.json',dict(at=time.time(),source='immutable file hashes checked before and after generation'))
+            from publish import main as publish_ready
+            publish_ready()
+        if not (folder/'blind-helpfulness.json').exists():
+            try:command('receiver.py',name,'--judge')
+            except subprocess.SubprocessError as exc:
+                save(folder/'grading-pending.json',dict(at=time.time(),reason=str(exc)))
         number=int(name.split('-')[-1])
         if number in (4,12,20):
             import shutil
@@ -166,10 +166,15 @@ def materialize():
                     (rep/v).mkdir(exist_ok=True)
                     shutil.copy2(folder/v/'hook.json',rep/v/'hook.json')
                 command('receiver.py',rep.name,'--judge')
-    save(ROOT/'survey-status.json',dict(at=time.time(),reserved=len(status['slots']),pending=status['remaining'],ready=sum(s['status']=='ready' for s in status['slots']),available_ballots=sum((ROOT/'cases'/q['case']/'ballot.json').exists() for q in status['slots']),awaiting_source_review=len(read(ROOT/'prospective.json')['review_queue'])-len(read(ROOT/'ownership.json')),close=CLOSE))
+    save(ROOT/'source-status.json',status)
+    save(ROOT/'survey-status.json',dict(at=time.time(),reserved=len(status['slots']),pending=status['remaining'],ready=sum(s['status']=='ready' for s in status['slots']),available_ballots=sum((ROOT/'cases'/q['case']/'guarded-ballot.json').exists() for q in status['slots']),awaiting_source_review=len(read(ROOT/'prospective.json')['review_queue'])-len(read(ROOT/'ownership.json')),close=CLOSE))
     from publish import main as publish
     publish()
-    return status['remaining']==0
+    stale=ROOT/'survey-error.json'
+    if stale.is_file():
+        last=read(stale)
+        if 'resolved_at' not in last:save(stale,dict(last,resolved_at=time.time()))
+    return status['remaining']==0 and not any(q['status']=='pending receiver verification' for q in status['slots'])
 
 
 def main():

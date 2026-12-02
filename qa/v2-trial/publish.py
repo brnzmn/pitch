@@ -24,7 +24,7 @@ def main():
             elif group=='actors':print('These are staged actor recordings with the same words spoken differently.\n')
             display(names,mark_shown=False)
         links.append((output.name,group,i))
-    (directory/'index.md').write_text('# Blinded Pitch reply comparisons\n\n'+''.join(f'- [{g.capitalize()} batch {i}]({f})\n' for f,g,i in links)+'\nReply with the displayed case, A, B, equally good, or neither acceptable. You can give a reason.\n')
+    (directory/'index.md').write_text('# Blinded Pitch reply comparisons\n\n'+''.join(f'- [{g.capitalize()} batch {i}]({f})\n' for f,g,i in links)+'\nChoose which reply would have helped in the original project, or skip a case. Your preference and any optional reason can be saved using the local vote command.\n')
     summary={}
     for group in ('personal','archive','actors'):
         cases=[ROOT/'cases'/n for n in case_names(group)]
