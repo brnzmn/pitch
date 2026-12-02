@@ -23,6 +23,7 @@ struct Recording: Decodable, Identifiable {
 }
 
 struct Detail: Decodable {
+    let id: String
     let text: String
     let context: String
     let cues: [Cue]
@@ -252,20 +253,24 @@ struct Library {
     private var detailRequest: Task<Void, Never>?
     private var reviewRequest: Task<Void, Never>?
     private var selectionVersion = 0
+    private var copyShortcut: Any?
 
-    func refresh() {
+    func refresh(onActivation: Bool = false) {
+        if onActivation && (listing || saving || reviewing) { return }
         listRequest?.cancel()
         listing = true
-        status = "Reading recent Wispr Flow dictations…"
+        if !onActivation { status = "Reading recent Wispr Flow dictations…" }
         listRequest = Task {
             do {
                 let data = try await library.run(["list"])
                 let values = try JSONDecoder().decode([Recording].self, from: data)
                 guard !Task.isCancelled else { return }
+                // Follow incoming dictations while viewing the latest one. Keep an older take selected for review.
+                let keepSelection = selectedID != recordings.first?.id && values.contains { $0.id == selectedID }
+                let next = keepSelection ? selectedID : values.first?.id ?? ""
                 recordings = values
-                let next = values.contains(where: { $0.id == selectedID }) ? selectedID : values.first?.id ?? ""
                 listing = false
-                select(next)
+                if !onActivation || next != selectedID || (detail == nil && !analyzing) { select(next) }
             } catch {
                 guard !Task.isCancelled else { return }
                 listing = false
@@ -312,7 +317,11 @@ struct Library {
 
     private func readDetail(_ id: String) async throws -> Detail {
         let data = try await library.run(["detail", id])
-        return try JSONDecoder().decode(Detail.self, from: data)
+        let value = try JSONDecoder().decode(Detail.self, from: data)
+        guard value.id == id else {
+            throw HelperFailure(message: "The recording changed while loading. Choose Refresh to reload it.")
+        }
+        return value
     }
 
     var feedbackAvailable: Bool { FileManager.default.isReadableFile(atPath: feedbackTool.helper.path) }
@@ -367,8 +376,35 @@ struct Library {
         }
     }
 
+    var copyableDetail: Detail? {
+        guard !listing, !analyzing, !saving, let detail, detail.id == selectedID, !detail.text.isEmpty else { return nil }
+        return detail
+    }
+
+    func enableCopyShortcut() {
+        guard copyShortcut == nil else { return }
+        copyShortcut = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            let modifiers = event.modifierFlags.intersection([.command, .control, .option, .shift])
+            guard modifiers == .command, event.charactersIgnoringModifiers?.lowercased() == "c",
+                  let window = NSApp.keyWindow, window == NSApp.mainWindow, window.attachedSheet == nil,
+                  event.window == nil || event.window == window
+            else { return event }
+            guard let self, self.copyableDetail != nil else { return event }
+            // Let the first responder copy highlighted text. A picker or a button has no text to copy.
+            let before = NSPasteboard.general.changeCount
+            NSApp.sendAction(#selector(NSText.copy(_:)), to: nil, from: nil)
+            if NSPasteboard.general.changeCount == before { self.copyPrompt() }
+            return nil
+        }
+    }
+
+    func disableCopyShortcut() {
+        if let copyShortcut { NSEvent.removeMonitor(copyShortcut) }
+        copyShortcut = nil
+    }
+
     func copyPrompt() {
-        guard !saving, let detail, !detail.text.isEmpty else { return }
+        guard let detail = copyableDetail else { return }
         let clipboard = NSPasteboard.general
         clipboard.clearContents()
         if clipboard.setString(detail.prompt, forType: .string) {
@@ -451,7 +487,7 @@ struct PitchWindow: View {
                 Image(systemName: "waveform").font(.title).foregroundStyle(.teal).accessibilityHidden(true)
                 Text(PitchApp.isPreview ? "Pitch v2 Preview" : "Pitch").font(.largeTitle.bold())
                 Spacer()
-                Button("Refresh", systemImage: "arrow.clockwise", action: model.refresh)
+                Button("Refresh", systemImage: "arrow.clockwise") { model.refresh() }
                     .keyboardShortcut("r", modifiers: .command)
             }
             HStack {
@@ -513,17 +549,18 @@ struct PitchWindow: View {
                                 .foregroundStyle(.secondary)
                         }
                     }.padding(.trailing, 8)
-                }
+                }.id(detail.id)
             } else {
                 Spacer(minLength: 16)
             }
             Spacer(minLength: 0)
-            if !model.status.isEmpty {
+            if model.listing || !model.status.isEmpty {
                 HStack(spacing: 8) {
                     if model.listing || model.analyzing || model.reviewing || model.saving {
                         ProgressView().controlSize(.small)
                     }
-                    Text(model.status).font(.callout).foregroundStyle(.secondary)
+                    Text(model.listing ? "Reading recent Wispr Flow dictations…" : model.status)
+                        .font(.callout).foregroundStyle(.secondary)
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
             Divider()
@@ -533,14 +570,23 @@ struct PitchWindow: View {
                 Spacer()
                 Button("Copy prompt", systemImage: "doc.on.doc", action: model.copyPrompt)
                     .buttonStyle(.borderedProminent)
-                    .disabled(model.saving || (model.detail?.text.isEmpty ?? true))
+                    .keyboardShortcut("c", modifiers: [.command, .shift])
+                    .disabled(model.copyableDetail == nil)
             }
         }
         .padding(24).frame(minWidth: 500, minHeight: 390)
-        .onAppear { model.refresh() }
+        .onAppear {
+            model.enableCopyShortcut()
+            model.refresh()
+        }
+        .onDisappear { model.disableCopyShortcut() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            model.refresh(onActivation: true)
+        }
         .onOpenURL { url in
             guard url.absoluteString == PitchApp.libraryURL else { return }
             openWindow(id: "library")
+            model.refresh(onActivation: true)
             NSApp.activate()
         }
     }

@@ -6,8 +6,8 @@
 <key>CFBundleName</key><string>Pitch</string>
 <key>CFBundleDisplayName</key><string>Pitch</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>2</string>
-<key>CFBundleShortVersionString</key><string>2.0.0</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>2.0.1</string>
 <key>CFBundleIconFile</key><string>Pitch</string>
 <key>CFBundleURLTypes</key>
 <array><dict>
