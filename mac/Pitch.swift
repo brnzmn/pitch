@@ -59,17 +59,17 @@ struct Detail: Decodable {
 
         func label(tokens: [String]) -> String {
             var anchor = ""
-            if let words, words.count == 2, words[0] >= 1, words[1] >= words[0], words[1] <= tokens.count {
-                anchor = "“" + tokens[(words[0] - 1)..<words[1]].joined(separator: " ") + "”"
-            } else if let betweenWords, betweenWords.count == 2, betweenWords[0] >= 1,
-                      betweenWords[0] <= betweenWords[1], betweenWords[1] <= tokens.count {
+            if let betweenWords, betweenWords.count == 2, betweenWords[0] >= 1,
+               betweenWords[0] < betweenWords[1], betweenWords[1] <= tokens.count {
                 anchor = "between words \(betweenWords[0]) and \(betweenWords[1])"
+            } else if let words, words.count == 2, words[0] >= 1, words[1] >= words[0], words[1] <= tokens.count {
+                anchor = "“" + tokens[(words[0] - 1)..<words[1]].joined(separator: " ") + "”"
             }
             if kind == "measured_delivery", let take, let takes {
                 return (anchor.isEmpty ? "Repeated word" : anchor) + " · take \(take) of \(takes)"
             }
             let name = ["shout": "Possible raised voice", "laughter": "Laughter", "rising_pitch": "Rising pitch",
-                        "emphasis": "Emphasis", "pause": "Pause", "voice_reading": "Phrase delivery estimate"][kind] ?? kind.replacingOccurrences(of: "_", with: " ")
+                        "isolated_word": "Drawn-out sound", "emphasis": "Emphasis", "pause": "Pause", "voice_reading": "Phrase delivery estimate"][kind] ?? kind.replacingOccurrences(of: "_", with: " ")
             return name + (anchor.isEmpty ? "" : " · " + anchor)
         }
 
@@ -182,7 +182,9 @@ struct Library {
         let env = ProcessInfo.processInfo.environment
         let support = FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent("Library/Application Support/Pitch/runtime/" + installed)
-        helper = env[variable].map { URL(fileURLWithPath: $0) } ?? support
+        let bundled = Bundle.main.resourceURL?.appendingPathComponent("runtime/" + installed)
+        helper = env[variable].map { URL(fileURLWithPath: $0) }
+            ?? (PitchApp.isPreview ? bundled : nil) ?? support
         python = URL(fileURLWithPath: env["PITCH_PYTHON"] ?? "/usr/bin/python3")
     }
 
@@ -209,6 +211,13 @@ struct Library {
                 var environment = ProcessInfo.processInfo.environment
                 let search = ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin"]
                 environment["PATH"] = ([environment["PATH"] ?? ""] + search).joined(separator: ":")
+                if PitchApp.isPreview {
+                    let state = FileManager.default.homeDirectoryForCurrentUser
+                        .appendingPathComponent("Library/Application Support/Pitch/v2-preview")
+                    environment["PITCH_STATE_DIR"] = environment["PITCH_STATE_DIR"] ?? state.path
+                    environment["PITCH_FEEDBACK_DB"] = environment["PITCH_FEEDBACK_DB"]
+                        ?? state.appendingPathComponent("feedback.sqlite").path
+                }
                 environment["PYTHONDONTWRITEBYTECODE"] = "1"
                 child.process.environment = environment
                 try child.start()
@@ -440,7 +449,7 @@ struct PitchWindow: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 10) {
                 Image(systemName: "waveform").font(.title).foregroundStyle(.teal).accessibilityHidden(true)
-                Text("Pitch").font(.largeTitle.bold())
+                Text(PitchApp.isPreview ? "Pitch v2 Preview" : "Pitch").font(.largeTitle.bold())
                 Spacer()
                 Button("Refresh", systemImage: "arrow.clockwise", action: model.refresh)
                     .keyboardShortcut("r", modifiers: .command)
@@ -467,8 +476,13 @@ struct PitchWindow: View {
                             Text(receipt).font(.caption).foregroundStyle(.secondary)
                         }
                         Divider().padding(.vertical, 5)
+                        if !detail.context.isEmpty {
+                            Text(detail.context).textSelection(.enabled)
+                        } else {
+                            Text("Copy prompt includes the transcript only.").foregroundStyle(.secondary)
+                        }
                         HStack {
-                            Text("Delivery").font(.headline)
+                            Text("Measurements").font(.headline)
                             Spacer()
                             if model.feedbackAvailable {
                                 MeaningMenu(model: model, current: model.feedback?.recording, cue: nil,
@@ -495,7 +509,7 @@ struct PitchWindow: View {
                                 }
                             }
                         } else {
-                            Text("No delivery context to add. The transcript is available to copy.")
+                            Text("No acoustic measurements for this recording.")
                                 .foregroundStyle(.secondary)
                         }
                     }.padding(.trailing, 8)
@@ -533,6 +547,7 @@ struct PitchWindow: View {
 }
 
 @main struct PitchApp: App {
+    nonisolated static let isPreview = Bundle.main.bundleIdentifier == "local.baran.pitch.preview"
     static let libraryURL = "pitch-dictation://open"
 
     var body: some Scene {

@@ -8,7 +8,7 @@ SUPPORT = Path.home() / "Library/Application Support/Pitch"
 READER = SUPPORT / "meaning/bin/pitch-meaning"
 INTENTS = {"playful", "appreciation", "correction", "question", "instruction", "unsure"}
 TONES = ("positive", "neutral", "frustrated", "sad")
-ACOUSTICS = {"shout", "laughter", "pause", "emphasis", "rising_pitch", "measured_delivery", "voice_reading"}
+ACOUSTICS = {"shout", "laughter", "pause", "emphasis", "rising_pitch", "measured_delivery", "isolated_word", "voice_reading"}
 POLICY = ("Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. "
           "A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may "
           "belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can "

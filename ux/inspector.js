@@ -15,6 +15,7 @@ const cueNames = new Map(Object.entries({
   laughter: 'Laughter',
   rising_pitch: 'Rising pitch',
   emphasis: 'Emphasis',
+  isolated_word: 'Drawn-out sound',
   pause: 'Pause',
   measured_delivery: 'Repeated word',
   voice_reading: 'Phrase delivery estimate'
@@ -24,6 +25,7 @@ let duration = 0;
 let peaks = [];
 let cues = [];
 let sourceTranscript = '';
+let deliveryNote = null;
 let currentCue = null;
 let clipEnd = null;
 let audioURL = null;
@@ -44,8 +46,8 @@ function anchorLabel(cue, text) {
   const words = text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || [];
   const valid = pair => Array.isArray(pair) && pair.length === 2 && pair.every(Number.isSafeInteger) &&
     pair[0] >= 1 && pair[0] <= pair[1] && pair[1] <= words.length;
-  if (valid(cue.words)) return '“' + words.slice(cue.words[0] - 1, cue.words[1]).join(' ') + '”';
   if (valid(cue.betweenWords)) return 'between words ' + cue.betweenWords.join(' and ');
+  if (valid(cue.words)) return '“' + words.slice(cue.words[0] - 1, cue.words[1]).join(' ') + '”';
   return '';
 }
 
@@ -96,6 +98,11 @@ function renderPreview() {
   preview.classList.toggle('empty', !text);
   const context = byId('preview-context');
   const enriched = document.querySelector('input[name="mode"]:checked').value === 'enriched';
+  if (deliveryNote !== null) {
+    context.textContent = text === sourceTranscript ? deliveryNote : '';
+    context.hidden = !enriched || !text || !context.textContent;
+    return;
+  }
   context.hidden = !enriched || !text || cues.length === 0;
   context.textContent = cues.length ? 'Delivery in this recording\n' + cues.map(cue => {
     const sameText = text === sourceTranscript;
@@ -150,6 +157,7 @@ function measure(buffer) {
 function resetAnalysis(message) {
   cues = [];
   sourceTranscript = '';
+  deliveryNote = null;
   currentCue = null;
   playContext.hidden = true;
   if (clipEnd !== null) player.pause();
@@ -391,6 +399,7 @@ async function openBundle(readContents, name) {
     displayRecording(blob, decoded, name);
     transcript.value = bundle.transcript;
     sourceTranscript = bundle.transcript;
+    deliveryNote = typeof bundle.deliveryNote === 'string' ? bundle.deliveryNote : null;
     cues = validated;
     renderCues();
     describeAnalysis();

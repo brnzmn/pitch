@@ -18,13 +18,13 @@ swiftc -O "$root/Sources/PitchAnalyze.swift" -o "$root/plugin/bin/pitch-analyze"
 install -m 700 "$root/plugin/bin/pitch-analyze" "$market/plugin/bin/pitch-analyze"
 install -m 600 "$root/plugin/.codex-plugin/plugin.json" "$market/plugin/.codex-plugin/plugin.json"
 install -m 600 "$root/plugin/hooks/hooks.json" "$market/plugin/hooks/hooks.json"
-install -m 600 "$root/plugin/pitch.py" "$root/plugin/personal_reference.py" "$root/plugin/conversation.py" "$root/plugin/focus.py" "$market/plugin/"
+install -m 600 "$root/plugin/pitch.py" "$root/plugin/personal_reference.py" "$root/plugin/conversation.py" "$root/plugin/focus.py" "$root/plugin/voice_notes.py" "$root/plugin/isolated_word.py" "$market/plugin/"
 install -m 600 "$root/.agents/plugins/marketplace.json" "$market/.agents/plugins/marketplace.json"
 "$codex_bin" plugin marketplace add "$market"
 installed_json=$("$codex_bin" plugin add pitch@pitch-local --json)
 plugin_path=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["installedPath"])' <<< "$installed_json")
 # Stop on a stale plugin cache, even if Codex reported installation success.
-for name in pitch.py personal_reference.py conversation.py focus.py hooks/hooks.json bin/pitch-analyze; do
+for name in pitch.py personal_reference.py conversation.py focus.py voice_notes.py isolated_word.py hooks/hooks.json bin/pitch-analyze; do
     cmp "$market/plugin/$name" "$plugin_path/$name"
 done
 python3 "$root/scripts/install_runtime.py"

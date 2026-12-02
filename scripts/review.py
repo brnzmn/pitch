@@ -27,12 +27,15 @@ def make_review(key, output=None):
         if not audio:
             raise ValueError("Local audio for this take has expired.")
         with contextlib.closing(pitch.state_connection()) as state:
-            cues = [c for c in pitch.analyze(db, [row], 120, state=state, warm=True) if c["kind"] != "speaker_confirmed"]
+            cues = pitch.analyze(db, [row], 120, state=state, warm=True)
+    text = pitch.recording_text(row)
+    note = pitch.context(cues, text)
+    measurements = [c for c in cues if c["kind"] != "speaker_confirmed"]
     with wave.open(io.BytesIO(audio[0]), "rb") as wav:
         duration = wav.getnframes() / wav.getframerate()
     with tempfile.TemporaryDirectory(prefix="pitch-review-") as work:
         bundle = Path(work) / "review.json"
-        bundle.write_text(json.dumps(dict(transcript=pitch.recording_text(row), analysis=dict(duration=duration,cues=cues),
+        bundle.write_text(json.dumps(dict(transcript=text, deliveryNote=note, analysis=dict(duration=duration,cues=measurements),
                                           audioBase64=base64.b64encode(audio[0]).decode("ascii"))))
         if output is None:
             dirname = Path.home() / "Library/Application Support/Pitch/Reviews"
