@@ -64,7 +64,7 @@ def ready(event, proof, dest):
     hist=read(Path(proof['full_context_receipt']))
     if not isinstance(hist,list) or not all(isinstance(turn,list) and len(turn)==2 for turn in hist):
         raise ValueError('Expected chronology of role and observed content')
-    save(dest/'case.json',dict(text=event['text'],history=hist,omitted_earlier_messages=0,at=send,first_visible=min(first_seen[k] for k in event['recordings']),row_visible=first_seen,session=event['session'],turn=event['turn'],item=event['item'],ids=event['recordings'],rows=len(rows),evidence='observer-bracketed original Send; independent context and source receipts',proof=proof,bracket=bounds))
+    save(dest/'case.json',dict(text=event['text'],history=hist,native_source=proof.get('native_source'),submit_timestamp=event['timestamp'],omitted_earlier_messages=0,at=send,first_visible=min(first_seen[k] for k in event['recordings']),row_visible=first_seen,session=event['session'],turn=event['turn'],item=event['item'],ids=event['recordings'],rows=len(rows),evidence='observer-bracketed original Send; independent context and source receipts',proof=proof,bracket=bounds))
     return 'ready'
 
 
@@ -75,7 +75,7 @@ def main():
     for i,e in enumerate(report['slots'],1):
         p=ROOT/'cases'/f'trial-{i:02}'
         p.mkdir(exist_ok=True,parents=True)
-        status=ready(e,proofs.get(e['item']),p)
+        status='ready' if (p/'guarded-ballot.json').exists() else ready(e,proofs.get(e['item']),p)
         statuses.append(dict(case=p.name,status=status,item=e['item']))
     save(ROOT/'source-status.json',dict(slots=statuses,remaining=report['remaining']))
     print(json.dumps(dict(reserved=len(statuses),ready=sum(q['status']=='ready' for q in statuses),pending=report['remaining'])))

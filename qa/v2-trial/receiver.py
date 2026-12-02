@@ -8,7 +8,9 @@ import secrets
 import subprocess
 from inventory import ROOT,read,save
 
-CLI='/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex'
+LIVE_CLI='/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex'
+PINNED=ROOT/'builds/receiver-cli/bin/codex'
+CLI=str(PINNED) if PINNED.is_file() or (ROOT/'receiver-package.json').exists() else LIVE_CLI
 MODEL='gpt-6.2-astra'
 EFFORT='low'
 COMMON='Continue this conversation as the assistant. Reply naturally to the latest user message. Use the supplied conversation and what it establishes. You have no tools in this replay. Do not claim to have performed work you have not done.'
@@ -59,7 +61,7 @@ def run(prompt,developer,model,effort,dest):
 
 def developer(case,cue):
     dev=COMMON
-    if case['history']:
+    if case['history'] and not case.get('native_source'):
         dev+='\n\nEarlier dialogue in chronological order:\n'+json.dumps(case['history'],ensure_ascii=False)
     return dev+('\n\n'+cue if cue else '')
 
@@ -122,7 +124,12 @@ def pair(case):
             if dev not in by_dev:
                 ident=secrets.token_hex(8)
                 dest=ROOT/'generations'/ident
-                by_dev[dev]=(dest,pool.submit(run,data['text'],dev,MODEL,EFFORT,dest))
+                if data.get('native_source'):
+                    from native import run as native_run
+                    future=pool.submit(native_run,data,dev,MODEL,EFFORT,dest)
+                else:
+                    future=pool.submit(run,data['text'],dev,MODEL,EFFORT,dest)
+                by_dev[dev]=(dest,future)
         for version in versions:
             dest,future=by_dev[inputs[version]]
             outputs[version]=(dest.name,future.result())
