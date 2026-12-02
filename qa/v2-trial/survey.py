@@ -61,6 +61,8 @@ def review_sources():
         for key in wanted:
             row=db.execute('select pastedText,formattedText from History where transcriptEntityId=?',(key,)).fetchone()
             if row:by_id[key]=row
+    from novelty import inspect as inspect_novelty
+    registration=read(ROOT/'excluded-conversations.json')
     for e in report['review_queue']:
         k=e['item']
         if k not in ownership:
@@ -70,6 +72,10 @@ def review_sources():
                 continue
             if e['session']==__import__('inventory').PITCH_CHAT:
                 ownership[k]=dict(status='exclude',reason='ongoing Pitch study and prior development conversation')
+                continue
+            novel,family,novelty_reason=inspect_novelty(Path(e['path']),registration)
+            if not novel:
+                ownership[k]=dict(status='exclude',reason=novelty_reason)
                 continue
             ids,why=identify(e,by_id)
             if not ids:
@@ -89,7 +95,7 @@ def review_sources():
             if 'pitch' in first.get('cwd','').lower() and any(term in text for term in ('sheesh','benchmark','trial recording','i am going to say','test the voice')):
                 ownership[k]=dict(status='exclude',reason='ambiguous deliberate acoustics/testing task in the Pitch chat')
                 continue
-            ownership[k]=dict(status='ordinary',recordings=ids,source=why)
+            ownership[k]=dict(status='ordinary',recordings=ids,source=why,lineage_root=family,novelty=novelty_reason)
         if k in proofs or ownership[k]['status']!='ordinary':continue
         send=e.get('started')
         if not send or not 0<=e['at']-send<=12.5:continue
