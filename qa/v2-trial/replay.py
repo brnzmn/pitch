@@ -56,8 +56,13 @@ def run(case,version):
         start=data['first_visible']
         # The worker may start when the first target take becomes available.
         future=[]
+        def available(row):
+            recorded=data.get('row_visible',{})
+            if 'row_visible' in data:
+                return recorded.get(row['transcriptEntityId'],start)
+            return finish(row)
         for row in rows:
-            if finish(row)<=start:
+            if available(row)<=start:
                 db.execute('insert into History values (?,?,?,?,?,?,?,?,?,?)',tuple(row))
             else:
                 future.append(row)
@@ -71,8 +76,8 @@ def run(case,version):
         try:
             def pace(target):
                 time.sleep(max(0,started+target-start-time.monotonic()))
-            for row in sorted(future,key=finish):
-                pace(finish(row))
+            for row in sorted(future,key=available):
+                pace(available(row))
                 db.execute('insert into History values (?,?,?,?,?,?,?,?,?,?)',tuple(row))
                 db.commit()
             pace(data['at'])

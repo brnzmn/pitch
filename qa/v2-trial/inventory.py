@@ -149,8 +149,9 @@ def main():
     for e in sorted(items,key=lambda q:(q['at'],q['item'])):
         recent = rows[bisect.bisect_left(starts,e['at']-3700):bisect.bisect_right(starts,e['at']+3)]
         exact, edited = link(recent,e)
-        if exact or edited:
-            linked.append(dict(**e, exact=exact,possible_edited=edited, has_audio=len(exact)==1 and all(by_id[k]['audio_bytes'] for k in exact[0])))
+        near=[r['transcriptEntityId'] for r in recent if target(r) and -3<=e['at']-finish(r)<=102]
+        if exact or edited or args.prospective and near:
+            linked.append(dict(**e, exact=exact,possible_edited=edited, nearby_recordings=near,has_audio=len(exact)==1 and all(by_id[k]['audio_bytes'] for k in exact[0])))
     if args.prospective:
         reviews = read(ROOT/'ownership.json') if (ROOT/'ownership.json').exists() else {}
         slots, seen = [], set()
@@ -163,12 +164,15 @@ def main():
             if choice.get('status')!='ordinary' or not choice.get('recordings'):
                 # Chronological reservation cannot skip an unresolved earlier send.
                 break
-            if not set(choice['recordings']) <= set(by_id):
+            if not set(choice['recordings']) <= set(e['nearby_recordings']+sum(e['exact']+e['possible_edited'],[])):
                 raise ValueError('Unrecognized capture')
             seen.add(e['session'])
             slots.append(dict(**e,recordings=choice['recordings'],history_status='requires observer bracket',audio_status='retained' if all(by_id[k]['audio_bytes'] for k in choice['recordings']) else 'missing'))
             if len(slots)==24:
                 break
+        existing=read(ROOT/'prospective.json')['slots'] if (ROOT/'prospective.json').exists() else []
+        if [(e['item'],e['recordings']) for e in slots[:len(existing)]]!=[(e['item'],e['recordings']) for e in existing]:
+            raise RuntimeError('Reserved sample changed; reconcile original receipts before proceeding')
         save(ROOT/'prospective.json',dict(at=at,scan=scan,review_queue=linked,slots=slots,remaining=24-len(slots)))
         print('Prospective submissions requiring review:',len(linked),'reserved:',len(slots))
         return
