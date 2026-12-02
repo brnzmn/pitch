@@ -2,7 +2,10 @@
 """Attach bounded local acoustic observations to the dictation that produced a prompt."""
 import argparse
 import contextlib
+from dataclasses import dataclass
 import datetime as dt
+import errno
+import fcntl
 import hashlib
 import json
 import math
@@ -338,7 +341,242 @@ def capture_key(row, analyzer, aligner):
                               model_stamp(os.environ.get("PITCH_NEUTRAL_REFERENCE", SUPPORT / "Pitch/calibration/normal.wav")), 3]))
 
 
-def analyze(db, rows, budget, state=None, warm=False):
+@dataclass
+class Preparation:
+    status: str
+    cues: list
+    stages: dict
+    retry_after: float = 0
+
+
+def read_preparation(state, key):
+    row = state.execute("SELECT status,cues,stages,retry_after FROM preparation WHERE capture=?", (key,)).fetchone()
+    if row is None:
+        return None
+    status, cues, stages, retry_after = row
+    try:
+        cues, stages = json.loads(cues), json.loads(stages)
+    except ValueError:
+        return None
+    if isinstance(cues, list) and all(isinstance(cue, dict) for cue in cues) and isinstance(stages, dict):
+        return Preparation(status, cues, stages, retry_after)
+    return None
+
+
+def save_preparation(state, key, result):
+    with state:
+        state.execute("INSERT OR REPLACE INTO preparation VALUES (?,?,?,?,?)",
+                      (key, result.status, json.dumps(result.cues), json.dumps(result.stages), result.retry_after))
+
+
+def anchor_count(cues):
+    fields = {"focusWord", "words", "betweenWords", "afterWord", "beforeWord"}
+    return sum(bool(cue.keys() & fields) for cue in cues)
+
+
+def checkpoint_anchor(cues, text):
+    # A rise or a whole-window reading can have indices without supporting the
+    # short word or event that Send is waiting for.
+    words = WORD.findall(text)
+    for cue in cues:
+        if cue.get("kind") not in {"emphasis", "laughter", "isolated_word"}:
+            continue
+        if cue.keys() & {"focusWord", "betweenWords", "afterWord", "beforeWord"}:
+            return True
+        span = cue.get("words")
+        if isinstance(span, list) and len(span) == 2 and all(type(index) is int for index in span):
+            first, last = span
+            if (1 <= first <= last <= len(words) and last - first < 8
+                    and len(" ".join(words[first - 1:last])) <= 72):
+                return True
+    return False
+
+
+def ready_preparation(result, warm, text):
+    if result is None:
+        return False
+    if result.status == "complete":
+        return True
+    if warm:
+        return result.retry_after > time.time()
+    return checkpoint_anchor(result.cues, text)
+
+
+@contextlib.contextmanager
+def preparation_lock(state, key):
+    # One lock file shared by the hook and worker. A capture gets its own byte
+    # range without creating a file per take. The OS releases it on process exit.
+    store = Path(state.execute("PRAGMA database_list").fetchone()[2]).parent
+    byte = int(key[:12], 16)
+    with (store / "preparation.lock").open("a+b") as lock:
+        try:
+            fcntl.lockf(lock, fcntl.LOCK_EX | fcntl.LOCK_NB, 1, byte, os.SEEK_SET)
+        except OSError as exc:
+            if exc.errno not in (errno.EACCES, errno.EAGAIN):
+                raise
+            yield False
+        else:
+            yield True
+
+
+def run_stage(name, stages, stage):
+    start = time.monotonic()
+    status = "ok"
+    try:
+        return stage()
+    except (TimeoutError, subprocess.TimeoutExpired):
+        status = "timeout"
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError):
+        status = "error"
+    finally:
+        stages[name] = {"status": status, "ms": round((time.monotonic() - start) * 1000)}
+    return None
+
+
+def core_analysis(db, row, path, analyzer, deadline, env):
+    if deadline - time.monotonic() < .05:
+        raise TimeoutError()
+    wav = db.execute("SELECT audio FROM History WHERE transcriptEntityId=? AND length(audio) BETWEEN 44 AND ?",
+                     (row["transcriptEntityId"], MAX_BYTES)).fetchone()
+    if not wav or not isinstance(wav[0], bytes) or wav[0][:4] != b"RIFF" or wav[0][8:12] != b"WAVE":
+        raise ValueError("Recording audio unavailable")
+    path.write_bytes(wav[0])
+    info = tool_json(analyzer, path, deadline, env)
+    return info["duration"], clean_cues(info), voiced_frames(info)
+
+
+def align_cues(aligner, path, text, base_cues, voiced, deadline):
+    aligned = tool_json(aligner, path, deadline)
+    words = aligned["words"]
+    cues = [cue.copy() for cue in base_cues]
+    if "voiced" in aligned:
+        measured = voiced_frames({"voiced": aligned["voiced"], "duration": MAX_CAPTURE})
+    else:
+        measured = voiced
+    if voiced and repeat_candidate(text):
+        cues.extend(repeat_cues(words, measured, text))
+    word_positions(words, text, cues, 0)
+    focused = focus.focus_cues(words, measured, text)
+    # Keep the more specific word measurement for the same accent.
+    cues = [cue for cue in cues if cue["kind"] != "emphasis" or not any(
+        cue["start"] < item["end"] and item["start"] < cue["end"] for item in focused)]
+    return words, cues + focused
+
+
+def extra_effort(effort, path, duration, deadline, env):
+    result = tool_json(effort, path, deadline, env)
+    if result.get("status") != "ok":
+        return None
+    if abs(result["duration"] - duration) >= .15:
+        raise ValueError("Effort duration mismatch")
+    return [cue for cue in clean_cues(result) if cue["kind"] == "shout"]
+
+
+def extra_laughter(laugher, path, duration, deadline, cues):
+    result = tool_json(laugher, path, deadline)
+    if abs(result["duration"] - duration) >= .15:
+        raise ValueError("Laughter duration mismatch")
+    events = []
+    for event in clean_cues(result):
+        if event["kind"] == "laughter" and not any(
+                cue["kind"] == "laughter" and cue["start"] <= event["end"] + .12
+                and event["start"] <= cue["end"] + .12 for cue in cues + events):
+            events.append(event)
+    return events
+
+
+def prepare(db, row, path, tools, reference, deadline, full, single, publish):
+    analyzer, aligner, laugher, reader, effort = tools
+    env = {**os.environ, "PITCH_NEUTRAL_REFERENCE": reference}
+    stages = {}
+    core = run_stage("core", stages, lambda: core_analysis(db, row, path, analyzer, deadline, env))
+    if core is None:
+        return Preparation("failed", [], stages)
+    duration, cues, voiced = core
+    publish(Preparation("core", cues, stages))
+    words = []
+    text = recording_text(row)
+    if (cues or voiced) and aligner.is_file():
+        aligned = run_stage("alignment", stages, lambda: align_cues(aligner, path, text, cues, voiced, deadline))
+        if aligned is not None:
+            words, cues = aligned
+            stages["alignment"]["anchors"] = anchor_count(cues)
+            if checkpoint_anchor(cues, text):
+                publish(Preparation("aligned", cues, stages))
+    else:
+        stages["alignment"] = {"status": "unavailable" if cues or voiced else "no_signal"}
+
+    additions = []
+    if effort and effort.is_file() and reference:
+        limit = min(deadline, time.monotonic() + (30 if full else .9))
+        learned = run_stage("effort", stages, lambda: extra_effort(effort, path, duration, limit, env))
+        if learned is not None:
+            cues = [cue for cue in cues if cue["kind"] != "shout"]
+            additions.extend(learned)
+        elif stages["effort"]["status"] == "ok":
+            stages["effort"]["status"] = "abstain"
+    elif effort and effort.is_file():
+        stages["effort"] = {"status": "uncalibrated"}
+    if laugher and laugher.is_file():
+        if full or (single and duration <= 8):
+            limit = min(deadline, time.monotonic() + (45 if full else 1.0))
+            events = run_stage("laughter", stages, lambda: extra_laughter(laugher, path, duration, limit, cues))
+            if events is not None:
+                additions.extend(events)
+        else:
+            stages["laughter"] = {"status": "deferred"}
+    if reader and reader.is_file():
+        limit = min(deadline, time.monotonic() + (35 if full else 1.1))
+        readings = run_stage("phrase", stages, lambda: conversation.windows(tool_json(reader, path, limit), duration))
+        if readings is not None:
+            additions.extend(readings)
+    if words and additions:
+        word_positions(words, text, additions, 0)
+    elif additions and stages["alignment"]["status"] == "no_signal" and aligner.is_file():
+        aligned = run_stage("alignment", stages,
+                            lambda: align_cues(aligner, path, text, additions, voiced, deadline))
+        if aligned is not None:
+            _, additions = aligned
+            stages["alignment"]["anchors"] = anchor_count(additions)
+    complete = not any(stage["status"] in {"timeout", "error", "deferred"} for stage in stages.values())
+    return Preparation("complete" if complete else "partial", cues + additions, stages)
+
+
+def get_preparation(state, key, text, deadline, warm, wait_for_cache, compute):
+    while True:
+        cached = read_preparation(state, key)
+        if ready_preparation(cached, warm, text):
+            return cached, "cache" if cached.status == "complete" else "checkpoint"
+        with preparation_lock(state, key) as acquired:
+            # The prior owner may have completed between the read and the lock.
+            if acquired:
+                cached = read_preparation(state, key)
+                if ready_preparation(cached, warm, text):
+                    return cached, "cache" if cached.status == "complete" else "checkpoint"
+                if deadline - time.monotonic() < .05:
+                    return cached, "deadline"
+
+                def publish(result):
+                    if warm and (cached is None or not checkpoint_anchor(cached.cues, text)):
+                        save_preparation(state, key, result)
+
+                result = compute(publish)
+                # A warm retry may fail after an earlier run verified the anchor.
+                if cached and cached.cues and (result.status == "failed" or (
+                        checkpoint_anchor(cached.cues, text) and not checkpoint_anchor(result.cues, text))):
+                    result = Preparation("partial", cached.cues, result.stages)
+                if warm:
+                    if result.status != "complete":
+                        result.retry_after = time.time() + 20
+                    save_preparation(state, key, result)
+                return result, "warm" if warm else "cold"
+        remaining = deadline - time.monotonic()
+        if not wait_for_cache or remaining < .05:
+            return read_preparation(state, key), "in_flight"
+        time.sleep(min(.05, remaining))
+
+
+def analyze(db, rows, budget, state=None, warm=False, diagnostics=None, wait_for_cache=True):
     analyzer = os.environ.get("PITCH_ANALYZER", Path(__file__).parent / "bin/pitch-analyze")
     aligner = Path(os.environ.get("PITCH_ALIGNER", DEFAULT_ALIGNER))
     laugh_path = os.environ.get("PITCH_LAUGHER", str(SUPPORT / "Pitch/laugh/bin/pitch-laugh"))
@@ -347,98 +585,49 @@ def analyze(db, rows, budget, state=None, warm=False):
     reader = Path(reader_path) if reader_path else None
     effort_path = os.environ.get("PITCH_EFFORT", str(SUPPORT / "Pitch/effort/bin/pitch-effort"))
     effort = Path(effort_path) if effort_path else None
+    tools = analyzer, aligner, laugher, reader, effort
     deadline = time.monotonic() + budget
-    segments = []
+    model_files = [model_stamp(tool) if tool else None for tool in (laugher, reader, effort)]
+    captures = []
+    for row in rows:
+        reference = reference_for(db, row["transcriptEntityId"])
+        key = digest(json.dumps([capture_key(row, analyzer, aligner), reference, model_files, 13]))
+        cached = read_preparation(state, key) if state is not None else None
+        captures.append((row, recording_text(row), reference, key, cached))
+    pending = sum(not ready_preparation(cached, warm, text) for _, text, _, _, cached in captures)
+    delivery = []
+    offset = 0
     with tempfile.TemporaryDirectory(prefix="pitch-") as tmp:
-        for idx, row in enumerate(rows, 1):
-            reference = reference_for(db, row["transcriptEntityId"])
-            model_files = [model_stamp(tool) for tool in (laugher, reader, effort) if tool]
-            key = digest(json.dumps([capture_key(row, analyzer, aligner), reference, model_files, 12]))
-            text = recording_text(row)
-            cached = state.execute("SELECT cues FROM prepared WHERE capture = ?", (key,)).fetchone() if state else None
-            if state and not cached:
-                cached = state.execute("SELECT cues FROM partial_prepared WHERE capture=? AND retry_after>?",
-                                       (key, time.time())).fetchone()
-            if cached:
-                segments.append((None, text, json.loads(cached[0]), key, [], True))
-                continue
-            complete = True
-            wav = db.execute("SELECT audio FROM History WHERE transcriptEntityId = ? AND length(audio) BETWEEN 44 AND ?",
-                             (row["transcriptEntityId"], MAX_BYTES)).fetchone()
-            if not wav or not isinstance(wav[0], bytes) or wav[0][:4] != b"RIFF" or wav[0][8:12] != b"WAVE":
-                raise ValueError("Recording audio unavailable")
-            path = Path(tmp) / f"capture-{idx}.wav"
-            path.write_bytes(wav[0])
-            info = tool_json(analyzer, path, deadline, {**os.environ, "PITCH_NEUTRAL_REFERENCE": reference})
-            cues = clean_cues(info)
-            if effort and effort.is_file() and reference:
-                try:
-                    effort_deadline = min(deadline - 2, time.monotonic() + (30 if budget > 10 else .9))
-                    scored = tool_json(effort, path, effort_deadline,
-                                       {**os.environ, "PITCH_NEUTRAL_REFERENCE": reference})
-                    if scored.get("status") == "ok" and abs(scored["duration"] - info["duration"]) < .15:
-                        learned = [c for c in clean_cues(scored) if c["kind"] == "shout"]
-                        cues = [c for c in cues if c["kind"] != "shout"] + learned
-                except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
-                    complete = False
-            # A second, independently trained event model improves speech-mixed laughs.
-            # Always reserve time for the word aligner and for other submitted takes.
-            if laugher and laugher.is_file() and (warm or budget > 10 or (len(rows) == 1 and info["duration"] <= 8)):
-                extra_deadline = min(deadline - 1.2, time.monotonic() + (45 if budget > 10 else 1.0))
-                try:
-                    extra = tool_json(laugher, path, extra_deadline)
-                    if abs(extra["duration"] - info["duration"]) < .15:
-                        for event in clean_cues(extra):
-                            if event["kind"] != "laughter":
-                                continue
-                            overlaps = any(c["kind"] == "laughter" and
-                                           c["start"] <= event["end"] + .12 and event["start"] <= c["end"] + .12 for c in cues)
-                            if not overlaps:
-                                cues.append(event)
-                except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
-                    complete = False
-            if reader and reader.is_file():
-                # Preserve enough synchronous time for alignment. Warming and replay
-                # can cover longer mixed dictations without delaying the host submit.
-                reader_deadline = min(deadline - 1.1, time.monotonic() + (35 if budget > 10 else 1.1))
-                try:
-                    reading = tool_json(reader, path, reader_deadline)
-                    cues.extend(conversation.windows(reading, info["duration"]))
-                except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
-                    complete = False
-            segments.append((path, text, cues, key, voiced_frames(info), complete))
-        # Preserve acoustics for all matched recordings before doing optional alignment.
-        delivery = []
-        offset = 0
-        for idx, (path, text, cues, key, voiced, complete) in enumerate(segments, 1):
-            repeats = voiced and repeat_candidate(text)
-            if path and (cues or voiced) and aligner.is_file():
-                try:
-                    aligned = tool_json(aligner, path, deadline)
-                    words = aligned.get("words", [])
-                    if "voiced" in aligned:
-                        voiced = voiced_frames({"voiced": aligned["voiced"], "duration": MAX_CAPTURE})
-                    if repeats:
-                        cues.extend(repeat_cues(words, voiced, text))
-                    word_positions(words, text, cues, 0)
-                    focused = focus.focus_cues(words, voiced, text)
-                    # Keep the more specific word measurement for the same accent.
-                    cues[:] = [c for c in cues if c["kind"] != "emphasis" or not any(
-                        c["start"] < item["end"] and item["start"] < c["end"] for item in focused)]
-                    cues.extend(focused)
-                except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, TimeoutError):
-                    complete = False
-            if path and warm:
-                with state:
-                    if complete:
-                        state.execute("INSERT OR REPLACE INTO prepared VALUES (?, ?)", (key, json.dumps(cues)))
-                        state.execute("DELETE FROM partial_prepared WHERE capture=?", (key,))
-                    else:
-                        state.execute("INSERT OR REPLACE INTO partial_prepared VALUES (?, ?, ?)",
-                                      (key, json.dumps(cues), time.time() + 20))
+        for idx, (row, text, reference, key, cached) in enumerate(captures, 1):
+            started = time.monotonic()
+            if ready_preparation(cached, warm, text):
+                result = cached
+                source = "cache" if cached.status == "complete" else "checkpoint"
+            else:
+                # A single slow take cannot spend another one’s remaining budget.
+                take_deadline = started + (deadline - started) / pending if pending > 1 and not warm and state else deadline
+                pending -= 1
+                path = Path(tmp) / f"capture-{idx}.wav"
+
+                def compute(publish):
+                    result = prepare(db, row, path, tools, reference, take_deadline, warm or budget > 10,
+                                     len(rows) == 1, publish)
+                    if result.status == "failed" and state is None:
+                        raise ValueError("Recording analysis unavailable")
+                    return result
+
+                if state is None:
+                    result, source = compute(lambda _: None), "replay"
+                else:
+                    result, source = get_preparation(state, key, text, take_deadline, warm, wait_for_cache, compute)
+            cues = [cue.copy() for cue in result.cues] if result else []
+            if diagnostics is not None:
+                diagnostics.append({"recording": idx, "source": source, "status": result.status if result else "unavailable",
+                                    "stages": result.stages if result else {}, "anchors": anchor_count(cues),
+                                    "ms": round((time.monotonic() - started) * 1000)})
             # Personal confirmation can change after inference; never cache it as a model reading.
             word_count = len(tokens(text))
-            labels = conversation.confirmed(rows[idx - 1]["transcriptEntityId"], float(rows[idx - 1]["duration"]))
+            labels = conversation.confirmed(row["transcriptEntityId"], float(row["duration"]))
             for label in labels:
                 if word_count:
                     label["takeWords"] = [1, word_count]
@@ -447,7 +636,7 @@ def analyze(db, rows, budget, state=None, warm=False):
                                   and round(c["start"], 2) == round(label["start"], 2)
                                   and round(c["end"], 2) == round(label["end"], 2)), None)
                     if match:
-                        label.update({k: match[k] for k in ("words","betweenWords","afterWord","beforeWord") if k in match})
+                        label.update({k: match[k] for k in ("words", "betweenWords", "afterWord", "beforeWord") if k in match})
             cues.extend(labels)
             for cue in cues:
                 for field in ("words", "betweenWords", "takeWords"):
@@ -474,7 +663,7 @@ def warm_recent():
         count = 0
         for row in rows:
             if recording_text(row) and -3 <= now - times(row)[1] <= FRESH_SECONDS:
-                analyze(db, [row], 90, state=state, warm=True)
+                analyze(db, [row], 90, state=state, warm=True, wait_for_cache=False)
                 count += 1
         return count
 
@@ -511,6 +700,9 @@ def state_connection():
     db.execute("CREATE TABLE IF NOT EXISTS turns (turn TEXT PRIMARY KEY, prompt TEXT NOT NULL, context TEXT NOT NULL)")
     db.execute("CREATE TABLE IF NOT EXISTS prepared (capture TEXT PRIMARY KEY, cues TEXT NOT NULL)")
     db.execute("CREATE TABLE IF NOT EXISTS partial_prepared (capture TEXT PRIMARY KEY, cues TEXT NOT NULL, retry_after REAL NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS preparation (capture TEXT PRIMARY KEY, status TEXT NOT NULL,"
+               " cues TEXT NOT NULL, stages TEXT NOT NULL, retry_after REAL NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS turn_diagnostics (turn TEXT PRIMARY KEY, details TEXT NOT NULL)")
     return db
 
 
@@ -544,7 +736,12 @@ def hook(event):
                 if owners[0] and all(owner == owners[0] for owner in owners) and owners[0][0] in (turn, legacy):
                     return already_sent(state, owners[0][0], prompt_hash) or ""
                 return ""
-            observed = context(analyze(db, rows, 7.5, state=state), prompt, recordings=len(rows))
+            recordings = []
+            observed = context(analyze(db, rows, 7.5, state=state, diagnostics=recordings), prompt, recordings=len(rows))
+        failed_without_context = not observed and any(
+            recording["status"] in {"failed", "unavailable"} for recording in recordings)
+        diagnostics = json.dumps({"match": "exact", "recordings": recordings,
+                                  "context": "ready" if observed else "unavailable" if failed_without_context else "empty"})
         # Serialize claims only after inference. Failures can retry and another
         # chat cannot claim any portion of this group a second time.
         with state:
@@ -552,8 +749,10 @@ def hook(event):
             cached = already_sent(state, turn, prompt_hash)
             if cached is not None:
                 return cached
-            state.executemany("INSERT INTO claims VALUES (?, ?)", ((key, turn) for key in ids))
-            state.execute("INSERT INTO turns VALUES (?, ?, ?)", (turn, prompt_hash, observed))
+            state.execute("INSERT OR REPLACE INTO turn_diagnostics VALUES (?, ?)", (turn, diagnostics))
+            if not failed_without_context:
+                state.executemany("INSERT INTO claims VALUES (?, ?)", ((key, turn) for key in ids))
+                state.execute("INSERT INTO turns VALUES (?, ?, ?)", (turn, prompt_hash, observed))
         return observed
 
 
