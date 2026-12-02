@@ -112,7 +112,9 @@ h1 em {
   background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 600; text-decoration: none;
 }
 .open-app:hover { background: white; }
-.app-launch p { flex: 1 1 10rem; margin: 0; max-width: 24em; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.app-launch p { flex: 1 1 100%; margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.app-launch p a, .preview-help a { color: inherit; text-underline-offset: .15em; }
+.app-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); font-size: 15px; text-underline-offset: .2em; }
 .app-launch code { font: inherit; white-space: nowrap; }
 
 /* Player */
@@ -251,6 +253,42 @@ h1 em {
 .status { margin: 10px 0 0; min-height: 1.4em; font-size: 13px; color: var(--muted); }
 .player[data-state="error"] .status { color: var(--vermilion-hi); }
 
+/* Original dictation and the two responses it received */
+.comparison { margin-top: clamp(36px, 7vw, 88px); padding: clamp(24px, 4vw, 48px) 0; border-top: 1px solid var(--line-2); scroll-margin-top: 12px; }
+.comparison .eyebrow { color: var(--mint); font-size: 14px; }
+.comparison-intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; gap: 20px clamp(28px, 5vw, 78px); margin-top: 16px; }
+.comparison h2 { margin: 0; font-size: clamp(3rem, 5.9vw, 5.5rem); font-weight: 500; letter-spacing: -.05em; line-height: .96; }
+.comparison h2 em { font-family: var(--serif); color: var(--mint); font-weight: 400; }
+.real-clip { margin: 0; max-width: 33rem; }
+.real-clip figcaption, .reply-question p, .result-body p { margin: 0; color: var(--ink-2); font-size: 1rem; line-height: 1.55; }
+.real-clip audio { display: block; width: 100%; margin-top: 14px; }
+.clip-transcript { margin: 8px 0 0; color: var(--ink-2); }
+.clip-transcript span { border-bottom: 1px solid var(--mint); }
+.clip-transcript span.sounding { background: var(--mint); color: var(--bg); }
+.reply-question { margin-top: clamp(28px, 4vw, 48px); }
+.reply-question h3, .result-body h3 { margin: 0 0 6px; font-size: clamp(1.45rem, 2.4vw, 2.1rem); line-height: 1.18; letter-spacing: -.04em; font-weight: 520; }
+.reply-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+.reply { padding: clamp(16px, 2.2vw, 28px); border: 1px solid var(--line-2); border-radius: 16px; background: var(--panel); }
+.reply h4, .heard-note span { display: block; margin: 0; font: 550 14px/1.35 var(--sans); color: var(--ink-2); }
+.reply blockquote { margin: 12px 0 0; color: var(--ink); line-height: 1.55; }
+.reply blockquote p { margin: 0; }
+.reply blockquote p + p { margin-top: .5em; }
+.reply-actions:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; }
+.reply-actions button { min-height: 44px; padding: 8px 17px; border: 1px solid var(--line-2); border-radius: 99px; font: 500 .95rem/1.35 var(--sans); background: transparent; cursor: pointer; }
+.reply-actions button:hover { border-color: var(--ink-2); }
+.reply-actions button[aria-pressed="true"] { border-color: var(--mint); color: var(--bg); background: var(--mint); }
+.reveal { margin-top: 12px; }
+.reveal summary { width: fit-content; padding: 9px 0; color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.reveal summary:hover { color: var(--ink); }
+.reveal .reveal-open, .reveal[open] .reveal-closed { display: none; }
+.reveal[open] .reveal-open { display: inline; }
+.result-body { max-width: 50rem; margin: 16px 0 0; padding: 4px 0 4px clamp(16px, 2.5vw, 28px); border-left: 2px solid var(--mint); }
+.result-body p + p { margin-top: 12px; }
+.heard-note { margin: 18px 0; color: var(--mint-hi); font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.17; }
+.heard-note span { margin-bottom: 6px; }
+.result-body .study-result { font-size: .94rem; }
+.preview-help { margin: 0; padding: 14px 0; color: var(--ink-2); }
+
 /* Footer */
 .foot {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px;
@@ -320,6 +358,8 @@ h1 em {
   .foot { gap: 4px 18px; }
   .foot-note { margin-left: 0; }
   .how-inner { padding: 22px 18px 24px; }
+  .comparison-intro, .reply-pair { grid-template-columns: minmax(0, 1fr); }
+  .reply-actions button { padding-inline: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

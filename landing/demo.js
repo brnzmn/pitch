@@ -24,6 +24,7 @@
   const cueTime = $("cue-time");
   const cueDetail = $("cue-detail");
   const radios = Array.from(document.querySelectorAll('input[name="take"]'));
+  const excerpt = $("sheesh-audio");
 
   let active = "furious";
   let state = "idle";
@@ -69,6 +70,7 @@
     a.src = t.src;
     t.audio = a;
     t.failed = false;
+    a.addEventListener("play", () => excerpt.pause());
     a.addEventListener("loadedmetadata", () => { if (key === active) { syncDuration(); render(); } });
     a.addEventListener("playing", () => { if (key === active) setState("playing"); });
     a.addEventListener("waiting", () => { if (key === active && !a.paused) setState("loading"); });
@@ -322,6 +324,28 @@
     });
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeTag);
+
+  excerpt.addEventListener("play", () => {
+    for (const performance of Object.values(TAKES)) performance.audio.pause();
+  });
+  const word = $("sheesh-word");
+  function highlightWord() {
+    // The six-second excerpt starts at 17.62 s in the source.
+    word.classList.toggle("sounding", !excerpt.paused && excerpt.currentTime >= 3.50 && excerpt.currentTime < 4.22);
+  }
+  for (const event of ["timeupdate", "play", "pause", "ended"]) excerpt.addEventListener(event, highlightWord);
+
+  const actions = $("reply-actions");
+  const choices = actions.querySelectorAll("button");
+  const result = $("reply-result");
+  actions.hidden = false;
+  for (const button of choices) {
+    button.addEventListener("click", () => {
+      for (const choice of choices) choice.setAttribute("aria-pressed", String(choice === button));
+      result.open = true;
+      $("result-title").focus();
+    });
+  }
 
   // How it works dialog. Native <dialog> closes on Escape; the fallback mirrors it.
   const dlg = $("how");

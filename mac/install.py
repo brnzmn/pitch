@@ -47,7 +47,11 @@ def build(target, preview=False):
             copy_runtime(resources / "runtime", analyzer)
             plist["CFBundleIdentifier"] = bundle_id
             plist["CFBundleDisplayName"] = plist["CFBundleName"] = "Pitch v2 Preview"
-            plist.pop("CFBundleURLTypes", None)
+            plist["CFBundleURLTypes"] = [{
+                "CFBundleURLName": bundle_id + ".library",
+                "CFBundleTypeRole": "Viewer",
+                "CFBundleURLSchemes": ["pitch-v2-preview"],
+            }]
         (contents / "Info.plist").write_bytes(plistlib.dumps(plist))
         run("xcrun", "swiftc", "-parse-as-library", "-O", "-target",
             f"{platform.machine()}-apple-macos14.0", SOURCE / "Pitch.swift", "-o", binary)

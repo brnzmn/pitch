@@ -4,7 +4,7 @@ Pitch lets a Codex reply take account of how you said something in Wispr Flow. I
 
 Try the audio demo or launch the installed Mac app at [pitch.prtkl.co](https://pitch.prtkl.co/) or [pitch.prtkl.ai](https://pitch.prtkl.ai/).
 
-**Pitch v2 Preview** is installed alongside Pitch on Baran’s Mac. Open it from Spotlight, select a Wispr recording, and use **Copy prompt** to take the short delivery note into a chat. **Open waveform** plays the exact passage. Everyday Codex chats use the 0.3.1 hook during the blind comparison. [Build, results and trial](docs/team/2026-12-02-pitch-v2.md)
+**Pitch v2 Preview** is installed alongside Pitch on Baran’s Mac. Use **Open v2 on Mac** on the landing page or open it from Spotlight. Select a Wispr recording and use **Copy prompt** to take the short delivery note into a chat. **Open waveform** plays the exact passage. Anyone can listen to the “sheesh” clip and compare the two replies in a browser. Everyday Codex chats use the 0.3.1 hook during the blind comparison. [Try the comparison](https://pitch.prtkl.co/#v2) · [Build, results and trial](docs/team/2026-12-02-pitch-v2.md)
 
 ## Use it
 

@@ -548,10 +548,10 @@ struct PitchWindow: View {
 
 @main struct PitchApp: App {
     nonisolated static let isPreview = Bundle.main.bundleIdentifier == "local.baran.pitch.preview"
-    static let libraryURL = "pitch-dictation://open"
+    static let libraryURL = isPreview ? "pitch-v2-preview://open" : "pitch-dictation://open"
 
     var body: some Scene {
-        Window("Pitch", id: "library") { PitchWindow() }
+        Window(Self.isPreview ? "Pitch v2 Preview" : "Pitch", id: "library") { PitchWindow() }
             .defaultSize(width: 680, height: 540)
             .windowResizability(.contentMinSize)
             .handlesExternalEvents(matching: [Self.libraryURL])

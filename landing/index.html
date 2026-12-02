@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pitch · Are you fucking kidding me?</title>
-  <meta name="description" content="Pitch gives Codex the delivery behind your Wispr Flow dictation.">
+  <meta name="description" content="Hear how Pitch v2 handles a drawn-out “sheesh” and compare two real Codex replies to the same dictation.">
   <meta name="theme-color" content="#161514">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,15 +35,16 @@
         <div class="hero-copy">
           <p class="lede">You could say it grinning. You could say it through your teeth. Pitch gives Codex the delivery behind your Wispr&nbsp;Flow dictation.</p>
           <div class="app-launch">
-            <a class="open-app" href="pitch-dictation://open" aria-describedby="launch-help">Open Pitch</a>
-            <p id="launch-help">Requires the installed Mac app. Open Pitch with Spotlight or from <code>~/Applications</code> in Finder.</p>
+            <a class="open-app" href="#v2">Try the “sheesh” comparison</a>
+            <a class="app-link" href="pitch-v2-preview://open" aria-describedby="launch-help">Open v2 on Mac</a>
+            <p id="launch-help">Requires the installed Pitch v2 Preview. Using the original? <a href="pitch-dictation://open">Open Pitch 0.3.1</a>.</p>
           </div>
         </div>
       </section>
 
       <section class="player" id="player" data-state="idle" data-take="furious" aria-labelledby="player-title">
         <div class="player-head">
-          <p class="eyebrow" id="player-title">Same line, two performances</p>
+          <p class="eyebrow" id="player-title">Same line, two synthesized performances</p>
           <fieldset class="takes">
             <legend class="visually-hidden">Choose a performance</legend>
             <label class="take">
@@ -89,12 +90,56 @@
 
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </section>
+
+      <section id="v2" class="comparison" aria-labelledby="comparison-title">
+        <p class="eyebrow">Pitch v2 · Blind comparison</p>
+        <div class="comparison-intro">
+          <h2 id="comparison-title">One <em>“sheesh.”</em><br>Two replies.</h2>
+          <figure class="real-clip">
+            <figcaption>Baran was joking when he told Codex it should be president. This six-second clip comes from a longer dictation in which he retells the moment and asks whether Pitch is worth building.</figcaption>
+            <audio id="sheesh-audio" controls preload="metadata" src="assets/sheesh.m4a" aria-label="Play Baran’s six-second dictation excerpt"></audio>
+            <p class="clip-transcript">“Laughing in a <span id="sheesh-word">‘sheesh’</span> type of manner.”</p>
+          </figure>
+        </div>
+        <div class="reply-question">
+          <h3 id="reply-question">Which reply would you rather get?</h3>
+          <p>Listen to the clip, then pick the answer you’d want Codex to send back. Both excerpts answer the same dictation.</p>
+        </div>
+        <div class="reply-pair">
+          <article class="reply" aria-labelledby="reply-a">
+            <h4 id="reply-a">Reply A</h4>
+            <blockquote><p>My opinion: I’d build Pitch. […]</p><p>The voice note that came through marks a drawn-out sound around “sheesh.” Your explanation adds the part I was missing: you were laughing as you said it. In the president example, I’d take that as a cue to join the joke. “Ha, imagine the cabinet meetings” fits the moment better than a solemn “thank you.”</p></blockquote>
+          </article>
+          <article class="reply" aria-labelledby="reply-b">
+            <h4 id="reply-b">Reply B</h4>
+            <blockquote><p>I think Pitch is worth building. […]</p><p>Taking your word that you were laughing, I’d hear “you should be the fucking president of the USA” as playful, over-the-top praise. I’d probably laugh along. A solemn “thank you” would miss the joke. The laugh helps me understand how you meant the compliment while leaving room for it to be genuine.</p></blockquote>
+          </article>
+        </div>
+        <div class="reply-actions" id="reply-actions" role="group" aria-labelledby="reply-question" hidden>
+          <button type="button" data-choice="A" aria-pressed="false">I prefer A</button>
+          <button type="button" data-choice="B" aria-pressed="false">I prefer B</button>
+          <button type="button" data-choice="either" aria-pressed="false">Equally good</button>
+          <button type="button" data-choice="neither" aria-pressed="false">Neither works</button>
+        </div>
+        <details class="reveal" id="reply-result">
+          <summary><span class="reveal-closed">Skip and show the result</span><span class="reveal-open">Hide the result</span></summary>
+          <div class="result-body">
+            <h3 tabindex="-1" id="result-title">Reply A used Pitch v2.</h3>
+            <p>Reply B used Pitch 0.3.1. Baran picked A when he read both full answers blind.</p>
+            <blockquote class="heard-note">
+              <span>What v2 sent to Codex</span>
+              Drawn-out sound in the passage “a "sheesh" type” (recording 2, 21.12–21.84 s).
+            </blockquote>
+            <p>Pitch located the stretched sound. It missed the laughter. Codex knew Baran was laughing because he said so in the dictation.</p>
+            <p class="study-result">In a separate blind comparison on 12 archived conversations, a model grader preferred v2 on 5, Pitch 0.3.1 on 3, and rated 4 equally good. Your choice here stays in this browser session.</p>
+          </div>
+        </details>
+      </section>
     </main>
 
     <footer class="foot">
       <span>Pitch for macOS · works with Wispr Flow and Codex</span>
       <span>Audio is analysed locally on your Mac</span>
-      <span class="foot-note">Both performances are synthesized voice recordings</span>
     </footer>
   </div>
 
@@ -111,6 +156,7 @@
         <li><span class="n">2</span><div><h3>Pitch listens</h3><p>On your Mac, Pitch hears how it was said and marks the moments of delivery, with timestamps.</p></div></li>
         <li><span class="n">3</span><div><h3>Codex reads the room</h3><p>Codex gets your words plus those cues and decides what they mean.</p></div></li>
       </ol>
+      <p class="preview-help">To use the installed preview, open <a href="pitch-v2-preview://open">Pitch v2 Preview</a>, select a dictation, click <strong>Copy prompt</strong>, then paste it into Codex and press <strong>Send</strong>. You can also find the preview in Spotlight.</p>
       <figure class="shot">
         <figcaption>A recording reviewed in the Pitch Mac app.</figcaption>
         <img src="assets/pitch-mac.png" width="680" height="540" loading="lazy" decoding="async" alt="Pitch Mac app window showing a recording's transcript and one detected delivery cue with its time range.">
