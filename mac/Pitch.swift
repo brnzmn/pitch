@@ -350,7 +350,7 @@ struct Library {
 
     /// Saves or clears (intent nil) what the speaker meant, for the whole recording (cue nil) or one cue span.
     func setMeaning(_ intent: String?, cue: Detail.Cue? = nil) {
-        guard !selectedID.isEmpty, !saving, feedbackAvailable else { return }
+        guard !selectedID.isEmpty, !listing, !saving, feedbackAvailable else { return }
         let id = selectedID
         let version = selectionVersion
         var arguments = intent.map { ["set", id, $0] } ?? ["clear", id]
@@ -389,7 +389,7 @@ struct Library {
     }
 
     var copyableDetail: Detail? {
-        guard !listing, !analyzing, !saving, let detail, detail.id == selectedID, !detail.text.isEmpty else { return nil }
+        guard !analyzing, !saving, let detail, detail.id == selectedID, !detail.text.isEmpty else { return nil }
         return detail
     }
 
@@ -425,12 +425,13 @@ struct Library {
     }
 
     func copyPrompt() {
-        if (analyzing || listing) && canRequestCopy, let window = NSApp.keyWindow {
-            pendingCopy = (selectionVersion, NSPasteboard.general.changeCount, window)
-            status = "Will copy this recording when its delivery notes are ready…"
+        guard let detail = copyableDetail else {
+            if canRequestCopy, let window = NSApp.keyWindow {
+                pendingCopy = (selectionVersion, NSPasteboard.general.changeCount, window)
+                status = "Will copy this recording when its delivery notes are ready…"
+            }
             return
         }
-        guard let detail = copyableDetail else { return }
         let clipboard = NSPasteboard.general
         clipboard.clearContents()
         if clipboard.setString(detail.prompt, forType: .string) {
@@ -511,7 +512,7 @@ struct MeaningMenu: View {
         }
         .menuStyle(.borderlessButton).fixedSize()
         .foregroundStyle(current == nil ? Color.secondary : Color.teal)
-        .disabled(model.saving)
+        .disabled(model.listing || model.saving)
         .help(current == nil ? "Detected from audio. Optional: tell Pitch what you meant." : "Confirmed by you for this recording only.")
         .accessibilityLabel(current.map { prompt + ": " + Feedback.title($0) + ", confirmed by you" } ?? prompt + ", not labeled")
     }

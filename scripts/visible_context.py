@@ -66,8 +66,11 @@ def render(text, cues):
             continue
         if timed:
             location = f"{cue['start']:.2f}–{cue['end']:.2f} s"
-            if kind == "voice_reading" and (passage := transcript.passage(cue.get("words"))):
-                location += f", window overlaps {passage}"
+            if kind == "voice_reading" and (bounds := cue.get("words")):
+                first, last = bounds
+                if 1 <= first <= last <= len(transcript.words):
+                    passage = transcript.passage(bounds) or f"words {first}–{last}"
+                    location += f", window overlaps {passage}"
             line += f" ({location})"
         notes.append((rank, -cue["confidence"], cue["start"], line + ".", tone_note))
     if not notes:

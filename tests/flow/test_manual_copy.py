@@ -47,6 +47,16 @@ class ManualCopyTests(unittest.TestCase):
         self.assertEqual(render("The chosen transcript", [dict(cue, recording=2)]), "")
         self.assertEqual(render("No measurements", []), "")
 
+    def test_phrase_window_uses_word_positions_for_long_valid_passages_only(self):
+        text = "one two three four five six seven eight nine ten eleven twelve"
+        cue = dict(kind="voice_reading", recording=1, start=1.0, end=3.0,
+                   confidence=.9, deliveryTone="frustrated")
+        self.assertIn("window overlaps words 2–11", render(text, [dict(cue, words=[2, 11])]))
+        self.assertIn("window overlaps “two three”", render(text, [dict(cue, words=[2, 3])]))
+        for bounds in ([11, 2], [2, 13], [0, 3], [True, 3], ["two", 3]):
+            with self.subTest(bounds=bounds):
+                self.assertNotIn("window overlaps", render(text, [dict(cue, words=bounds)]))
+
 
 if __name__ == "__main__":
     unittest.main()
