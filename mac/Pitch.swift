@@ -287,8 +287,12 @@ struct Library {
     }
 
     func select(_ id: String) {
-        pendingCopy = nil
         selectionVersion += 1
+        if id == selectedID {
+            pendingCopy?.version = selectionVersion
+        } else {
+            pendingCopy = nil
+        }
         let version = selectionVersion
         detailRequest?.cancel()
         reviewRequest?.cancel()
@@ -390,7 +394,7 @@ struct Library {
     }
 
     var canRequestCopy: Bool {
-        copyableDetail != nil || (analyzing && !listing && !saving && !selectedID.isEmpty)
+        copyableDetail != nil || ((analyzing || listing) && !saving && !selectedID.isEmpty)
     }
 
     func enableCopyShortcut() {
@@ -421,7 +425,7 @@ struct Library {
     }
 
     func copyPrompt() {
-        if analyzing && canRequestCopy, let window = NSApp.keyWindow {
+        if (analyzing || listing) && canRequestCopy, let window = NSApp.keyWindow {
             pendingCopy = (selectionVersion, NSPasteboard.general.changeCount, window)
             status = "Will copy this recording when its delivery notes are ready…"
             return
