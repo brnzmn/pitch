@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "plugin"))
 import pitch
 from visible_context import render
+from passages import interpret
+from recording_view import envelope, word_timings
 
 
 def history():
@@ -30,17 +32,32 @@ def selected(db, key):
     return row
 
 
-def detail(key):
-    with contextlib.closing(pitch.flow_connection()) as db:
-        row = selected(db, key)
-        with contextlib.closing(pitch.state_connection()) as state:
+def recording_view(key):
+    with contextlib.closing(pitch.state_connection()) as state:
+        with contextlib.closing(pitch.flow_connection()) as db:
+            # The measurement engine reads this same snapshot if it needs the
+            # audio again. Release Flow before constructing the view.
+            db.execute("BEGIN")
+            row = selected(db, key)
+            audio_row = db.execute("SELECT audio FROM History WHERE transcriptEntityId=? AND length(audio) BETWEEN 44 AND ?",
+                                   (key, pitch.MAX_BYTES)).fetchone()
+            text = pitch.recording_text(row)
             cues = pitch.analyze(db, [row], 120, state=state, warm=True)
-            receipt = state.execute("""SELECT length(t.context) FROM claims c JOIN turns t ON t.turn=c.turn
-                                       WHERE c.recording=?""", (pitch.digest(key),)).fetchone()
-    text = pitch.recording_text(row)
+        audio = audio_row[0] if audio_row else None
+        waveform = envelope(audio)
+        timings = word_timings(state, audio, text, waveform["duration"]) if waveform else []
+        receipt = state.execute("""SELECT length(t.context) FROM claims c JOIN turns t ON t.turn=c.turn
+                                   WHERE c.recording=?""", (pitch.digest(key),)).fetchone()
+    passages = interpret(text, cues, timings)
     status = "unmatched" if receipt is None else ("with_notes" if receipt[0] else "without_notes")
-    return {"id": key, "text": text, "context": render(text, cues), "receipt": status,
-            "cues": [c for c in cues if c["kind"] != "speaker_confirmed"]}
+    return {"id": key, "text": text, "context": render(text, cues, passages), "receipt": status,
+            "waveform": waveform, "passages": passages,
+            "cues": [c for c in cues if c["kind"] != "speaker_confirmed"]}, audio
+
+
+def detail(key):
+    view, _ = recording_view(key)
+    return view
 
 
 def main():

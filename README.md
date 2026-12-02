@@ -22,7 +22,7 @@ python3 mac/install.py --preview &&
 open "$HOME/Applications/Pitch v2 Preview.app"
 ```
 
-Select a completed Wispr dictation. **Copy prompt** (⇧⌘C) copies that recording’s transcript with short voice notes when measurements are available. Each tone estimate is tied to its passage. Paste the prompt into Codex, review it and send. **Open waveform** lets you listen to the passage. Use **What I meant** to add your own interpretation. Once you have built the preview, **Open v2 on Mac** on the website opens it directly.
+Select a completed Wispr dictation. **What Pitch understood** pairs each quoted passage with a reading. Colored regions mark passages whose boundary words Pitch could locate in the audio. The details below show what came from your words, a voice estimate, or a label you confirmed. **Copy prompt** (⇧⌘C) copies that recording’s transcript with short voice notes when measurements are available. Each tone estimate is tied to its passage. Paste the prompt into Codex, review it and send. **Open waveform** lets you listen to the passage. Use **What I meant** to add your own interpretation. Once you have built the preview, **Open v2 on Mac** on the website opens it directly.
 
 ## What runs on the Mac
 

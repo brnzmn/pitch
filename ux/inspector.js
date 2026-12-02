@@ -7,6 +7,8 @@ const player = byId('player');
 const transcript = byId('transcript');
 const canvas = byId('waveform');
 const cueList = byId('cues');
+const passageList = byId('passages');
+const wavePassages = byId('wave-passages');
 const playContext = byId('play-context');
 const recordingState = byId('recording-state');
 const analysisState = byId('analysis-state');
@@ -24,14 +26,43 @@ const cueNames = new Map(Object.entries({
 let duration = 0;
 let peaks = [];
 let cues = [];
+let passages = [];
 let sourceTranscript = '';
 let deliveryNote = null;
 let currentCue = null;
+let currentPassage = null;
 let clipEnd = null;
 let audioURL = null;
 let recordingVersion = 0;
 let analysisVersion = 0;
 let animation = 0;
+
+const passageColors = new Map(Object.entries({
+  frustration: ['#9e4034', '#faeee9', '#f99b83'],
+  sadness: ['#395b9b', '#edf2fb', '#9cbcf6'],
+  joy: ['#407342', '#edf5e7', '#b5e69a'],
+  fear: ['#74529a', '#f4eff9', '#cfadf5'],
+  disgust: ['#66702f', '#f2f4e8', '#c6ce85'],
+  desire: ['#9a4272', '#faeef5', '#f3add0'],
+  neutral: ['#51645d', '#eff3ef', '#b1c9be'],
+  uncertainty: ['#79612c', '#f7f1e4', '#e4cb87'],
+  laughter: ['#745697', '#f4eff9', '#cbb0ed']
+}));
+
+function colorsFor(passage) {
+  return passageColors.get(passage.style) || passageColors.get('neutral');
+}
+
+function colorPassage(element, passage) {
+  const [ink, paper, wave] = colorsFor(passage);
+  element.style.setProperty('--passage-ink', ink);
+  element.style.setProperty('--passage-paper', paper);
+  element.style.setProperty('--passage-wave', wave);
+}
+
+function timedPassages() {
+  return transcript.value === sourceTranscript ? passages.filter(passage => passage.start !== undefined) : [];
+}
 
 function stamp(seconds, precise = true) {
   const factor = precise ? 100 : 1;
@@ -125,17 +156,21 @@ function paint() {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, width, height);
   if (!peaks.length) return;
-  for (const cue of cues) {
-    ctx.fillStyle = cue === currentCue ? 'rgba(251,196,128,.39)' : 'rgba(177,235,191,.13)';
-    ctx.fillRect(width * cue.start / duration, 0, width * (cue.end - cue.start) / duration, height);
+  const spans = timedPassages();
+  for (const span of spans.length ? spans : cues) {
+    ctx.fillStyle = spans.length ? colorsFor(span)[2] + (span === currentPassage ? '45' : '18') :
+      (span === currentCue ? 'rgba(251,196,128,.39)' : 'rgba(177,235,191,.13)');
+    ctx.fillRect(width * span.start / duration, 0, width * (span.end - span.start) / duration, height);
   }
   const center = height / 2;
   const columns = Math.max(1, Math.min(peaks.length, Math.ceil(box.width / 2)));
-  ctx.fillStyle = '#b1ebbf';
   for (let x = 0; x < columns; x++) {
     const begin = Math.floor(x * peaks.length / columns);
     const end = Math.max(begin + 1, Math.floor((x + 1) * peaks.length / columns));
     const value = Math.max(...peaks.slice(begin, end)) * center * 0.94;
+    const time = (x + .5) / columns * duration;
+    const passage = spans.find(span => time >= span.start && time < span.end);
+    ctx.fillStyle = passage ? colorsFor(passage)[2] : '#b1ebbf';
     ctx.fillRect(x * width / columns, center - value, Math.max(1, width / columns * .72), Math.max(1, 2 * value));
   }
   ctx.fillStyle = '#fbc480';
@@ -156,13 +191,16 @@ function measure(buffer) {
 
 function resetAnalysis(message) {
   cues = [];
+  passages = [];
   sourceTranscript = '';
   deliveryNote = null;
   currentCue = null;
+  currentPassage = null;
   playContext.hidden = true;
   if (clipEnd !== null) player.pause();
   clipEnd = null;
   cueList.replaceChildren();
+  renderPassages();
   analysisState.textContent = message;
   paint();
   renderPreview();
@@ -263,6 +301,107 @@ function validateAnalysis(report, actualDuration) {
   }).sort((a, b) => a.start - b.start || a.end - b.end);
 }
 
+function validatePassages(values, text, actualDuration) {
+  if (values === undefined) return [];
+  if (!Array.isArray(values)) throw new Error('Expected a list of passage readings.');
+  return values.map(passage => {
+    if (!passage || !['quote', 'title', 'reading', 'basis', 'style'].every(key => typeof passage[key] === 'string') ||
+        !passage.quote || !text.includes(passage.quote) || !passage.title || !passage.reading) {
+      throw new Error('A passage reading does not match the recording transcript. Recreate this review.');
+    }
+    const timed = passage.start !== undefined || passage.end !== undefined;
+    if (timed && (!Number.isFinite(passage.start) || !Number.isFinite(passage.end) ||
+        passage.start < 0 || passage.start >= actualDuration || passage.end <= passage.start || passage.end > actualDuration + .005)) {
+      throw new Error('A passage reading has an invalid time span. Recreate this review.');
+    }
+    return timed ? {...passage, end:Math.min(actualDuration, passage.end)} : {...passage};
+  });
+}
+
+function selectPassage(passage, autoplay = true) {
+  currentPassage = passage;
+  currentCue = null;
+  playContext.hidden = true;
+  cueList.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  for (const element of [...passageList.querySelectorAll('.passage'), ...wavePassages.children]) {
+    element.removeAttribute('aria-current');
+    if (Number(element.dataset.passage) === passages.indexOf(passage)) element.setAttribute('aria-current', 'true');
+  }
+  if (autoplay) playSegment(passage, passage.start, passage.end);
+  else {
+    clipEnd = null;
+    player.currentTime = passage.start;
+    paint();
+  }
+}
+
+function renderPassages() {
+  passageList.replaceChildren();
+  wavePassages.replaceChildren();
+  const sameText = transcript.value === sourceTranscript;
+  byId('understanding').hidden = !sameText || !passages.length;
+  if (!sameText) return;
+  for (const [index, passage] of passages.entries()) {
+    const row = document.createElement('li');
+    colorPassage(row, passage);
+    const timed = passage.start !== undefined;
+    const card = document.createElement(timed ? 'button' : 'div');
+    card.className = 'passage';
+    card.dataset.passage = index;
+    const heading = document.createElement('span');
+    heading.className = 'passage-heading';
+    const marker = document.createElement('span');
+    marker.className = 'passage-marker';
+    marker.textContent = index + 1;
+    const title = document.createElement('span');
+    title.textContent = passage.title;
+    const range = document.createElement('span');
+    range.className = 'stamp';
+    range.textContent = timed ? stamp(passage.start) + '–' + stamp(passage.end) : 'Timing unavailable';
+    heading.append(marker, title, range);
+    const quote = document.createElement('span');
+    quote.className = 'passage-quote';
+    quote.textContent = '“' + passage.quote + '”';
+    const reading = document.createElement('span');
+    reading.className = 'passage-reading';
+    reading.textContent = passage.reading;
+    card.append(heading, quote, reading);
+    row.append(card);
+    if (passage.basis) {
+      const evidence = document.createElement('details');
+      evidence.className = 'passage-basis';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Words and delivery evidence';
+      const basis = document.createElement('p');
+      basis.textContent = passage.basis;
+      evidence.append(summary, basis);
+      row.append(evidence);
+    }
+    if (timed) {
+      card.type = 'button';
+      card.setAttribute('aria-label', 'Play ' + passage.title + ', ' + passage.quote + ', ' + range.textContent);
+      card.addEventListener('click', () => selectPassage(passage));
+      const segment = document.createElement('button');
+      segment.type = 'button';
+      segment.className = 'wave-passage';
+      segment.dataset.passage = index;
+      segment.style.left = passage.start / duration * 100 + '%';
+      segment.style.width = (passage.end - passage.start) / duration * 100 + '%';
+      colorPassage(segment, passage);
+      segment.setAttribute('aria-label', card.getAttribute('aria-label'));
+      segment.title = passage.title + ' · ' + passage.quote;
+      const marker = document.createElement('span');
+      marker.className = 'passage-marker';
+      marker.textContent = index + 1;
+      marker.setAttribute('aria-hidden', 'true');
+      segment.append(marker);
+      segment.addEventListener('click', () => selectPassage(passage));
+      wavePassages.append(segment);
+    }
+    passageList.append(row);
+  }
+}
+
 function renderCues() {
   for (const cue of cues) {
     const row = document.createElement('li');
@@ -283,6 +422,10 @@ function renderCues() {
     button.setAttribute('aria-description', score.textContent);
     button.append(label, time, score);
     button.addEventListener('click', () => {
+      currentPassage = null;
+      for (const element of [...passageList.querySelectorAll('[aria-current]'), ...wavePassages.querySelectorAll('[aria-current]')]) {
+        element.removeAttribute('aria-current');
+      }
       const previous = cueList.querySelector('[aria-current]');
       if (previous) previous.removeAttribute('aria-current');
       button.setAttribute('aria-current', 'true');
@@ -301,7 +444,7 @@ function playSegment(cue, start, end) {
   player.currentTime = start;
   paint();
   player.play().catch(error => {
-    if (error.name === 'AbortError' || currentCue !== cue) return;
+    if (error.name === 'AbortError' || (currentCue !== cue && currentPassage !== cue)) return;
     clipEnd = null;
     analysisState.textContent = error.name === 'NotAllowedError'
       ? 'Playback was blocked. Use the recording player to listen.'
@@ -361,7 +504,13 @@ player.addEventListener('pause', () => {
 });
 player.addEventListener('timeupdate', paint);
 player.addEventListener('ended', () => { clipEnd = null; });
-transcript.addEventListener('input', renderPreview);
+transcript.addEventListener('input', () => {
+  currentPassage = null;
+  if (clipEnd !== null) player.pause();
+  renderPassages();
+  renderPreview();
+  paint();
+});
 document.querySelectorAll('input[name="mode"]').forEach(radio => radio.addEventListener('change', renderPreview));
 new ResizeObserver(paint).observe(canvas);
 
@@ -395,17 +544,25 @@ async function openBundle(readContents, name) {
     }
     if (version !== recordingVersion) return;
     const validated = validateAnalysis(bundle.analysis, decoded.duration);
+    const validatedPassages = validatePassages(bundle.passages, bundle.transcript, decoded.duration);
     resetRecording();
     displayRecording(blob, decoded, name);
     transcript.value = bundle.transcript;
     sourceTranscript = bundle.transcript;
     deliveryNote = typeof bundle.deliveryNote === 'string' ? bundle.deliveryNote : null;
     cues = validated;
+    passages = validatedPassages;
+    renderPassages();
     renderCues();
     describeAnalysis();
     document.querySelector('input[value="enriched"]').checked = true;
     renderPreview();
     paint();
+    const requested = new URLSearchParams(location.hash.slice(1)).get('passage');
+    if (/^[1-9]\d*$/.test(requested || '')) {
+      const passage = passages[Number(requested) - 1];
+      if (passage && passage.start !== undefined) selectPassage(passage, false);
+    }
     status.textContent = 'Review loaded.';
   } catch (error) {
     if (version === recordingVersion) status.textContent = 'Review could not be loaded. ' + error.message;

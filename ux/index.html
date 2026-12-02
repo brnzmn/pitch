@@ -26,11 +26,18 @@
       </div>
       <div class="wave">
         <canvas id="waveform" aria-hidden="true"></canvas>
+        <div id="wave-passages" role="group" aria-label="Play an interpreted passage"></div>
         <div id="wave-empty">Waveform appears here</div>
       </div>
       <div class="time"><span>0:00</span><span id="duration">–:––</span></div>
       <audio id="player" controls preload="metadata" aria-label="Full recording playback" hidden></audio>
       <p id="recording-state" role="status">Choose a WAV from your Mac.</p>
+    </section>
+
+    <section id="understanding" aria-labelledby="understanding-title" hidden>
+      <h2 id="understanding-title">What Pitch understood</h2>
+      <p class="hint">Select a passage to hear it. Each reading shows the words and delivery it draws on.</p>
+      <ul id="passages" aria-label="Passage interpretations"></ul>
     </section>
 
     <div class="work">

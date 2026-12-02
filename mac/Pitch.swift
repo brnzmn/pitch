@@ -28,6 +28,48 @@ struct Detail: Decodable {
     let context: String
     let cues: [Cue]
     let receipt: String?
+    let passages: [Passage]?
+    let waveform: Waveform?
+
+    struct Passage: Decodable {
+        let quote: String
+        let title: String
+        let reading: String
+        let basis: String
+        let style: String
+        let start: Double?
+        let end: Double?
+
+        var color: Color {
+            switch style {
+            case "frustration", "anger": return Color(red: 249.0 / 255, green: 155.0 / 255, blue: 131.0 / 255)
+            case "sadness", "sad": return Color(red: 156.0 / 255, green: 188.0 / 255, blue: 246.0 / 255)
+            case "joy", "happiness", "positive": return Color(red: 181.0 / 255, green: 230.0 / 255, blue: 154.0 / 255)
+            case "playful", "amusement", "laughter": return Color(red: 203.0 / 255, green: 176.0 / 255, blue: 237.0 / 255)
+            case "uncertainty", "uncertain": return Color(red: 228.0 / 255, green: 203.0 / 255, blue: 135.0 / 255)
+            case "fear": return Color(red: 207.0 / 255, green: 173.0 / 255, blue: 245.0 / 255)
+            case "disgust": return Color(red: 198.0 / 255, green: 206.0 / 255, blue: 133.0 / 255)
+            case "desire": return Color(red: 243.0 / 255, green: 173.0 / 255, blue: 208.0 / 255)
+            default: return Color(red: 177.0 / 255, green: 201.0 / 255, blue: 190.0 / 255)
+            }
+        }
+
+        func range(duration: Double) -> ClosedRange<Double>? {
+            guard let start, let end, start.isFinite, end.isFinite,
+                  start >= 0, end > start, end <= duration else { return nil }
+            return start...end
+        }
+    }
+
+    struct Waveform: Decodable {
+        let duration: Double
+        let peaks: [Double]
+
+        var isValid: Bool {
+            duration.isFinite && duration > 0 && !peaks.isEmpty &&
+                peaks.allSatisfy { $0.isFinite && $0 >= 0 && $0 <= 1 }
+        }
+    }
 
     var receiptDescription: String? {
         switch receipt {
@@ -239,6 +281,7 @@ struct Library {
     @Published var recordings: [Recording] = []
     @Published var selectedID = ""
     @Published var detail: Detail?
+    @Published var selectedPassage = 0
     @Published var status = ""
     @Published var listing = false
     @Published var analyzing = false
@@ -300,6 +343,7 @@ struct Library {
         feedbackRequest?.cancel()
         saving = false
         selectedID = id
+        selectedPassage = 0
         detail = nil
         feedback = nil
         if id.isEmpty {
@@ -459,6 +503,13 @@ struct Library {
         guard !selectedID.isEmpty, !reviewing else { return }
         let id = selectedID
         let version = selectionVersion
+        let passageNumber: Int?
+        if let detail, detail.id == id, let passages = detail.passages,
+           passages.indices.contains(selectedPassage) {
+            passageNumber = selectedPassage + 1
+        } else {
+            passageNumber = nil
+        }
         reviewing = true
         status = "Preparing the playable review…"
         reviewRequest = Task {
@@ -471,7 +522,10 @@ struct Library {
                     FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory), !isDirectory.boolValue else {
                     throw HelperFailure(message: "The playable review file could not be found. Try Open waveform again.")
                 }
-                let opened = NSWorkspace.shared.open(URL(fileURLWithPath: path))
+                let reviewURL = URL(fileURLWithPath: path)
+                var components = URLComponents(url: reviewURL, resolvingAgainstBaseURL: false)
+                if let passageNumber { components?.fragment = "passage=\(passageNumber)" }
+                let opened = NSWorkspace.shared.open(components?.url ?? reviewURL)
                 reviewing = false
                 status = opened ? "Waveform review opened in your browser." : "The review could not open. Check your default browser."
             } catch {
@@ -518,9 +572,125 @@ struct MeaningMenu: View {
     }
 }
 
+struct PassageView: View {
+    let passages: [Detail.Passage]
+    let waveform: Detail.Waveform?
+    @ObservedObject var model: PitchModel
+
+    private func waveformButton(passage: Detail.Passage, index: Int, width: CGFloat, height: CGFloat) -> some View {
+        Button { model.selectedPassage = index } label: {
+            VStack(alignment: .leading) {
+                if width >= 22 {
+                    Text(width >= 140 ? "\(index + 1)  " + passage.title : "\(index + 1)")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(passage.color)
+                        .lineLimit(1)
+                        .padding(.horizontal, 6).padding(.top, 5)
+                }
+                Spacer(minLength: 0)
+            }
+            .frame(width: width, height: height, alignment: .topLeading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .frame(width: width, height: height)
+        .help("Select “" + passage.quote + "”")
+        .accessibilityLabel("Waveform passage \(index + 1), " + passage.title + ", “" + passage.quote + "”")
+        .accessibilityAddTraits(index == model.selectedPassage ? .isSelected : [])
+    }
+
+    private func passageCard(_ passage: Detail.Passage, index: Int) -> some View {
+        let title = "\(index + 1)  " + passage.title
+        let timed = waveform?.isValid == true && passage.range(duration: waveform?.duration ?? 0) != nil
+        return Button { model.selectedPassage = index } label: {
+            HStack(alignment: .top, spacing: 12) {
+                RoundedRectangle(cornerRadius: 2).fill(passage.color).frame(width: 4)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title).font(.subheadline.bold())
+                    Text("“" + passage.quote + "”").font(.callout).foregroundStyle(.secondary)
+                    Text(passage.reading).font(.callout)
+                    if !timed {
+                        Text("Waveform timing unavailable").font(.caption).foregroundStyle(.secondary)
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(10)
+            .background(passage.color.opacity(model.selectedPassage == index ? 0.10 : 0.025), in: RoundedRectangle(cornerRadius: 8))
+            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(passage.color.opacity(model.selectedPassage == index ? 0.55 : 0.10)))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Passage \(index + 1). " + passage.title + ". “" + passage.quote + "”. " + passage.reading)
+        .accessibilityAddTraits(model.selectedPassage == index ? .isSelected : [])
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("What Pitch understood").font(.headline)
+            if let waveform, waveform.isValid {
+                GeometryReader { geometry in
+                    ZStack(alignment: .topLeading) {
+                        Canvas { context, size in
+                            for (index, passage) in passages.enumerated() {
+                                guard let range = passage.range(duration: waveform.duration) else { continue }
+                                let rect = CGRect(x: size.width * range.lowerBound / waveform.duration, y: 0,
+                                                  width: size.width * (range.upperBound - range.lowerBound) / waveform.duration,
+                                                  height: size.height)
+                                context.fill(Path(rect), with: .color(passage.color.opacity(index == model.selectedPassage ? 0.18 : 0.05)))
+                            }
+                            let columns = max(1, min(waveform.peaks.count, Int(size.width / 3)))
+                            for column in 0..<columns {
+                                let lower = column * waveform.peaks.count / columns
+                                let upper = max(lower + 1, (column + 1) * waveform.peaks.count / columns)
+                                let peak = waveform.peaks[lower..<upper].max() ?? 0
+                                let time = (Double(column) + 0.5) / Double(columns) * waveform.duration
+                                let passage = passages.first { $0.range(duration: waveform.duration)?.contains(time) == true }
+                                let height = max(2, peak * (size.height - 28) * 0.86)
+                                let rect = CGRect(x: Double(column) / Double(columns) * size.width,
+                                                  y: 25 + (size.height - 28 - height) / 2,
+                                                  width: max(1, size.width / Double(columns) - 1), height: height)
+                                context.fill(Path(roundedRect: rect, cornerRadius: 1), with: .color(passage?.color ?? Color.white.opacity(0.35)))
+                            }
+                        }.accessibilityHidden(true)
+                        ForEach(Array(passages.enumerated()), id: \.offset) { index, passage in
+                            if let range = passage.range(duration: waveform.duration) {
+                                let left = geometry.size.width * CGFloat(range.lowerBound / waveform.duration)
+                                let width = geometry.size.width * CGFloat((range.upperBound - range.lowerBound) / waveform.duration)
+                                waveformButton(passage: passage, index: index, width: width, height: geometry.size.height)
+                                    .offset(x: left)
+                            }
+                        }
+                    }
+                }
+                .frame(height: 92)
+                .background(Color(red: 23.0 / 255, green: 61.0 / 255, blue: 52.0 / 255), in: RoundedRectangle(cornerRadius: 8))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+            }
+            ForEach(Array(passages.enumerated()), id: \.offset) { index, passage in
+                passageCard(passage, index: index)
+            }
+        }
+    }
+}
+
 struct PitchWindow: View {
     @StateObject private var model = PitchModel()
     @Environment(\.openWindow) private var openWindow
+
+    private func transcript(_ detail: Detail) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Text("Transcript").font(.headline)
+            let text = detail.text.isEmpty ? "No transcript available." : detail.text
+            Text(text)
+                .textSelection(.enabled)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(text))
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let receipt = detail.receiptDescription {
+                Text(receipt).font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -543,53 +713,68 @@ struct PitchWindow: View {
             Divider()
             if let detail = model.detail {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Transcript").font(.headline)
-                        let transcript = detail.text.isEmpty ? "No transcript available." : detail.text
-                        Text(transcript)
-                            .textSelection(.enabled)
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel(Text(transcript))
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        if let receipt = detail.receiptDescription {
-                            Text(receipt).font(.caption).foregroundStyle(.secondary)
-                        }
-                        Divider().padding(.vertical, 5)
-                        if !detail.context.isEmpty {
-                            Text(detail.context).textSelection(.enabled)
+                    VStack(alignment: .leading, spacing: 14) {
+                        if let passages = detail.passages, !passages.isEmpty {
+                            PassageView(passages: passages, waveform: detail.waveform, model: model)
                         } else {
-                            Text("Copy prompt includes the transcript only.").foregroundStyle(.secondary)
+                            transcript(detail)
                         }
-                        HStack {
-                            Text("Measurements").font(.headline)
-                            Spacer()
-                            if model.feedbackAvailable {
+                        if model.feedbackAvailable {
+                            HStack {
+                                Spacer()
                                 MeaningMenu(model: model, current: model.feedback?.recording, cue: nil,
                                             prompt: "What I meant overall")
                             }
                         }
-                        if !detail.cues.isEmpty {
-                            Text("\(detail.cues.count) \(detail.cues.count == 1 ? "detected cue" : "detected cues"). Choose Open waveform to hear the passage.")
-                                .font(.caption).foregroundStyle(.secondary)
-                            let tokens = detail.tokens
-                            ForEach(Array(detail.cues.enumerated()), id: \.offset) { _, cue in
-                                HStack {
-                                    Text(cue.label(tokens: tokens))
-                                    Spacer()
-                                    Text(cue.timeRange).monospacedDigit().foregroundStyle(.secondary)
-                                    if model.feedbackAvailable {
-                                        MeaningMenu(model: model, current: model.feedback?.intent(for: cue), cue: cue,
-                                                    prompt: "What I meant")
+                        DisclosureGroup("Timing, tone, and evidence") {
+                            VStack(alignment: .leading, spacing: 10) {
+                                if let passages = detail.passages, !passages.isEmpty {
+                                    ForEach(Array(passages.enumerated()), id: \.offset) { _, passage in
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            HStack {
+                                                Text(passage.title).font(.subheadline.bold())
+                                                Spacer()
+                                                if let start = passage.start, let end = passage.end,
+                                                   start.isFinite, end.isFinite, start >= 0, end > start {
+                                                    Text(String(format: "%.2f–%.2f s", start, end))
+                                                        .monospacedDigit().foregroundStyle(.secondary)
+                                                }
+                                            }
+                                            Text(passage.basis).font(.callout).foregroundStyle(.secondary)
+                                        }
                                     }
+                                    Divider()
+                                    transcript(detail)
+                                    Divider()
                                 }
-                                if let measurement = cue.measurement {
-                                    Text(measurement).font(.callout).foregroundStyle(.secondary)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                if !detail.context.isEmpty {
+                                    Text(detail.context).textSelection(.enabled)
+                                } else {
+                                    Text("Copy prompt includes the transcript only.").foregroundStyle(.secondary)
                                 }
-                            }
-                        } else {
-                            Text("No acoustic measurements for this recording.")
-                                .foregroundStyle(.secondary)
+                                Text("Measurements").font(.headline)
+                                if !detail.cues.isEmpty {
+                                    let tokens = detail.tokens
+                                    ForEach(Array(detail.cues.enumerated()), id: \.offset) { _, cue in
+                                        HStack {
+                                            Text(cue.label(tokens: tokens))
+                                            Spacer()
+                                            Text(cue.timeRange).monospacedDigit().foregroundStyle(.secondary)
+                                            if model.feedbackAvailable {
+                                                MeaningMenu(model: model, current: model.feedback?.intent(for: cue), cue: cue,
+                                                            prompt: "What I meant")
+                                            }
+                                        }
+                                        if let measurement = cue.measurement {
+                                            Text(measurement).font(.callout).foregroundStyle(.secondary)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                        }
+                                    }
+                                } else {
+                                    Text("No acoustic measurements for this recording.")
+                                        .foregroundStyle(.secondary)
+                                }
+                            }.padding(.top, 8)
                         }
                     }.padding(.trailing, 8)
                 }.id(detail.id)
@@ -644,7 +829,7 @@ struct PitchWindow: View {
 
     var body: some Scene {
         Window(Self.isPreview ? "Pitch v2 Preview" : "Pitch", id: "library") { PitchWindow() }
-            .defaultSize(width: 680, height: 540)
+            .defaultSize(width: 760, height: 720)
             .windowResizability(.contentMinSize)
             .handlesExternalEvents(matching: [Self.libraryURL])
     }

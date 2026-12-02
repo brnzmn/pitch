@@ -16,8 +16,8 @@ class ReceiptTests(unittest.TestCase):
             flow = Path(work) / "flow.db"
             with sqlite3.connect(flow) as db:
                 db.execute("CREATE TABLE History (transcriptEntityId, timestamp, app, duration, status,"
-                           "pastedText, formattedText, isArchived)")
-                db.execute("INSERT INTO History VALUES ('take','',?,1,'formatted','Hello','Hello',0)",
+                           "pastedText, formattedText, isArchived, audio BLOB)")
+                db.execute("INSERT INTO History VALUES ('take','',?,1,'formatted','Hello','Hello',0,NULL)",
                            (library.pitch.APP,))
             with patch.dict(os.environ, {"PITCH_FLOW_DB":str(flow), "PITCH_STATE_DIR":work}), \
                  patch.object(library.pitch, "analyze", return_value=[]):
