@@ -57,20 +57,63 @@ def prior_context(e):
     return history  # [] is valid for a new conversation
 
 
+def identify(e, by_id):
+    import difflib,re
+    from inventory import normalize
+    words=normalize(e['text'])
+    tokens=lambda text: re.findall(r"[^\W_]+",text.casefold())
+    if len(e['exact'])==1:return e['exact'][0],'unique exact adjacent capture group'
+    if e['exact']:return [],'multiple exact capture groups'
+    # File-list serialization may precede the actual request. Use this only
+    # to establish research ownership; the product still gets the original.
+    body=words.split('My request for Codex:',1)[-1].lstrip('# ').strip()
+    candidates=[]
+    for group in e['possible_edited']:
+        if not all(key in by_id for key in group):continue
+        txt=normalize(' '.join(by_id[key]['pastedText'] or by_id[key]['formattedText'] or '' for key in group))
+        if body==txt:return group,'exact body within submitted wrapper'
+        t,u=tokens(txt),tokens(body)
+        if min(len(t),len(u))<10:continue
+        ratio=difflib.SequenceMatcher(None,t,u,autojunk=False).ratio()
+        if ratio>=.85:candidates.append((ratio,group))
+    candidates.sort(reverse=True)
+    if candidates and (len(candidates)==1 or candidates[0][0]-candidates[1][0]>=.08):
+        return candidates[0][1],'uniquely overlapping edited wording'
+    return [],'source ownership ambiguous'
+
+
 def review_sources():
     report=read(ROOT/'prospective.json')
     ownership=read(ROOT/'ownership.json') if (ROOT/'ownership.json').exists() else {}
     proofs=read(ROOT/'source-proofs.json') if (ROOT/'source-proofs.json').exists() else {}
+    with connect() as db:
+        by_id={}
+        wanted={key for e in report['review_queue'] for group in e['possible_edited'] for key in group}
+        for key in wanted:
+            row=db.execute('select pastedText,formattedText from History where transcriptEntityId=?',(key,)).fetchone()
+            if row:by_id[key]=row
     for e in report['review_queue']:
         k=e['item']
         if k not in ownership:
-            if len(e['exact'])!=1:continue
+            ids,why=identify(e,by_id)
+            if not ids:
+                if time.time()-e['at']>=120:ownership[k]=dict(status='exclude',reason=why)
+                continue
             # Deliberate study turns require a source-only human decision before
             # enrollment. Unresolved edits also remain queued in chronological order.
             first=json.loads(Path(e['path']).open('rb').readline())['payload']
-            if 'pitch' in first.get('cwd','').lower() or e['text'].startswith('<'):
+            text=e['text'].casefold()
+            staged=any(phrase in text for phrase in ('sheesh, would you use pitch','this is a test recording','this is a test dictation','for the blind ballot','for the voice test'))
+            if staged:
+                ownership[k]=dict(status='exclude',reason='explicitly staged development performance')
                 continue
-            ownership[k]=dict(status='ordinary',recordings=e['exact'][0],source='unique adjacent exact original ordinary desktop chat')
+            if e['text'].startswith('<') and 'user_message_question_reply' in e['text']:
+                ownership[k]=dict(status='exclude',reason='structured form with unverified dictated scope')
+                continue
+            if 'pitch' in first.get('cwd','').lower() and any(term in text for term in ('sheesh','benchmark','trial recording','i am going to say','test the voice')):
+                ownership[k]=dict(status='exclude',reason='ambiguous deliberate acoustics/testing task in the Pitch chat')
+                continue
+            ownership[k]=dict(status='ordinary',recordings=ids,source=why)
         if k in proofs or ownership[k]['status']!='ordinary':continue
         send=e.get('started')
         if not send or not 0<=e['at']-send<=12.5:continue
@@ -94,6 +137,12 @@ def review_sources():
 
 
 def update():
+    with (ROOT/'materialize.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        return materialize()
+
+
+def materialize():
     command('inventory.py','--prospective')
     review_sources()
     command('inventory.py','--prospective')
@@ -118,6 +167,8 @@ def update():
                     shutil.copy2(folder/v/'hook.json',rep/v/'hook.json')
                 command('receiver.py',rep.name,'--judge')
     save(ROOT/'survey-status.json',dict(at=time.time(),reserved=len(status['slots']),pending=status['remaining'],ready=sum(s['status']=='ready' for s in status['slots']),available_ballots=sum((ROOT/'cases'/q['case']/'ballot.json').exists() for q in status['slots']),awaiting_source_review=len(read(ROOT/'prospective.json')['review_queue'])-len(read(ROOT/'ownership.json')),close=CLOSE))
+    from publish import main as publish
+    publish()
     return status['remaining']==0
 
 

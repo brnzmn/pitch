@@ -97,6 +97,12 @@ def pair(case):
             if identical and same_settings and same_case:
                 for file in ('sealed-assignment.json','blind-helpfulness.json','vote.json','intent.json','shown.json'):
                     if (old/file).is_file():shutil.copy2(old/file,case/file)
+                judge_receipt=old/'blind-helpfulness.json'
+                if judge_receipt.is_file():
+                    ident=read(judge_receipt)['receipt']
+                    grading=ROOT/'judges'/ident
+                    grading.parent.mkdir(exist_ok=True)
+                    if not grading.exists():shutil.copytree(earlier/'judges'/ident,grading,copy_function=os.link)
                 for assignment in prior_key.values():
                     ident=assignment['generation']
                     target=ROOT/'generations'/ident

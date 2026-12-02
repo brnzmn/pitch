@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 import time
-from inventory import ROOT, read, save
+from inventory import ROOT, CLOSE, epoch, read, save
 
 CHOICES=('A','B','equally good','neither acceptable')
 
@@ -24,14 +24,14 @@ def case_names(group):
     raise ValueError(group)
 
 
-def display(names):
+def display(names,mark_shown=True):
     for name in names:
         case=ROOT/'cases'/name
         if not (case/'ballot.json').exists():
             print(f'[{name}] Pending research evidence')
             continue
         row=read(case/'ballot.json')
-        if not (case/'shown.json').exists():
+        if mark_shown and not (case/'shown.json').exists():
             lock(case/'shown.json',{'at':time.time()})
         print(f"\n## {name}\n")
         for role,text in row['history']:
@@ -61,7 +61,7 @@ def exact(w,l):
 def score():
     names=case_names('trial')
     rows=read(ROOT/'prospective.json')['slots']
-    if len(rows)<24 and time.time()<__import__('inventory').epoch(__import__('inventory').CLOSE):
+    if len(rows)<24 and time.time()<epoch(CLOSE):
         raise SystemExit('Primary sample remains open')
     if not (ROOT/'votes-closed.json').exists():
         raise SystemExit('Voting remains open')
@@ -90,11 +90,17 @@ if __name__=='__main__':
     intent.add_argument('case')
     intent.add_argument('text')
     sp.add_parser('score')
+    sp.add_parser('close')
     args=p.parse_args()
     if args.action=='show':
         if args.batch<1:raise SystemExit('Batch starts at 1')
         display(case_names(args.group)[(args.batch-1)*4:args.batch*4])
     elif args.action=='score':print(json.dumps(score(),indent=2))
+    elif args.action=='close':
+        rows=read(ROOT/'prospective.json')['slots']
+        if len(rows)<24 and time.time()<epoch(CLOSE):raise SystemExit('Primary sample remains open')
+        lock(ROOT/'votes-closed.json',dict(at=time.time(),slots=len(rows)))
+        print(json.dumps(score(),indent=2))
     else:
         if Path(args.case).name!=args.case:raise ValueError('Use a case name')
         folder=ROOT/'cases'/args.case
@@ -102,5 +108,6 @@ if __name__=='__main__':
             if (folder/'shown.json').exists():raise SystemExit('Replies already shown. Post-exposure explanation must accompany a vote.')
             lock(folder/'intent.json',dict(at=time.time(),text=args.text))
         else:
+            if args.case.startswith('trial-') and (ROOT/'votes-closed.json').exists():raise SystemExit('Primary votes already locked')
             assert (folder/'ballot.json').exists()
             lock(folder/'vote.json',dict(at=time.time(),choice=args.choice,reason=args.reason,source='Baran'))

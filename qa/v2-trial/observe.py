@@ -71,6 +71,7 @@ def observe(seconds):
                         rows.append(row)
                     raw=json.dumps(rows,ensure_ascii=False,sort_keys=True).encode()
                     snapshot=digest(raw)
+                    source=digest(json.dumps([{k:v for k,v in row.items() if k!='claimed_by'} for row in rows],ensure_ascii=False,sort_keys=True).encode())
                     path=dest/'snapshots'/(snapshot+'.json')
                     if not path.exists():path.write_bytes(raw)
                     last_full=begin
@@ -80,7 +81,7 @@ def observe(seconds):
                 raise
             end=time.time()
             if changed or end-last_emit>=12 or end>=stop-1:
-                timeline.write(json.dumps(dict(process=process,begin=begin,end=end,version=version,snapshot=snapshot))+'\n')
+                timeline.write(json.dumps(dict(process=process,begin=begin,end=end,version=version,snapshot=snapshot,source=source))+'\n')
                 last_emit=end
             previous=version
             previous_claims=claim_version
@@ -88,19 +89,20 @@ def observe(seconds):
             time.sleep(.65)
 
 
-def bracket(send):
-    timeline=ROOT/'observations/timeline.jsonl'
+def bracket(send,timeline=None):
+    timeline=timeline or ROOT/'observations/timeline.jsonl'
     if not timeline.exists():
         return None
     prior=None
-    for line in timeline.open():
-        r=json.loads(line)
-        if r['end']<send:
-            prior=r
-        elif prior and r['begin']>=send:
-            if all(prior[k]==r[k] for k in ('process','version','snapshot')) and r['begin']-prior['end']<15:
-                return dict(before=prior,after=r)
-            return None
+    with timeline.open() as stream:
+        for line in stream:
+            r=json.loads(line)
+            if r['end']<send:
+                prior=r
+            elif prior and r['begin']>=send:
+                if prior.get('source') and all(prior[k]==r.get(k) for k in ('process','version','source')) and r['begin']-prior['end']<15:
+                    return dict(before=prior,after=r)
+                return None
     return None
 
 

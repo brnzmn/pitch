@@ -59,11 +59,15 @@ def finish(r):
     return epoch(r['timestamp']) + (r['duration'] or 0)
 
 
-def events(floor, ceiling):
+def events(floor, ceiling, incremental=False):
     paths = []
     for dirname in ('sessions','archived_sessions'):
         paths.extend((Path.home()/'.codex'/dirname).rglob('*.jsonl'))
-    found = {}
+    ledger=ROOT/'original-item-index.json'
+    cached=read(ledger) if incremental and ledger.exists() else {}
+    if cached.get('floor')!=floor:cached={}
+    cursors=cached.get('cursors',{})
+    found={q['item']:q for q in cached.get('events',[])}
     counts = collections.Counter()
     for path in paths:
         if path.stat().st_mtime < floor:
@@ -76,8 +80,19 @@ def events(floor, ceiling):
             if meta.get('originator') != 'Codex Desktop' or meta.get('thread_source') == 'subagent' or isinstance(meta.get('source'),dict) and 'subagent' in meta['source']:
                 continue
             counts['desktop_logs'] += 1
-            starts = {}
-            for line, raw in enumerate(f, 2):
+            previous=cursors.get(str(path),{})
+            if incremental and previous.get('inode')==path.stat().st_ino and previous.get('offset',0)<=path.stat().st_size:
+                f.seek(previous['offset'])
+                last_line=previous['line']
+                starts=previous['starts']
+            else:
+                last_line=1
+                starts={}
+            last_offset=f.tell()
+            for line, raw in enumerate(f,last_line+1):
+                if not raw.endswith(b'\n'):break
+                last_line=line
+                last_offset=f.tell()
                 if b'"UserMessage"' not in raw and b'"task_started"' not in raw:
                     continue
                 try:
@@ -99,6 +114,8 @@ def events(floor, ceiling):
                 txt = '\n'.join(c['text'] for c in item['content'] if c.get('type') == 'text')
                 event = dict(at=at, timestamp=d['timestamp'], session=meta['id'], turn=p['turn_id'], item=item['id'], text=txt, nontext=[c['type'] for c in item['content'] if c['type']!='text'], path=str(path), line=line, started=starts.get(p['turn_id']))
                 found.setdefault(item['id'],event)
+            if incremental:cursors[str(path)]=dict(offset=last_offset,line=last_line,starts=dict(list(starts.items())[-6:]),inode=path.stat().st_ino)
+    if incremental:save(ledger,dict(floor=floor,cursors=cursors,events=list(found.values())))
     return list(found.values()),dict(counts)
 
 
@@ -142,7 +159,7 @@ def main():
     else:
         floor = min(finish(r) for r in rows if target(r) and r['audio_bytes']) - 105
     at = time.time()
-    items, scan = events(floor,min(at,epoch(CLOSE)))
+    items, scan = events(floor,min(at,epoch(CLOSE)),args.prospective)
     by_id = {r['transcriptEntityId']:r for r in rows}
     linked = []
     import bisect
