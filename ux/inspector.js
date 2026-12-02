@@ -558,7 +558,7 @@ async function openBundle(readContents, name) {
     document.querySelector('input[value="enriched"]').checked = true;
     renderPreview();
     paint();
-    const requested = new URLSearchParams(location.hash.slice(1)).get('passage');
+    const requested = new URLSearchParams(location.hash.slice(1)).get('passage') ?? bundle.initialPassage;
     if (/^[1-9]\d*$/.test(requested || '')) {
       const passage = passages[Number(requested) - 1];
       if (passage && passage.start !== undefined) selectPassage(passage, false);

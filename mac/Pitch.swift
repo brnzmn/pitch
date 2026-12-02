@@ -514,7 +514,8 @@ struct Library {
         status = "Preparing the playable review…"
         reviewRequest = Task {
             do {
-                let data = try await library.run(["review", id])
+                let arguments = ["review", id] + (passageNumber.map { [String($0)] } ?? [])
+                let data = try await library.run(arguments)
                 guard !Task.isCancelled, version == selectionVersion else { return }
                 let path = String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
                 var isDirectory: ObjCBool = false
@@ -523,9 +524,7 @@ struct Library {
                     throw HelperFailure(message: "The playable review file could not be found. Try Open waveform again.")
                 }
                 let reviewURL = URL(fileURLWithPath: path)
-                var components = URLComponents(url: reviewURL, resolvingAgainstBaseURL: false)
-                if let passageNumber { components?.fragment = "passage=\(passageNumber)" }
-                let opened = NSWorkspace.shared.open(components?.url ?? reviewURL)
+                let opened = NSWorkspace.shared.open(reviewURL)
                 reviewing = false
                 status = opened ? "Waveform review opened in your browser." : "The review could not open. Check your default browser."
             } catch {

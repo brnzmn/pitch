@@ -16,14 +16,14 @@ from package_review import package
 import library
 
 
-def make_review(key, output=None):
+def make_review(key, output=None, initial_passage=None):
     view, audio = library.recording_view(key)
     if not audio or not view["waveform"]:
         raise ValueError("A playable local waveform is unavailable for this take.")
     with tempfile.TemporaryDirectory(prefix="pitch-review-") as work:
         bundle = Path(work) / "review.json"
         bundle.write_text(json.dumps(dict(transcript=view["text"], deliveryNote=view["context"],
-                                          passages=view["passages"],
+                                          passages=view["passages"], initialPassage=initial_passage,
                                           analysis=dict(duration=view["waveform"]["duration"], cues=view["cues"]),
                                           audioBase64=base64.b64encode(audio).decode("ascii"))))
         if output is None:

@@ -65,12 +65,15 @@ def main():
     commands = p.add_subparsers(dest="action", required=True)
     commands.add_parser("list")
     for command in ("detail", "review"):
-        commands.add_parser(command).add_argument("id")
+        sub = commands.add_parser(command)
+        sub.add_argument("id")
+        if command == "review":
+            sub.add_argument("passage", nargs="?", type=int)
     a = p.parse_args()
     try:
         if a.action == "review":
             import review
-            print(review.make_review(a.id))
+            print(review.make_review(a.id, initial_passage=a.passage))
         else:
             print(json.dumps(history() if a.action == "list" else detail(a.id), ensure_ascii=False))
     except (OSError, ValueError, RuntimeError) as exc:
