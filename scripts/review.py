@@ -29,7 +29,7 @@ def make_review(key, output=None):
         with contextlib.closing(pitch.state_connection()) as state:
             cues = pitch.analyze(db, [row], 120, state=state, warm=True)
     text = pitch.recording_text(row)
-    note = pitch.context(cues, text)
+    note = library.render(text, cues)
     measurements = [c for c in cues if c["kind"] != "speaker_confirmed"]
     with wave.open(io.BytesIO(audio[0]), "rb") as wav:
         duration = wav.getnframes() / wav.getframerate()

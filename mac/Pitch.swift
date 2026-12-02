@@ -23,6 +23,7 @@ struct Recording: Decodable, Identifiable {
 }
 
 struct Detail: Decodable {
+    let id: String
     let text: String
     let context: String
     let cues: [Cue]
@@ -252,20 +253,29 @@ struct Library {
     private var detailRequest: Task<Void, Never>?
     private var reviewRequest: Task<Void, Never>?
     private var selectionVersion = 0
+    private var copyShortcut: Any?
+    private var pendingCopy: (version: Int, clipboardCount: Int, window: NSWindow)?
 
-    func refresh() {
+    func refresh(onActivation: Bool = false) {
+        if onActivation && (listing || saving || reviewing) { return }
         listRequest?.cancel()
         listing = true
-        status = "Reading recent Wispr Flow dictations…"
+        if !onActivation { status = "Reading recent Wispr Flow dictations…" }
         listRequest = Task {
             do {
                 let data = try await library.run(["list"])
                 let values = try JSONDecoder().decode([Recording].self, from: data)
                 guard !Task.isCancelled else { return }
+                // Follow incoming dictations while viewing the latest one. Keep an older take selected for review.
+                let keepSelection = selectedID != recordings.first?.id && values.contains { $0.id == selectedID }
+                let next = keepSelection ? selectedID : values.first?.id ?? ""
                 recordings = values
-                let next = values.contains(where: { $0.id == selectedID }) ? selectedID : values.first?.id ?? ""
                 listing = false
-                select(next)
+                if !onActivation || next != selectedID || (detail == nil && !analyzing) {
+                    select(next)
+                } else {
+                    completePendingCopy()
+                }
             } catch {
                 guard !Task.isCancelled else { return }
                 listing = false
@@ -278,6 +288,11 @@ struct Library {
 
     func select(_ id: String) {
         selectionVersion += 1
+        if id == selectedID {
+            pendingCopy?.version = selectionVersion
+        } else {
+            pendingCopy = nil
+        }
         let version = selectionVersion
         detailRequest?.cancel()
         reviewRequest?.cancel()
@@ -301,9 +316,11 @@ struct Library {
                 detail = value
                 analyzing = false
                 status = ""
+                completePendingCopy()
                 loadFeedback(id, version: version)
             } catch {
                 guard !Task.isCancelled, version == selectionVersion else { return }
+                pendingCopy = nil
                 analyzing = false
                 status = problem(error, fallback: "This recording could not be analyzed. Choose Refresh to retry.")
             }
@@ -312,7 +329,11 @@ struct Library {
 
     private func readDetail(_ id: String) async throws -> Detail {
         let data = try await library.run(["detail", id])
-        return try JSONDecoder().decode(Detail.self, from: data)
+        let value = try JSONDecoder().decode(Detail.self, from: data)
+        guard value.id == id else {
+            throw HelperFailure(message: "The recording changed while loading. Choose Refresh to reload it.")
+        }
+        return value
     }
 
     var feedbackAvailable: Bool { FileManager.default.isReadableFile(atPath: feedbackTool.helper.path) }
@@ -329,7 +350,7 @@ struct Library {
 
     /// Saves or clears (intent nil) what the speaker meant, for the whole recording (cue nil) or one cue span.
     func setMeaning(_ intent: String?, cue: Detail.Cue? = nil) {
-        guard !selectedID.isEmpty, !saving, feedbackAvailable else { return }
+        guard !selectedID.isEmpty, !listing, !saving, feedbackAvailable else { return }
         let id = selectedID
         let version = selectionVersion
         var arguments = intent.map { ["set", id, $0] } ?? ["clear", id]
@@ -367,8 +388,50 @@ struct Library {
         }
     }
 
+    var copyableDetail: Detail? {
+        guard !analyzing, !saving, let detail, detail.id == selectedID, !detail.text.isEmpty else { return nil }
+        return detail
+    }
+
+    var canRequestCopy: Bool {
+        copyableDetail != nil || ((analyzing || listing) && !saving && !selectedID.isEmpty)
+    }
+
+    func enableCopyShortcut() {
+        guard copyShortcut == nil else { return }
+        copyShortcut = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            let modifiers = event.modifierFlags.intersection([.command, .control, .option, .shift])
+            guard modifiers == .command, event.charactersIgnoringModifiers?.lowercased() == "c",
+                  let window = NSApp.keyWindow, window == NSApp.mainWindow, window.attachedSheet == nil,
+                  event.window == nil || event.window == window
+            else { return event }
+            guard let self, self.canRequestCopy else { return event }
+            // Let AppKit route the original shortcut, including SwiftUI's selected-text command.
+            let version = self.selectionVersion
+            let before = NSPasteboard.general.changeCount
+            DispatchQueue.main.async { [weak self, weak window] in
+                guard let self, let window, NSApp.isActive, NSApp.keyWindow == window,
+                      version == self.selectionVersion, NSPasteboard.general.changeCount == before else { return }
+                self.copyPrompt()
+            }
+            return event
+        }
+    }
+
+    func disableCopyShortcut() {
+        if let copyShortcut { NSEvent.removeMonitor(copyShortcut) }
+        copyShortcut = nil
+        pendingCopy = nil
+    }
+
     func copyPrompt() {
-        guard !saving, let detail, !detail.text.isEmpty else { return }
+        guard let detail = copyableDetail else {
+            if canRequestCopy, let window = NSApp.keyWindow {
+                pendingCopy = (selectionVersion, NSPasteboard.general.changeCount, window)
+                status = "Will copy this recording when its delivery notes are ready…"
+            }
+            return
+        }
         let clipboard = NSPasteboard.general
         clipboard.clearContents()
         if clipboard.setString(detail.prompt, forType: .string) {
@@ -376,6 +439,20 @@ struct Library {
         } else {
             status = "The clipboard could not be written. Try Copy again."
         }
+    }
+
+    private func completePendingCopy() {
+        guard !analyzing, !listing, let request = pendingCopy else { return }
+        pendingCopy = nil
+        guard request.version == selectionVersion, NSApp.isActive, request.window.isKeyWindow,
+              request.clipboardCount == NSPasteboard.general.changeCount else { return }
+        copyPrompt()
+    }
+
+    func cancelPendingCopy(for window: NSWindow?) {
+        guard let request = pendingCopy, request.window == window else { return }
+        pendingCopy = nil
+        if analyzing { status = "Reading delivery from the selected recording…" }
     }
 
     func openReview() {
@@ -435,7 +512,7 @@ struct MeaningMenu: View {
         }
         .menuStyle(.borderlessButton).fixedSize()
         .foregroundStyle(current == nil ? Color.secondary : Color.teal)
-        .disabled(model.saving)
+        .disabled(model.listing || model.saving)
         .help(current == nil ? "Detected from audio. Optional: tell Pitch what you meant." : "Confirmed by you for this recording only.")
         .accessibilityLabel(current.map { prompt + ": " + Feedback.title($0) + ", confirmed by you" } ?? prompt + ", not labeled")
     }
@@ -451,12 +528,14 @@ struct PitchWindow: View {
                 Image(systemName: "waveform").font(.title).foregroundStyle(.teal).accessibilityHidden(true)
                 Text(PitchApp.isPreview ? "Pitch v2 Preview" : "Pitch").font(.largeTitle.bold())
                 Spacer()
-                Button("Refresh", systemImage: "arrow.clockwise", action: model.refresh)
+                Button("Refresh", systemImage: "arrow.clockwise") { model.refresh() }
                     .keyboardShortcut("r", modifiers: .command)
             }
             HStack {
                 Text("Recording")
-                Picker("Recording", selection: Binding(get: { model.selectedID }, set: { model.select($0) })) {
+                Picker("Recording", selection: Binding(get: { model.selectedID }, set: {
+                    if $0 != model.selectedID { model.select($0) }
+                })) {
                     if model.recordings.isEmpty { Text("No recordings").tag("") }
                     ForEach(model.recordings) { Text($0.menuTitle).tag($0.id) }
                 }.labelsHidden().disabled(model.recordings.isEmpty)
@@ -513,17 +592,18 @@ struct PitchWindow: View {
                                 .foregroundStyle(.secondary)
                         }
                     }.padding(.trailing, 8)
-                }
+                }.id(detail.id)
             } else {
                 Spacer(minLength: 16)
             }
             Spacer(minLength: 0)
-            if !model.status.isEmpty {
+            if model.listing || !model.status.isEmpty {
                 HStack(spacing: 8) {
                     if model.listing || model.analyzing || model.reviewing || model.saving {
                         ProgressView().controlSize(.small)
                     }
-                    Text(model.status).font(.callout).foregroundStyle(.secondary)
+                    Text(model.listing ? "Reading recent Wispr Flow dictations…" : model.status)
+                        .font(.callout).foregroundStyle(.secondary)
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
             Divider()
@@ -533,14 +613,26 @@ struct PitchWindow: View {
                 Spacer()
                 Button("Copy prompt", systemImage: "doc.on.doc", action: model.copyPrompt)
                     .buttonStyle(.borderedProminent)
-                    .disabled(model.saving || (model.detail?.text.isEmpty ?? true))
+                    .keyboardShortcut("c", modifiers: [.command, .shift])
+                    .disabled(!model.canRequestCopy)
             }
         }
         .padding(24).frame(minWidth: 500, minHeight: 390)
-        .onAppear { model.refresh() }
+        .onAppear {
+            model.enableCopyShortcut()
+            model.refresh(onActivation: true)
+        }
+        .onDisappear { model.disableCopyShortcut() }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { event in
+            model.cancelPendingCopy(for: event.object as? NSWindow)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            model.refresh(onActivation: true)
+        }
         .onOpenURL { url in
             guard url.absoluteString == PitchApp.libraryURL else { return }
             openWindow(id: "library")
+            model.refresh(onActivation: true)
             NSApp.activate()
         }
     }
