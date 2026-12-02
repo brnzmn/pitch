@@ -64,6 +64,13 @@ def review_sources():
     for e in report['review_queue']:
         k=e['item']
         if k not in ownership:
+            text=e['text'].casefold()
+            if e['text'].startswith('<send_user_message_question_reply>') and ('blind ballot' in text or 'which reply' in text):
+                ownership[k]=dict(status='exclude',reason='speaker response to study ballot')
+                continue
+            if e['session']==__import__('inventory').PITCH_CHAT:
+                ownership[k]=dict(status='exclude',reason='ongoing Pitch study and prior development conversation')
+                continue
             ids,why=identify(e,by_id)
             if not ids:
                 if time.time()-e['at']>=120:ownership[k]=dict(status='exclude',reason=why)
