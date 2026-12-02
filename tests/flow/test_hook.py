@@ -261,6 +261,20 @@ class HookTest(unittest.TestCase):
         self.assertEqual(receipt["stages"]["laughter"]["status"], "timeout")
         self.assertEqual(receipt["stages"]["alignment"]["anchors"], 1)
 
+    def test_incomplete_empty_note_can_be_retried_on_the_same_turn(self):
+        self.row("first", "This is it.")
+        self.script(self.analyzer, {"duration": 1, "cues": [
+            {"kind": "shout", "start": .26, "end": .39, "confidence": .8}]})
+        alignment = self.aligner.read_text().split("\n", 1)[1]
+        _, gate = self.gated_script(self.aligner, "if not gate.exists():\n    sys.exit(1)\n" + alignment)
+        self.assertEqual(self.hook("This is it."), "")
+        self.assertEqual(self.receipt()["context"], "unavailable")
+        with sqlite3.connect(self.base/"state"/"claims.sqlite3") as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM claims").fetchone()[0], 0)
+        gate.touch()
+        self.assertIn("Possible raised vocal effort around “is”", self.hook("This is it."))
+        self.assertEqual(self.receipt()["context"], "ready")
+
     def test_completed_anchor_survives_a_failed_later_take(self):
         self.row("first", "This is it.", age=12)
         self.warm()

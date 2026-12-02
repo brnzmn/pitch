@@ -42,7 +42,9 @@ def build(target, preview=False):
         if preview:
             sys.path.insert(0, str(SOURCE.parent / "scripts"))
             from install_runtime import copy_runtime
-            copy_runtime(resources / "runtime")
+            analyzer = stage / "pitch-analyze"
+            run("xcrun", "swiftc", "-O", SOURCE.parent / "Sources/PitchAnalyze.swift", "-o", analyzer)
+            copy_runtime(resources / "runtime", analyzer)
             plist["CFBundleIdentifier"] = bundle_id
             plist["CFBundleDisplayName"] = plist["CFBundleName"] = "Pitch v2 Preview"
             plist.pop("CFBundleURLTypes", None)

@@ -167,8 +167,15 @@ def render(text, cues, recordings=None):
         notes.append((rank, -cue["confidence"], cue["recording"], cue["start"], "- " + line + "."))
     if not notes:
         return ""
+    ranked = sorted(notes)
+    representatives = {}
+    for note in ranked:
+        if note[0] <= 3:
+            representatives.setdefault(note[2], note)
+    # Keep confirmations first. Give each take with a located observation a
+    # slot before filling the remaining lines with more cues from the same take.
     top = []
-    for note in sorted(notes):
+    for note in [n for n in ranked if n[0] == 0] + list(representatives.values()) + ranked:
         if note[-1] not in {item[-1] for item in top}:
             top.append(note)
         if len(top) == MAX_NOTES:

@@ -46,6 +46,12 @@ def candidates(words, frames):
         after = bisect_left(times, end + .6) - right
         if center_voicing < .40 or max(before, after) > 6:
             continue
+        # A long alignment can contain a short burst followed by silence.
+        # Require voiced samples through all three portions of the word.
+        first_third = bisect_left(times, start + duration / 3)
+        last_third = bisect_left(times, end - duration / 3)
+        if min(first_third - left, last_third - first_third, right - last_third) < 3:
+            continue
         nearby = range(max(0, i - 6), min(len(spans), i + 7))
         baseline = median((spans[j][1] - spans[j][0]) / focus.syllables(tokens[j])
                           for j in nearby if j != i)

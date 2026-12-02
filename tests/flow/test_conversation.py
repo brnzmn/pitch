@@ -74,6 +74,15 @@ class MeaningTests(unittest.TestCase):
         self.assertIn("Laughter overlaps “That” (recording 1,", rendered)
         self.assertNotIn("ship", rendered)
 
+    def test_strong_cues_in_one_take_leave_room_for_later_passages(self):
+        cues = [dict(kind="emphasis", recording=1, start=i, end=i + .2,
+                     focusWord=i + 1, confidence=.95) for i in range(4)]
+        cues.append(dict(kind="isolated_word", recording=2, start=.8, end=1.6,
+                         words=[5, 5], confidence=.8))
+        note = pitch.context(cues, "We really do agree. Sheesh.", recordings=2)
+        self.assertEqual(note.count("\n- "), 4)
+        self.assertIn("Drawn-out delivery on “Sheesh” (recording 2", note)
+
     def test_silence_and_low_scores_supply_no_interpretation(self):
         window = dict(start=0, end=3, reliability="ok", final_contour="level", tone_neutral=.8,
                       tone_positive=.1,tone_frustrated=.06,tone_sad=.04,sarcasm=.09)

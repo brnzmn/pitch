@@ -24,6 +24,9 @@ class IsolatedWordTests(unittest.TestCase):
 
     def test_silence_ongoing_voicing_and_ambiguous_transcript_abstain(self):
         self.assertFalse(located(self.words, [], self.text))
+        self.assertFalse(located(self.words, self.frames[:18], self.text))
+        self.assertFalse(located(self.words, self.frames[-18:], self.text))
+        self.assertFalse(located(self.words, self.frames[:11] + self.frames[-11:], self.text))
         continuing = [[1.50 + i * .02, 140, -16] for i in range(25)] + self.frames
         self.assertFalse(located(self.words, continuing, self.text))
         self.assertFalse(located(self.words, self.frames, self.text + " " + self.text))

@@ -592,7 +592,7 @@ def analyze(db, rows, budget, state=None, warm=False, diagnostics=None, wait_for
     captures = []
     for row in rows:
         reference = reference_for(db, row["transcriptEntityId"])
-        key = digest(json.dumps([capture_key(row, analyzer, aligner), reference, model_files, 13]))
+        key = digest(json.dumps([capture_key(row, analyzer, aligner), reference, model_files, 14]))
         cached = read_preparation(state, key) if state is not None else None
         captures.append((row, recording_text(row), reference, key, cached))
     pending = sum(not ready_preparation(cached, warm, text) for _, text, _, _, cached in captures)
@@ -740,7 +740,7 @@ def hook(event):
             recordings = []
             observed = context(analyze(db, rows, 7.5, state=state, diagnostics=recordings), prompt, recordings=len(rows))
         failed_without_context = not observed and any(
-            recording["status"] in {"failed", "unavailable"} for recording in recordings)
+            recording["status"] != "complete" for recording in recordings)
         diagnostics = json.dumps({"match": "exact", "recordings": recordings,
                                   "context": "ready" if observed else "unavailable" if failed_without_context else "empty"})
         # Serialize claims only after inference. Failures can retry and another

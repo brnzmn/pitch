@@ -10,9 +10,10 @@ files = ("plugin/pitch.py", "plugin/personal_reference.py", "plugin/conversation
          "ux/package_review.py", "ux/index.html", "ux/inspector.css", "ux/inspector.js")
 
 
-def copy_runtime(destination):
+def copy_runtime(destination, analyzer=None):
     for name in files:
-        source, dest = root / name, destination / name
+        source = analyzer if analyzer and name == "plugin/bin/pitch-analyze" else root / name
+        dest = destination / name
         dest.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as staging:
             ready = Path(staging.name)

@@ -12,6 +12,15 @@ import tempfile
 DESKTOP = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"
 
 
+def delivered(context):
+    laughter = '"kind":"laughter"' in context or bool(re.search(
+        r"^- Laughter (?:centered|detected|overlaps) ", context, re.MULTILINE))
+    legacy = re.findall(r'"focusedText":("(?:[^"\\]|\\.)*")', context)
+    focused = [json.loads(word).casefold() for word in legacy]
+    focused.extend(word.casefold() for word in re.findall(r"^- Stress on “([^”]+)”", context, re.MULTILINE))
+    return laughter, focused
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("fixture", type=Path, help="Flow-format speech fixture produced by build_audio.py")
@@ -53,12 +62,10 @@ def main():
             raise SystemExit("No claim store from the installed hook; model replied: " + answer)
         with sqlite3.connect((state/"claims.sqlite3").as_uri()+"?mode=ro", uri=True) as db:
             rows = db.execute("SELECT context FROM turns").fetchall()
-        has_laughter = len(rows) == 1 and '"kind":"laughter"' in rows[0][0]
+        has_laughter, focused = delivered(rows[0][0] if len(rows) == 1 else "")
         verified = has_laughter and ("laugh" in answer.lower() or "chuckl" in answer.lower())
         evidence = {"laughterDelivered":has_laughter}
         if args.expect_focus:
-            words = re.findall(r'"focusedText":("(?:[^"\\]|\\.)*")', rows[0][0]) if len(rows) == 1 else []
-            focused = [json.loads(word).casefold() for word in words]
             expected = args.expect_focus.casefold()
             verified = expected in focused and answer.casefold().strip(" .!\"'\n") == expected
             evidence = {"focusDelivered": focused}
