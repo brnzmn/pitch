@@ -1,0 +1,12 @@
+{
+  "headers": [
+    {
+      "source": "/downloads/pitch-source.zip",
+      "headers": [
+        { "key": "Content-Type", "value": "application/zip" },
+        { "key": "Content-Disposition", "value": "attachment; filename=\"pitch-source.zip\"" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}

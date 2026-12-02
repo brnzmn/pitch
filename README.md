@@ -1,18 +1,26 @@
-# Pitch
+# Pitch v2 Preview
 
-Pitch lets a Codex reply take account of how you said something in Wispr Flow. It uses the recording Flow already made on your Mac. Keep using the same dictation shortcut.
+Pitch adds a short note to your dictation when it can locate a change in how you said a word or passage. In the “sheesh” demo, Pitch found the stretched sound. The speaker supplied the detail that he was laughing. [Listen to the recording](https://pitch.prtkl.co/) · [Download the repository ZIP](https://pitch.prtkl.co/downloads/pitch-source.zip)
 
-Try the audio demo or launch the installed Mac app at [pitch.prtkl.co](https://pitch.prtkl.co/) or [pitch.prtkl.ai](https://pitch.prtkl.ai/).
+## Build and open the Mac preview
 
-**Pitch v2 Preview** is installed alongside Pitch on Baran’s Mac. Use **Open v2 on Mac** on the landing page or open it from Spotlight. Select a Wispr recording and use **Copy prompt** to take the short delivery note into a chat. **Open waveform** plays the exact passage. Anyone can listen to the “sheesh” clip and compare the two replies in a browser. Everyday Codex chats use the 0.3.1 hook during the blind comparison. [Try the comparison](https://pitch.prtkl.co/#v2) · [Build, results and trial](docs/team/2026-12-02-pitch-v2.md)
+Download the ZIP and double-click it in Finder. The extracted folder is named `pitch-v2`. The ZIP contains the source for the Mac app, Codex plugin, models’ setup scripts, tests, and website. The large model weights download during setup.
 
-## Use it
+You need macOS 14 or later, Python 3, Apple's Command Line Tools for Xcode, and `uv`. To review your own dictations, enable local history and audio retention in Wispr Flow and dictate into Codex using your usual Flow shortcut. [Get uv](https://docs.astral.sh/uv/getting-started/installation/) · [Wispr Flow history settings](https://docs.wisprflow.ai/articles/4465314211-Delete-transcripts-and-history-in-Wispr-Flow)
 
-1. Focus the **Codex** message box. On Baran’s Mac, hold **left Control + left Command**, speak, release both keys and send the pasted text within 90 seconds of finishing. This is the configured Wispr push-to-talk shortcut. The Codex microphone button uses a separate dictation path. You can join consecutive Wispr dictations. If you edit the words, or two recordings could match, Pitch leaves the chat alone.
-2. Open **Pitch** from your Applications folder to inspect a take. Select a dictation to see whether Pitch matched it on Send and whether the submission included voice notes. Choose **Open waveform** to listen to a detected passage. **Copy prompt** puts the transcript and its visible voice notes on your clipboard.
-3. If a reading misses the point, **What I meant** records your own interpretation for that passage or for the whole take. The label applies when you revisit that recording. You can change or remove it. The app never submits a message for you.
+If you do not have the Apple developer tools, run `xcode-select --install` and finish the installer. With the extracted folder in Downloads, run this in Terminal. If you already have the Pitch models installed, you can start at `python3 mac/install.py --preview` from that folder.
 
-A laugh after “sheesh” can change how to take the following compliment. A laugh alone leaves several readings open. The receiving assistant gets the location of a cue and the dialogue it already has. Your own explanation takes precedence.
+```sh
+cd "$HOME/Downloads/pitch-v2" &&
+bash align/setup.sh &&
+python3 effort/setup.py &&
+python3 laugh/setup.py &&
+python3 meaning/setup.py &&
+python3 mac/install.py --preview &&
+open "$HOME/Applications/Pitch v2 Preview.app"
+```
+
+Select a completed Wispr dictation. **Open waveform** plays its marked passage. **Copy prompt** copies the transcript and any delivery note. Paste into Codex, review the words and send. Use **What I meant** to add your own interpretation to the selected recording or passage. Once you have built the preview, **Open v2 on Mac** on the website opens it directly.
 
 ## What runs on the Mac
 
@@ -31,27 +39,25 @@ The hook passes cue types, positions and bounded model estimates to the Codex ch
 
 The English word aligner has 315 million parameters. A separate 90-million-parameter detector looks for laughter; a 14.2 MB quantized voice reader estimates delivery on short sections. Accuracy depends on which sound you are asking about. A laugh between words and a word said *through* a laugh are different tests.
 
-## Rebuild the preview on this Mac
+## Install the automatic Codex hook
+
+For automatic notes on Send, install or update the everyday Pitch app, pinned models, background worker, and Codex plugin with the command below. This installation uses the desktop-bundled Codex CLI, or `codex` on your PATH. You can set `PITCH_CODEX` to its executable path. The preview has its own app bundle and state.
 
 ```sh
-python3 "/Users/baranozmen/Documents/ChatGPT/pitch/mac/install.py" --preview
+cd "$HOME/Downloads/pitch-v2" && bash scripts/install.sh
 ```
 
-The preview includes its own analysis code and uses the existing local model installations. Its app state is separate from the everyday Pitch installation.
+In Codex, open **Settings → Hooks** and review **Checking dictated delivery** under **UserPromptSubmit**. Dictate using Wispr Flow and send the pasted text within 90 seconds of finishing. When the submitted text matches the recording and Pitch detects a cue, Codex receives the short note automatically. The Codex microphone button uses a separate dictation path. [How the hook matches a recording](docs/integration.md)
 
-## Install this checkout as the everyday version
+## Package the website from Git
 
-This command replaces the everyday app, worker and plugin with the revision in this checkout. Running it during the comparison would switch the everyday version to v2.
+The production site lives in `landing/`. From the Git checkout, stage the v2 site and repository ZIP together in a fresh directory. Both come from the same commit.
 
 ```sh
-bash "/Users/baranozmen/Documents/ChatGPT/pitch/scripts/install.sh"
+stage=$(mktemp -d) && python3 scripts/package_source.py --revision HEAD --stage-site "$stage"
 ```
 
-This installs the local application, pinned models, a background worker and the Pitch plugin for the desktop-bundled Codex runtime. The first install downloads model weights. Codex shows the named **Checking dictated delivery** command under **UserPromptSubmit** in the hooks screen. It can be disabled there. The regular dictation and the standalone replay app work when the hook is disabled.
-
-## Publish the demo
-
-The public demo lives in `landing/` and runs on the `brnzmn/pitch-landing` Vercel project. After verifying a new staging build, use `vercel alias set` with `--scope brnzmn` to point `pitch-landing-brnzmn.vercel.app`, `pitch.prtkl.co`, and `pitch.prtkl.ai` at that deployment. Check both custom domains over HTTPS after moving the aliases.
+The command prints the commit and staging directory. The archive at `downloads/pitch-source.zip` contains every tracked file in that revision, with executable permissions and the commit ID stored in the ZIP comment. Git history, local installations and untracked files stay on the publishing machine. The Vercel project `brnzmn/pitch-landing` serves the staged directory on [pitch.prtkl.co](https://pitch.prtkl.co/) and [pitch.prtkl.ai](https://pitch.prtkl.ai/).
 
 ## Evidence and team
 

@@ -2,3 +2,4 @@
 .claude/worktrees/
 plugin/bin/pitch-analyze
 __pycache__/
+/landing/downloads/pitch-source.zip
