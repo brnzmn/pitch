@@ -21,6 +21,7 @@ import unicodedata
 from personal_reference import reference_for
 import conversation
 import focus
+import isolated_word
 from voice_notes import WORD, render as render_voice_notes
 
 APP = "com.openai.codex"
@@ -460,7 +461,7 @@ def align_cues(aligner, path, text, base_cues, voiced, deadline):
     # Keep the more specific word measurement for the same accent.
     cues = [cue for cue in cues if cue["kind"] != "emphasis" or not any(
         cue["start"] < item["end"] and item["start"] < cue["end"] for item in focused)]
-    return words, cues + focused
+    return words, cues + focused + isolated_word.located(words, measured, text)
 
 
 def extra_effort(effort, path, duration, deadline, env):
