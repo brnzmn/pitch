@@ -254,6 +254,7 @@ struct Library {
     private var reviewRequest: Task<Void, Never>?
     private var selectionVersion = 0
     private var copyShortcut: Any?
+    private var pendingCopy: (version: Int, clipboardCount: Int, window: NSWindow)?
 
     func refresh(onActivation: Bool = false) {
         if onActivation && (listing || saving || reviewing) { return }
@@ -270,7 +271,11 @@ struct Library {
                 let next = keepSelection ? selectedID : values.first?.id ?? ""
                 recordings = values
                 listing = false
-                if !onActivation || next != selectedID || (detail == nil && !analyzing) { select(next) }
+                if !onActivation || next != selectedID || (detail == nil && !analyzing) {
+                    select(next)
+                } else {
+                    completePendingCopy()
+                }
             } catch {
                 guard !Task.isCancelled else { return }
                 listing = false
@@ -282,6 +287,7 @@ struct Library {
     }
 
     func select(_ id: String) {
+        pendingCopy = nil
         selectionVersion += 1
         let version = selectionVersion
         detailRequest?.cancel()
@@ -306,9 +312,11 @@ struct Library {
                 detail = value
                 analyzing = false
                 status = ""
+                completePendingCopy()
                 loadFeedback(id, version: version)
             } catch {
                 guard !Task.isCancelled, version == selectionVersion else { return }
+                pendingCopy = nil
                 analyzing = false
                 status = problem(error, fallback: "This recording could not be analyzed. Choose Refresh to retry.")
             }
@@ -381,6 +389,10 @@ struct Library {
         return detail
     }
 
+    var canRequestCopy: Bool {
+        copyableDetail != nil || (analyzing && !listing && !saving && !selectedID.isEmpty)
+    }
+
     func enableCopyShortcut() {
         guard copyShortcut == nil else { return }
         copyShortcut = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
@@ -389,7 +401,7 @@ struct Library {
                   let window = NSApp.keyWindow, window == NSApp.mainWindow, window.attachedSheet == nil,
                   event.window == nil || event.window == window
             else { return event }
-            guard let self, self.copyableDetail != nil else { return event }
+            guard let self, self.canRequestCopy else { return event }
             // Let AppKit route the original shortcut, including SwiftUI's selected-text command.
             let version = self.selectionVersion
             let before = NSPasteboard.general.changeCount
@@ -405,9 +417,15 @@ struct Library {
     func disableCopyShortcut() {
         if let copyShortcut { NSEvent.removeMonitor(copyShortcut) }
         copyShortcut = nil
+        pendingCopy = nil
     }
 
     func copyPrompt() {
+        if analyzing && canRequestCopy, let window = NSApp.keyWindow {
+            pendingCopy = (selectionVersion, NSPasteboard.general.changeCount, window)
+            status = "Will copy this recording when its delivery notes are ready…"
+            return
+        }
         guard let detail = copyableDetail else { return }
         let clipboard = NSPasteboard.general
         clipboard.clearContents()
@@ -416,6 +434,20 @@ struct Library {
         } else {
             status = "The clipboard could not be written. Try Copy again."
         }
+    }
+
+    private func completePendingCopy() {
+        guard !analyzing, !listing, let request = pendingCopy else { return }
+        pendingCopy = nil
+        guard request.version == selectionVersion, NSApp.isActive, request.window.isKeyWindow,
+              request.clipboardCount == NSPasteboard.general.changeCount else { return }
+        copyPrompt()
+    }
+
+    func cancelPendingCopy(for window: NSWindow?) {
+        guard let request = pendingCopy, request.window == window else { return }
+        pendingCopy = nil
+        if analyzing { status = "Reading delivery from the selected recording…" }
     }
 
     func openReview() {
@@ -496,7 +528,9 @@ struct PitchWindow: View {
             }
             HStack {
                 Text("Recording")
-                Picker("Recording", selection: Binding(get: { model.selectedID }, set: { model.select($0) })) {
+                Picker("Recording", selection: Binding(get: { model.selectedID }, set: {
+                    if $0 != model.selectedID { model.select($0) }
+                })) {
                     if model.recordings.isEmpty { Text("No recordings").tag("") }
                     ForEach(model.recordings) { Text($0.menuTitle).tag($0.id) }
                 }.labelsHidden().disabled(model.recordings.isEmpty)
@@ -575,15 +609,18 @@ struct PitchWindow: View {
                 Button("Copy prompt", systemImage: "doc.on.doc", action: model.copyPrompt)
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut("c", modifiers: [.command, .shift])
-                    .disabled(model.copyableDetail == nil)
+                    .disabled(!model.canRequestCopy)
             }
         }
         .padding(24).frame(minWidth: 500, minHeight: 390)
         .onAppear {
             model.enableCopyShortcut()
-            model.refresh()
+            model.refresh(onActivation: true)
         }
         .onDisappear { model.disableCopyShortcut() }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { event in
+            model.cancelPendingCopy(for: event.object as? NSWindow)
+        }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             model.refresh(onActivation: true)
         }
