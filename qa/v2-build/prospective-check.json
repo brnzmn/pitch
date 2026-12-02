@@ -1,12 +1,4 @@
 {
-  "at_verification": {
-    "at": 1796171654.211554,
-    "reserved": 1,
-    "pending": 23,
-    "ready": 1,
-    "available_ballots": 1,
-    "close": "2027-01-02T00:03:00Z"
-  },
   "context_coverage": {
     "items": 19,
     "conversations": 12,
@@ -21,5 +13,21 @@
   "checks": "/Users/baranozmen/Library/Application Support/Pitch/Reviews/v2-trial-20261202-final/collection-checks",
   "status": "/Users/baranozmen/Library/Application Support/Pitch/Reviews/v2-trial-20261202-final/survey-status.json",
   "real_first_ballot": true,
-  "first_vote_counts_remain_blind": true
+  "operational_pilot_before_lineage_check": {
+    "at": 1796171654.211554,
+    "reserved": 1,
+    "pending": 23,
+    "ready": 1,
+    "available_ballots": 1,
+    "close": "2027-01-02T00:03:00Z"
+  },
+  "pilot": "/Users/baranozmen/Library/Application Support/Pitch/Reviews/v2-trial-20261202-final/operational-pilots/wardrobe",
+  "strict_sample_at_verification": {
+    "at": 1796171949.722232,
+    "reserved": 0,
+    "pending": 24,
+    "ready": 0,
+    "available_ballots": 0,
+    "close": "2027-01-02T00:03:00Z"
+  }
 }
