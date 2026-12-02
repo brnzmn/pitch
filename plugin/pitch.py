@@ -486,7 +486,7 @@ def extra_laughter(laugher, path, duration, deadline, cues):
     return events
 
 
-def prepare(db, row, path, tools, reference, deadline, full, single, publish):
+def prepare(db, row, path, tools, reference, deadline, full, single, publish, aligned_takes=None):
     analyzer, aligner, laugher, reader, effort = tools
     env = {**os.environ, "PITCH_NEUTRAL_REFERENCE": reference}
     stages = {}
@@ -537,8 +537,10 @@ def prepare(db, row, path, tools, reference, deadline, full, single, publish):
         aligned = run_stage("alignment", stages,
                             lambda: align_cues(aligner, path, text, additions, voiced, deadline))
         if aligned is not None:
-            _, additions = aligned
+            words, additions = aligned
             stages["alignment"]["anchors"] = anchor_count(additions)
+    if aligned_takes is not None and stages["alignment"]["status"] == "ok":
+        aligned_takes[row["transcriptEntityId"]] = words
     complete = not any(stage["status"] in {"timeout", "error", "deferred"} for stage in stages.values())
     return Preparation("complete" if complete else "partial", cues + additions, stages)
 
@@ -577,7 +579,7 @@ def get_preparation(state, key, text, deadline, warm, wait_for_cache, compute):
         time.sleep(min(.05, remaining))
 
 
-def analyze(db, rows, budget, state=None, warm=False, diagnostics=None, wait_for_cache=True):
+def analyze(db, rows, budget, state=None, warm=False, diagnostics=None, wait_for_cache=True, aligned_takes=None):
     analyzer = os.environ.get("PITCH_ANALYZER", Path(__file__).parent / "bin/pitch-analyze")
     aligner = Path(os.environ.get("PITCH_ALIGNER", DEFAULT_ALIGNER))
     laugh_path = os.environ.get("PITCH_LAUGHER", str(SUPPORT / "Pitch/laugh/bin/pitch-laugh"))
@@ -612,7 +614,7 @@ def analyze(db, rows, budget, state=None, warm=False, diagnostics=None, wait_for
 
                 def compute(publish):
                     result = prepare(db, row, path, tools, reference, take_deadline, warm or budget > 10,
-                                     len(rows) == 1, publish)
+                                     len(rows) == 1, publish, aligned_takes)
                     if result.status == "failed" and state is None:
                         raise ValueError("Recording analysis unavailable")
                     return result

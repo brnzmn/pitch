@@ -99,6 +99,8 @@ def render(text, cues, passages=()):
                 merged = best
         lines.append(line)
     preferred = [n for n in signals if n[4]][:1]
+    if preferred and localized and not merged and len(lines) > len(confirmations) and len(lines) + 2 > MAX_NOTES:
+        lines.pop()  # Keep the localized event and the distinct tone measurement.
     chosen = dict.fromkeys(lines)
     for note in (localized[:1] if passages and not merged else []) + preferred + signals:
         if note == merged:

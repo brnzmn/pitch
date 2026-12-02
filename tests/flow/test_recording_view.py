@@ -29,6 +29,8 @@ class RecordingViewTests(unittest.TestCase):
         self.assertEqual(recording_view.envelope(wav_bytes(), 2), {"duration": .4, "peaks": [.25, 1]})
         self.assertIsNone(recording_view.envelope(wav_bytes()[:-3]))
         self.assertIsNone(recording_view.envelope(b"garbled"))
+        bad_chunk = b"RIFF" + struct.pack("<I", 36) + b"WAVEJUNK" + struct.pack("<I", 100) + b"0" * 24
+        self.assertIsNone(recording_view.envelope(bad_chunk))
 
     def test_same_wav_and_transcript_reuse_the_measured_words(self):
         with sqlite3.connect(":memory:") as state, tempfile.TemporaryDirectory() as work:
@@ -42,6 +44,8 @@ class RecordingViewTests(unittest.TestCase):
                 self.assertEqual(times, [{"index": 1, "start": .1, "end": .2}])
                 self.assertEqual(recording_view.word_timings(state, wav_bytes(), "Glad!", .4), times)
                 self.assertEqual(recording_view.word_timings(state, wav_bytes(), "Changed.", .4), [])
+                self.assertEqual(align.call_count, 2)
+                self.assertEqual(recording_view.word_timings(state, wav_bytes(), "GLAD", .4, data["words"]), times)
                 self.assertEqual(align.call_count, 2)
 
     def test_manual_prompt_keeps_meaning_and_a_measurement(self):
@@ -61,4 +65,5 @@ class RecordingViewTests(unittest.TestCase):
                 dict(kind="voice_reading", recording=1, start=0, end=1, confidence=.8, deliveryTone="frustrated")]
         note = render(text, cues, library.interpret(text, cues))
         self.assertIn("Laughter overlaps", note)
+        self.assertIn("frustrated tone", note)
         self.assertLessEqual(note.count("\n- "), 4)

@@ -46,6 +46,7 @@ const passageColors = new Map(Object.entries({
   desire: ['#9a4272', '#faeef5', '#f3add0'],
   neutral: ['#51645d', '#eff3ef', '#b1c9be'],
   uncertainty: ['#79612c', '#f7f1e4', '#e4cb87'],
+  playful: ['#745697', '#f4eff9', '#cbb0ed'],
   laughter: ['#745697', '#f4eff9', '#cbb0ed']
 }));
 
@@ -172,6 +173,15 @@ function paint() {
     const passage = spans.find(span => time >= span.start && time < span.end);
     ctx.fillStyle = passage ? colorsFor(passage)[2] : '#b1ebbf';
     ctx.fillRect(x * width / columns, center - value, Math.max(1, width / columns * .72), Math.max(1, 2 * value));
+  }
+  if (spans.length && currentCue) {
+    const start = width * currentCue.start / duration;
+    const spanWidth = width * (currentCue.end - currentCue.start) / duration;
+    ctx.fillStyle = 'rgba(251,196,128,.28)';
+    ctx.fillRect(start, 0, spanWidth, height);
+    ctx.strokeStyle = '#fbc480';
+    ctx.lineWidth = Math.max(1, scale);
+    ctx.strokeRect(start, 0, spanWidth, height);
   }
   ctx.fillStyle = '#fbc480';
   ctx.fillRect(player.currentTime / duration * width, 0, Math.max(2, scale), height);
@@ -327,6 +337,12 @@ function selectPassage(passage, autoplay = true) {
     element.removeAttribute('aria-current');
     if (Number(element.dataset.passage) === passages.indexOf(passage)) element.setAttribute('aria-current', 'true');
   }
+  if (passage.start === undefined) {
+    clipEnd = null;
+    player.pause();
+    paint();
+    return;
+  }
   if (autoplay) playSegment(passage, passage.start, passage.end);
   else {
     clipEnd = null;
@@ -364,6 +380,7 @@ function renderPassages() {
     quote.textContent = '“' + passage.quote + '”';
     const reading = document.createElement('span');
     reading.className = 'passage-reading';
+    reading.id = 'passage-reading-' + (index + 1);
     reading.textContent = passage.reading;
     card.append(heading, quote, reading);
     row.append(card);
@@ -380,6 +397,7 @@ function renderPassages() {
     if (timed) {
       card.type = 'button';
       card.setAttribute('aria-label', 'Play ' + passage.title + ', ' + passage.quote + ', ' + range.textContent);
+      card.setAttribute('aria-describedby', reading.id);
       card.addEventListener('click', () => selectPassage(passage));
       const segment = document.createElement('button');
       segment.type = 'button';
@@ -389,6 +407,7 @@ function renderPassages() {
       segment.style.width = (passage.end - passage.start) / duration * 100 + '%';
       colorPassage(segment, passage);
       segment.setAttribute('aria-label', card.getAttribute('aria-label'));
+      segment.setAttribute('aria-describedby', reading.id);
       segment.title = passage.title + ' · ' + passage.quote;
       const marker = document.createElement('span');
       marker.className = 'passage-marker';
@@ -561,7 +580,7 @@ async function openBundle(readContents, name) {
     const requested = new URLSearchParams(location.hash.slice(1)).get('passage') ?? bundle.initialPassage;
     if (/^[1-9]\d*$/.test(requested || '')) {
       const passage = passages[Number(requested) - 1];
-      if (passage && passage.start !== undefined) selectPassage(passage, false);
+      if (passage) selectPassage(passage, false);
     }
     status.textContent = 'Review loaded.';
   } catch (error) {

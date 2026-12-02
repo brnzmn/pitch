@@ -45,11 +45,11 @@ def envelope(audio, columns=640):
                 peaks.append(peak)
             scale = max(peaks) or 1
             return {"duration": frames / rate, "peaks": [round(p / scale, 4) for p in peaks]}
-    except (EOFError, wave.Error):
+    except (EOFError, RuntimeError, wave.Error):
         return None
 
 
-def word_timings(state, audio, text, duration):
+def word_timings(state, audio, text, duration, words=None):
     aligner = Path(os.environ.get("PITCH_ALIGNER", pitch.DEFAULT_ALIGNER))
     if not text or not aligner.is_file():
         return []
@@ -65,16 +65,17 @@ def word_timings(state, audio, text, duration):
                 return timings
         except ValueError:
             pass
-    with tempfile.TemporaryDirectory(prefix="pitch-word-times-") as directory:
-        path = Path(directory) / "take.wav"
-        path.write_bytes(audio)
-        try:
-            response = subprocess.run([str(aligner), str(path)], stdout=subprocess.PIPE,
-                                      stderr=subprocess.DEVNULL, check=True, timeout=min(45, 10 + duration))
-            words = json.loads(response.stdout)["words"]
-            matches = matched_timings(text, words)
-        except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
-            return []
+    if words is None:
+        with tempfile.TemporaryDirectory(prefix="pitch-word-times-") as directory:
+            path = Path(directory) / "take.wav"
+            path.write_bytes(audio)
+            try:
+                response = subprocess.run([str(aligner), str(path)], stdout=subprocess.PIPE,
+                                          stderr=subprocess.DEVNULL, check=True, timeout=min(45, 10 + duration))
+                words = json.loads(response.stdout)["words"]
+            except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
+                return []
+    matches = matched_timings(text, words)
     timings = [{"index": w["index"], "start": w["start"], "end": w["end"]} for w in matches
                if 0 <= w["start"] < w["end"] <= duration]
     with state:

@@ -42,10 +42,11 @@ def recording_view(key):
             audio_row = db.execute("SELECT audio FROM History WHERE transcriptEntityId=? AND length(audio) BETWEEN 44 AND ?",
                                    (key, pitch.MAX_BYTES)).fetchone()
             text = pitch.recording_text(row)
-            cues = pitch.analyze(db, [row], 120, state=state, warm=True)
+            aligned_takes = {}
+            cues = pitch.analyze(db, [row], 120, state=state, warm=True, aligned_takes=aligned_takes)
         audio = audio_row[0] if audio_row else None
         waveform = envelope(audio)
-        timings = word_timings(state, audio, text, waveform["duration"]) if waveform else []
+        timings = word_timings(state, audio, text, waveform["duration"], aligned_takes.get(key)) if waveform else []
         receipt = state.execute("""SELECT length(t.context) FROM claims c JOIN turns t ON t.turn=c.turn
                                    WHERE c.recording=?""", (pitch.digest(key),)).fetchone()
     passages = interpret(text, cues, timings)

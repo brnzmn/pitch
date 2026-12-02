@@ -162,6 +162,65 @@ class PassageTests(unittest.TestCase):
                 self.assertIn("uncertain", item["reading"])
                 self.assertNotIn("model estimates", item["basis"])
 
+    def test_flanking_anchors_honor_corrections_with_missing_boundary_timing(self):
+        text = "You are a fucking idiot. I am sad."
+        base = dict(kind="speaker_confirmed",scope="event",speakerIntent="playful")
+        for anchors in (dict(betweenWords=[3,5]), dict(afterWord=3,beforeWord=5),
+                        dict(afterWord=3), dict(beforeWord=4)):
+            with self.subTest(anchors=anchors):
+                items = interpret(text, [dict(base, **anchors)])
+                self.assertEqual(items[0]["source"], "confirmed")
+                self.assertEqual(items[0]["style"], "playful")
+                self.assertNotIn("hostile",items[0]["reading"])
+                self.assertEqual(items[1]["style"], "sadness")
+        for anchors in (dict(betweenWords=[4,7]),dict(afterWord=4,beforeWord=7),
+                        dict(afterWord=5),dict(beforeWord=6),dict(words=[4,7])):
+            with self.subTest(anchors=anchors):
+                items = interpret(text, [dict(base, **anchors)])
+                self.assertTrue(all(item["source"] != "confirmed" for item in items))
+
+    def test_desire_questions_and_hypotheticals_abstain_from_explicit_intention(self):
+        for text in ("Do I want to fuck him? No.", "Do you think I want to fuck him?",
+                     "If I want to fuck him, I will say so.", "I wonder whether I want to fuck him.",
+                     "When I want to fuck him, I'll ask."):
+            with self.subTest(text=text):
+                items = interpret(text, [])
+                self.assertTrue(all(item["style"] != "desire" for item in items))
+        for text in ("I want to fuck that person.", "I would like to fuck that person.",
+                     "I want to fuck that person because she said yes."):
+            with self.subTest(text=text):
+                self.assertEqual(interpret(text, [])[0]["style"], "desire")
+
+    def test_comma_and_semicolon_preserve_independent_contrasting_feelings(self):
+        for text in ("I was happy, now I am sad", "I was happy; I am sad", "I was happy,I am sad"):
+            with self.subTest(text=text):
+                items = interpret(text, [])
+                self.assertEqual([item["style"] for item in items],["joy","sadness"])
+                self.assertTrue(all(item["quote"] in text for item in items))
+        for text in ('He said "I was happy, now I am sad."',
+                     "If I was happy, now I am sad."):
+            with self.subTest(text=text):
+                self.assertTrue(all(item["style"] == "neutral" for item in interpret(text, [])))
+
+    def test_reporting_after_a_self_report_does_not_change_its_attribution(self):
+        for text in ("I am glad you said yes.", 'I am glad you said "yes".',
+                     "I am happy you told me."):
+            with self.subTest(text=text):
+                item = interpret(text, [])[0]
+                self.assertEqual(item["style"], "joy")
+                self.assertEqual(item["source"], "words")
+        self.assertEqual(interpret("You said I am happy.", [])[0]["style"],"neutral")
+
+    def test_timed_brief_laugh_does_not_cover_a_whole_drawn_out_word(self):
+        timings = [dict(index=1,word="Sheesh",start=0,end=2)]
+        cue = dict(kind="laughter",words=[1,1],start=.5,end=.7,confidence=.9)
+        item = interpret("Sheesh",[cue],timings)[0]
+        self.assertEqual(item["source"],"open")
+        self.assertEqual(item["style"],"neutral")
+        self.assertIn("0.50–0.70 s",item["basis"])
+        cue.update(start=.1,end=1.8)
+        self.assertEqual(interpret("Sheesh",[cue],timings)[0]["style"],"playful")
+
     def test_recognizer_abstains_on_lone_unrelated_shared_word(self):
         raw = [dict(word="unrelated",start=1,end=1.1),dict(word="happy",start=2,end=2.2)]
         self.assertEqual(matched_timings("I was happy yesterday", raw), [])
@@ -170,6 +229,9 @@ class PassageTests(unittest.TestCase):
         self.assertEqual(matched_timings("first second", [dict(word="first",start=2,end=1)]), [])
         self.assertEqual(matched_timings("second first", [dict(word="first",start=1,end=2),
                                                           dict(word="second",start=3,end=4)]), [])
+        for value in (None,7,{},[]):
+            with self.subTest(value=value):
+                self.assertEqual(matched_timings("first", [dict(word=value,start=1,end=2)]), [])
         self.assertEqual(interpret("", []), [])
 
 

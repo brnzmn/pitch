@@ -113,7 +113,10 @@ def matched_timings(text, raw_words):
 def _passages(text):
     # Conjunctions starting a new first-person clause preserve changes within
     # one sentence. Every quote remains a substring of the submitted transcript.
-    boundary = re.compile(r'(?<=[.!?])\s+|(?<=[.!?]["”])\s+|\n+|(?P<clause>\s+(?=(?:but|and|yet)\s+(?:now\s+)?I\b))', re.I)
+    boundary = re.compile(
+        r'(?<=[.!?])\s+|(?<=[.!?]["”])\s+|\n+|'
+        r'(?P<clause>\s+(?=(?:but|and|yet)\s+(?:now\s+)?I\b)|'
+        r'(?<=[,;])\s*(?=(?:(?:now|then|today|currently|yesterday)\s+)?I\b))', re.I)
     # Keep reporting context with every feeling inside the same quotation.
     # Closed quotations may be followed by an independent self-report.
     quotations = iter(re.finditer(r'"[^"\n]*(?:"|$)|“[^”\n]*(?:”|$)', text))
@@ -141,6 +144,12 @@ def _passages(text):
             start = split.end()
 
 
+def _contextual(quote, match):
+    prefix = quote[:match.start()]
+    quoted = prefix.count('"') % 2 or prefix.rfind("“") > prefix.rfind("”")
+    return bool(quoted or quote.rstrip().endswith("?") or CONTEXT.search(prefix))
+
+
 def _reading(quote):
     lower = quote.casefold().replace("’", "'")
     # Reported, hypothetical, and quoted feelings need their attribution intact.
@@ -149,7 +158,7 @@ def _reading(quote):
     match = SELF_REPORT.search(quote)
     if match:
         style, feeling = EMOTIONS[match["emotion"].casefold()]
-        if reported or quote.rstrip().endswith("?") or CONTEXT.search(quote[:match.start()]):
+        if _contextual(quote, match):
             return "neutral", "Feeling mentioned in context", "Mentions " + feeling + " in quoted, questioned, or contextual wording.", "Text · contextual wording"
         prefix = match[0].casefold().replace("’", "'")
         negated = bool(re.search(r"\b(?:not|never|no longer|don't|do not)\b", prefix))
@@ -168,7 +177,7 @@ def _reading(quote):
         if not reported and not re.search(r"\b(?:so well|great|amazing|brilliant|impressive|awesome)\b", lower):
             return "frustration", "Confrontational question", "Reads as a frustrated challenge to the other person.", "Text · inferred from confrontational wording"
     desire = re.search(r"\bi (?:want|would like) to fuck\b(?P<object>[^.!?,]*)", lower)
-    if desire and not reported:
+    if desire and not _contextual(quote, desire):
         # Phrasal uses also put the particle after an object, as in "fuck this
         # process up" or "fuck them over". Those words do not express desire.
         idiom = re.search(r"\b(?:up|around|off|over|with|about|out)\b", desire["object"])
@@ -186,6 +195,27 @@ def _bounds(cue, count):
     if (isinstance(bounds, (list, tuple)) and len(bounds) == 2
             and all(type(v) is int for v in bounds) and 1 <= bounds[0] <= bounds[1] <= count):
         return bounds
+    return None
+
+
+def _event_inside(cue, first, last, count):
+    """Use flanks only when they place an event inside this one passage."""
+    if "words" in cue:
+        bounds = _bounds(cue, count)
+        return bool(bounds and first <= bounds[0] <= bounds[1] <= last)
+    if "betweenWords" in cue:
+        bounds = cue["betweenWords"]
+        return (isinstance(bounds, (list, tuple)) and len(bounds) == 2
+                and all(type(v) is int for v in bounds) and 1 <= bounds[0] < bounds[1] <= count
+                and first <= bounds[0] < bounds[1] <= last)
+    after, before = cue.get("afterWord"), cue.get("beforeWord")
+    if after is not None and before is not None:
+        return (type(after) is int and type(before) is int and 1 <= after < before <= count
+                and first <= after < before <= last)
+    if after is not None:
+        return type(after) is int and first <= after < last
+    if before is not None:
+        return type(before) is int and first < before <= last
     return None
 
 
@@ -227,15 +257,24 @@ def interpret(text, cues, word_timings=None):
             anchored = bounds and bounds[0] <= last and first <= bounds[1]
             timed = ("start" in item and _interval(cue)
                      and cue["start"] < item["end"] and item["start"] < cue["end"])
-            if anchored or timed or (cue.get("kind") == "speaker_confirmed" and cue.get("scope") == "recording"):
+            if cue.get("kind") == "speaker_confirmed":
+                inside = _event_inside(cue, first, last, len(words))
+                fully_timed = timed and item["start"] <= cue["start"] < cue["end"] <= item["end"]
+                applies = cue.get("scope") == "recording" or inside or (inside is None and fully_timed)
+            else:
+                applies = anchored or timed
+            if applies:
                 relevant.append(cue)
         confirmed = [c for c in relevant if c.get("kind") == "speaker_confirmed" and c.get("speakerIntent") in INTENTS]
         if confirmed:
             label = next((c for c in confirmed if c.get("scope") == "event"), confirmed[0])
             item["style"], item["title"], meaning = INTENTS[label["speakerIntent"]]
             scope = "this recording" if label.get("scope") == "recording" else "part of this passage"
-            item["reading"] = "You marked " + scope + " as " + meaning + ". " + reading
-            item["basis"] = "Speaker-confirmed intent. " + basis
+            item["reading"] = "You marked " + scope + " as " + meaning + "."
+            item["basis"] = "Speaker-confirmed intent"
+            if source == "words":
+                item["reading"] += " " + reading
+                item["basis"] += ". " + basis
             item["source"] = "confirmed"
         else:
             tones = sorted({c["deliveryTone"] for c in relevant if c.get("kind") == "voice_reading"
@@ -250,7 +289,7 @@ def interpret(text, cues, word_timings=None):
                               and (bounds[1] - bounds[0] + 1) / len(indices) >= .6)
                 if "start" in item and _interval(cue):
                     overlap = max(0, min(cue["end"], item["end"]) - max(cue["start"], item["start"]))
-                    covers = covers or (item["start"] - .25 <= cue["start"]
+                    covers = (item["start"] - .25 <= cue["start"]
                                         and cue["end"] <= item["end"] + .25
                                         and overlap / (item["end"] - item["start"]) >= .6)
                 if covers:
