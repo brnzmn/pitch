@@ -13,7 +13,8 @@ PREFIX = "pitch-v2/"
 DOWNLOAD = "downloads/pitch-source.zip"
 SITE_FILES = (
     "index.html", "style.css", "demo.js", "favicon.svg", "vercel.json",
-    "assets/sheesh.m4a", "assets/sans.woff2", "assets/serif.woff2",
+    "assets/fuck-praise.m4a", "assets/fuck-insult.m4a", "assets/fuck-desire.m4a",
+    "assets/sans.woff2", "assets/serif.woff2",
     "assets/serif-italic.woff2", "assets/dm-sans-license.txt",
     "assets/instrument-serif-license.txt",
 )

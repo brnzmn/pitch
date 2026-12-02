@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pitch v2 · Hear the “sheesh”</title>
-  <meta name="description" content="Hear a real Wispr Flow dictation, read the short delivery note Pitch v2 gave Codex, and download the source.">
+  <title>Pitch v2 · How I say “fuck”</title>
+  <meta name="description" content="Hear Baran use “fuck” three ways in one dictation. Pitch gives Codex a short note about how a word or passage sounded.">
   <meta name="theme-color" content="#161514">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,44 +20,61 @@
   <main class="wrap">
     <section class="hero" aria-labelledby="headline">
       <div class="intro">
-        <h1 id="headline">Hear the<br><em>“sheesh.”</em></h1>
-        <p class="lede">Pitch reads your Wispr Flow dictation on your Mac and adds a short note about how you said a word or passage. You see the note before you send it to Codex.</p>
-        <div class="actions">
-          <a class="button primary" href="downloads/pitch-source.zip" download>Download the repo <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="pitch-v2-preview://open" aria-describedby="launch-help">Open v2 on Mac <span aria-hidden="true">↗</span></a>
+        <div class="headline-copy">
+          <h1 id="headline">How I say<br><em>“fuck.”</em></h1>
+          <p class="lede">One word can carry praise, an insult or desire. Hear Baran quote all three in one Wispr Flow dictation.</p>
         </div>
-        <p class="help" id="launch-help">The Mac link opens the installed Pitch v2 Preview.</p>
+        <div class="install">
+          <div class="actions">
+            <a class="button primary" href="downloads/pitch-source.zip" download>Download the repo <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="pitch-v2-preview://open" aria-describedby="launch-help">Open v2 on Mac <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="help" id="launch-help">The Mac link opens the installed Pitch v2 Preview.</p>
+        </div>
       </div>
-      <figure class="recording">
-        <figcaption class="clip-title">Baran’s dictation <span>6.46 s</span></figcaption>
-        <div class="wave" id="clip-wave" aria-hidden="true" hidden>
-          <div class="wave-bars" id="wave-bars"></div>
-          <span class="playhead" id="playhead"></span>
-        </div>
-        <blockquote class="transcript">“Laughing in a <mark id="sheesh-word">‘sheesh’</mark> type of manner.”</blockquote>
-        <audio id="sheesh-audio" controls preload="metadata" src="assets/sheesh.m4a" aria-label="Play Baran’s dictation excerpt"></audio>
-        <p class="clip-context">Baran was retelling the time he told Codex it should be president. Then he asked for an opinion on building Pitch.</p>
-      </figure>
+      <section class="recordings" aria-labelledby="recordings-title">
+        <h2 id="recordings-title">Listen to the three lines</h2>
+        <figure class="take" data-label="Praise">
+          <figcaption>
+            <span class="reading">Praise</span>
+            <blockquote>“Fuck bro, that’s great.”</blockquote>
+          </figcaption>
+          <button type="button" class="play" hidden aria-label="Play praise" aria-controls="praise-audio"></button>
+          <audio id="praise-audio" controls preload="metadata" src="assets/fuck-praise.m4a" aria-label="Praise recording"></audio>
+          <p class="unavailable" hidden>Audio unavailable. <a href="assets/fuck-praise.m4a">Open the recording</a></p>
+        </figure>
+        <figure class="take" data-label="Insult">
+          <figcaption>
+            <span class="reading">Insult</span>
+            <blockquote>“You fucking shit, are you retarded?”</blockquote>
+          </figcaption>
+          <button type="button" class="play" hidden aria-label="Play insult" aria-controls="insult-audio"></button>
+          <audio id="insult-audio" controls preload="metadata" src="assets/fuck-insult.m4a" aria-label="Insult recording"></audio>
+          <p class="unavailable" hidden>Audio unavailable. <a href="assets/fuck-insult.m4a">Open the recording</a></p>
+        </figure>
+        <figure class="take" data-label="Desire">
+          <figcaption>
+            <span class="reading">Desire</span>
+            <blockquote>“I want to fuck that person.”</blockquote>
+          </figcaption>
+          <button type="button" class="play" hidden aria-label="Play desire" aria-controls="desire-audio"></button>
+          <audio id="desire-audio" controls preload="metadata" src="assets/fuck-desire.m4a" aria-label="Desire recording"></audio>
+          <p class="unavailable" hidden>Audio unavailable. <a href="assets/fuck-desire.m4a">Open the recording</a></p>
+        </figure>
+      </section>
     </section>
-    <section class="evidence" aria-label="From recording to reply">
-      <article class="note">
-        <h2>What Pitch heard</h2>
-        <blockquote class="cue">Drawn-out sound in the passage “a "sheesh" type” (recording 2, 21.12–21.84 s).</blockquote>
-        <p>Pitch located the stretched word in the full recording. Baran’s own words told Codex he was laughing.</p>
-      </article>
-      <article class="reply">
-        <h2>How Codex replied</h2>
-        <blockquote>
-          <p>“My opinion: I’d build Pitch.”</p>
-          <p>“In the president example, I’d take that as a cue to join the joke. ‘Ha, imagine the cabinet meetings’ fits the moment better than a solemn ‘thank you.’”</p>
-        </blockquote>
-      </article>
+    <section class="detail" aria-labelledby="context-title">
+      <h2 id="context-title">What Codex needs to hear</h2>
+      <div>
+        <p>Pitch picked up extra vocal effort in both the praise and part of the insult. “That’s great” tells you why the first line has punch. The second takes a swing at the listener. In the third, “I want” makes the desire explicit.</p>
+        <p>Pitch gives Codex a short note tied to the passage. The conversation supplies another clue here. Baran is quoting an insult to explain an idea. A reply that took offense would miss his point.</p>
+      </div>
     </section>
-    <section class="setup" id="setup" aria-labelledby="setup-title">
+    <section class="detail" id="setup" aria-labelledby="setup-title">
       <h2 id="setup-title">Use Pitch on your Mac</h2>
       <div>
         <p>Open <strong>Pitch v2 Preview</strong> and select a Wispr Flow dictation. <strong>Open waveform</strong> plays the marked passage. Choose <strong>Copy prompt</strong>, paste it into Codex, and press <strong>Send</strong>.</p>
-        <p>Building from source? The repository download includes the Mac app and setup instructions.</p>
+        <p>Building from source? The repository includes the Mac app and setup instructions. <a href="https://github.com/brnzmn/pitch">View on GitHub</a>.</p>
       </div>
     </section>
   </main>

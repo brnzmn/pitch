@@ -1,6 +1,8 @@
 # Pitch v2 Preview
 
-Pitch adds a short note to your dictation when it can locate a change in how you said a word or passage. In the “sheesh” demo, Pitch found the stretched sound. The speaker supplied the detail that he was laughing. [Listen to the recording](https://pitch.prtkl.co/) · [Download the repository ZIP](https://pitch.prtkl.co/downloads/pitch-source.zip)
+Pitch adds a short delivery note when it can locate a change in how you said a word or passage. In the demo, Baran uses “fuck” three ways in one dictation. He praises someone, quotes an insult, and gives an example of sexual desire. Play the excerpts to hear what the word is doing in each sentence. [Listen to the three clips](https://pitch.prtkl.co/) · [Download the repository ZIP](https://pitch.prtkl.co/downloads/pitch-source.zip)
+
+The [Mac app](mac/), [Swift audio analyzer](Sources/PitchAnalyze.swift), and [Codex plugin](plugin/) are in this repository. The plugin matches a submitted dictation to the recording in Wispr Flow and supplies any delivery note for that passage.
 
 ## Build and open the Mac preview
 

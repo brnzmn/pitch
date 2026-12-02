@@ -1,38 +1,50 @@
-const audio = document.getElementById("sheesh-audio");
-const word = document.getElementById("sheesh-word");
-const playhead = document.getElementById("playhead");
-const bars = document.getElementById("wave-bars");
+const takes = document.querySelectorAll(".take");
 
-// Peak amplitude in 100 equal intervals of the 6.46-second sheesh.m4a excerpt.
-const peaks = [
-  6, 18, 27, 40, 43, 34, 14, 90, 79, 34, 51, 46, 57, 44, 41, 27, 9, 5, 5, 5,
-  4, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4, 4, 3, 4, 4,
-  5, 4, 3, 5, 4, 4, 5, 4, 3, 4, 4, 6, 12, 14, 28, 91, 100, 83, 80, 79,
-  82, 75, 84, 60, 48, 40, 18, 11, 6, 4, 3, 4, 4, 4, 3, 4, 3, 3, 3, 3,
-  4, 3, 3, 38, 56, 64, 34, 30, 36, 15, 14, 36, 35, 16, 16, 14, 4, 3, 4, 4
-];
-const clipDuration = 6.46;
-const wordStart = 3.50;
-const wordEnd = 4.22;
+for (const take of takes) {
+  const audio = take.querySelector("audio");
+  const button = take.querySelector("button");
+  const unavailable = take.querySelector(".unavailable");
+  const label = take.dataset.label.toLowerCase();
 
-function withinWord(time) {
-  return time >= wordStart && time < wordEnd;
-}
+  function updateButton() {
+    const playing = !audio.paused && !audio.ended;
+    take.classList.toggle("playing", playing);
+    button.setAttribute("aria-label", (playing ? "Pause " : "Play ") + label);
+  }
 
-for (const [index, peak] of peaks.entries()) {
-  const bar = document.createElement("span");
-  bar.style.height = peak + "%";
-  bar.classList.toggle("word", withinWord((index + 0.5) * clipDuration / peaks.length));
-  bars.append(bar);
-}
-document.getElementById("clip-wave").hidden = false;
+  function showError() {
+    button.hidden = true;
+    unavailable.hidden = false;
+    take.classList.remove("playing");
+  }
 
-function syncPlayback() {
-  const time = audio.currentTime;
-  word.classList.toggle("active", withinWord(time));
-  playhead.style.left = Math.min(100, 100 * time / clipDuration) + "%";
-  playhead.classList.toggle("show", time > 0 && !audio.ended);
-}
-for (const event of ["timeupdate", "seeked", "ended"]) {
-  audio.addEventListener(event, syncPlayback);
+  audio.addEventListener("play", () => {
+    for (const other of takes) {
+      if (other !== take) {
+        const previous = other.querySelector("audio");
+        if (!previous.paused) previous.pause();
+        if (previous.currentTime > 0) previous.currentTime = 0;
+      }
+    }
+    updateButton();
+  });
+  audio.addEventListener("pause", updateButton);
+  audio.addEventListener("ended", updateButton);
+  audio.addEventListener("error", showError);
+  button.addEventListener("click", async () => {
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    try {
+      await audio.play();
+    } catch (error) {
+      if (error.name !== "AbortError") showError();
+    }
+  });
+
+  take.classList.add("enhanced");
+  audio.hidden = true;
+  button.hidden = false;
+  if (audio.error) showError();
 }
