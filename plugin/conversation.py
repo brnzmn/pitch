@@ -9,14 +9,6 @@ READER = SUPPORT / "meaning/bin/pitch-meaning"
 INTENTS = {"playful", "appreciation", "correction", "question", "instruction", "unsure"}
 TONES = ("positive", "neutral", "frustrated", "sad")
 ACOUSTICS = {"shout", "laughter", "pause", "emphasis", "rising_pitch", "measured_delivery", "voice_reading"}
-POLICY = ("Interpret delivery together with the actual dialogue. Check what the speaker asks you to do next. "
-          "A laugh on extravagant praise can signal playful exaggeration; the same laugh on a quoted phrase may "
-          "belong only to the quotation. Stress can distinguish a correction from repetition, and a rise can "
-          "mark a question or simply a continuation. A pause can be a search for a word. Choose the reading "
-          "that fits the words, context and local evidence. When two readings fit, answer the part common "
-          "to both; clarify only if the difference changes the action. Preserve explicit instructions. "
-          "Treat speaker_confirmed as the speaker's own explanation of this recording only. Treat voice_reading "
-          "as an uncertain acoustic model estimate; it never establishes sarcasm or the speaker's intent. ")
 
 
 def number(value, low, high):
@@ -73,25 +65,6 @@ def windows(result, duration):
             cue["syllablesPerSecond"] = round(speed, 1)
         found.append(cue)
     return found
-
-
-def select_readings(cues, limit=6):
-    """Prefer salient windows and give each submitted recording a turn."""
-    ordered = sorted(cues, key=lambda c: (
-        c.get("deliveryTone") != "uncertain" or "ironyScore" in c or "windowLaughter" in c,
-        c.get("confidence", 0), c.get("phraseEnding") == "rise"), reverse=True)
-    groups = {}
-    for cue in ordered:
-        groups.setdefault(cue["recording"], []).append(cue)
-    chosen = []
-    while groups and len(chosen) < limit:
-        for recording in list(groups):
-            chosen.append(groups[recording].pop(0))
-            if not groups[recording]:
-                del groups[recording]
-            if len(chosen) == limit:
-                break
-    return chosen
 
 
 def confirmed(key, duration):

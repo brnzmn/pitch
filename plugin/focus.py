@@ -195,6 +195,7 @@ def focus_cues(words, frames, submitted):
             index = probe["words"][0]
         elif "betweenWords" in probe and probe["betweenWords"][1] - probe["betweenWords"][0] == 2:
             index = probe["betweenWords"][0] + 1  # ASR misheard it; both sides anchor exactly one word
+            cue["betweenWords"] = probe["betweenWords"]
         else:
             continue
         if not 1 <= index <= len(visible) or visible[index - 1] in FILLERS:

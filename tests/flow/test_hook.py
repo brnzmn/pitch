@@ -41,7 +41,7 @@ class HookTest(unittest.TestCase):
                                             {"word":"it","start":.43,"end":.8}]})
         self.env = {**os.environ, "PLUGIN_ROOT":str(ROOT), "PITCH_LAUGHER":"", "PITCH_MEANING_READER":"", "PITCH_FLOW_DB":str(self.flow),
                     "PITCH_STATE_DIR":str(self.base/"state"), "PITCH_ANALYZER":str(self.analyzer),
-                    "PITCH_ALIGNER":str(self.aligner)}
+                    "PITCH_ALIGNER":str(self.aligner), "PITCH_FEEDBACK_DB":str(self.base/"feedback.sqlite")}
 
     def script(self, path, result):
         path.write_text("#!/usr/bin/python3\nprint(" + repr(json.dumps(result)) + ")\n")
@@ -68,8 +68,8 @@ class HookTest(unittest.TestCase):
     def test_exact_match_claim_retry_and_controlled_context(self):
         self.row("first","This is it.")
         context = self.hook("This is it.")
-        self.assertIn('"words":[2,2]',context)
-        self.assertIn('"kind":"laughter"',context)
+        self.assertIn("Laughter overlaps “is” (0.25–0.40 s).", context)
+        self.assertNotIn('"kind"', context)
         self.assertNotIn("This is it",context)
         self.assertNotIn("surreptitious",context)
         self.assertEqual(self.hook("This is it."), context)
@@ -97,9 +97,8 @@ class HookTest(unittest.TestCase):
         self.row("one","One long take.",age=15,duration=160)
         self.row("two","This is it.")
         context = self.hook("One long take.\nThis is it.")
-        self.assertIn('"recording":2',context)
-        self.assertIn('"words":[5,5]',context)
-        self.assertNotIn('"words":[2,2]',context)
+        self.assertIn("Laughter overlaps “is” (recording 2, 0.25–0.40 s).", context)
+        self.assertNotIn("Laughter overlaps “long”", context)
 
     def test_other_application_blocks_previous_paste(self):
         self.row("first","This is it.",age=6)
@@ -116,8 +115,8 @@ class HookTest(unittest.TestCase):
     def test_repeated_word_without_local_alignment_abstains_from_word_indices(self):
         self.row("first","This is it. This is it.")
         context = self.hook("This is it. This is it.")
-        self.assertIn('"start":0.25',context)
-        self.assertNotIn('"words":',context)
+        self.assertIn("Laughter detected in this interval (0.25–0.40 s).", context)
+        self.assertNotIn("“", context)
 
     def test_disagreeing_word_is_bracketed_only_by_verified_flanks(self):
         self.row("first","Laughing in a sheesh type of manner.")
@@ -127,28 +126,52 @@ class HookTest(unittest.TestCase):
         self.script(self.analyzer, {"duration": 1,"cues": [
             {"kind": "shout", "start": .31, "end": .38, "confidence": .75}]})
         context = self.hook("Laughing in a sheesh type of manner.")
-        self.assertIn('"betweenWords":[3,5]', context)
-        self.assertNotIn('"words":', context)
+        self.assertIn("Possible raised vocal effort between “a” and “type” (0.31–0.38 s).", context)
+        self.assertNotIn("sheesh", context)
 
     def test_disabled_alignment_still_returns_time_ranges(self):
         self.row("first","Use it.")
         self.env["PITCH_ALIGNER"] = str(self.base/"missing")
         context = self.hook("Use it.")
-        self.assertIn('"start":0.25',context)
-        self.assertNotIn('"words":',context)
+        self.assertIn("Laughter detected in this interval (0.25–0.40 s).", context)
+        self.assertNotIn("“", context)
+
+    def test_laughter_in_gap_does_not_absorb_the_following_instruction(self):
+        text = "That was great. You decide."
+        self.row("first", text)
+        self.script(self.analyzer, {"duration": 1, "cues": [
+            {"kind": "laughter", "start": .39, "end": .63, "confidence": .9}]})
+        self.script(self.aligner, {"words": [dict(word=word, start=start, end=end) for word, start, end in [
+            ("that", .1, .2), ("was", .2, .28), ("great", .28, .38), ("you", .64, .75), ("decide", .76, .9)]]})
+        notes = self.hook(text)
+        self.assertIn("Laughter centered between “great” and “You” (0.39–0.63 s).", notes)
+        self.assertIn("Explicit directions in the message take precedence.", notes)
+        self.assertNotIn("decide", notes)
+
+    def test_mac_copy_context_and_recorded_hook_match_with_structured_cues(self):
+        self.row("first", "This is it.")
+        observed = self.hook("This is it.")
+        run = subprocess.run([PYTHON, str(ROOT.parent / "scripts/library.py"), "detail", "first"],
+                             env=self.env, capture_output=True, text=True, check=True)
+        detail = json.loads(run.stdout)
+        self.assertEqual(detail["text"], "This is it.")
+        self.assertEqual(detail["context"], observed)
+        self.assertEqual(detail["receipt"], "with_notes")
+        self.assertEqual(detail["cues"][0]["words"], [2, 2])
 
     def test_replay_and_warm_are_independent_of_claims(self):
         self.row("first","This is it.")
         replay = subprocess.run([PYTHON, str(ROOT/"pitch.py"), "replay", "--id", "first"],
                                 env=self.env, capture_output=True, text=True, check=True)
-        self.assertEqual(json.loads(replay.stdout)["cues"][0]["words"],[2,2])
+        replayed = json.loads(replay.stdout)
+        self.assertEqual(replayed["cues"][0]["words"], [2, 2])
         warm = subprocess.run([PYTHON, str(ROOT/"pitch.py"), "warm"], env=self.env,
                               capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(warm.stdout), {"eligible":1})
         with sqlite3.connect(self.base/"state"/"claims.sqlite3") as db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM prepared").fetchone()[0],1)
             self.assertEqual(db.execute("SELECT COUNT(*) FROM claims").fetchone()[0],0)
-        self.assertIn("laughter",self.hook("This is it."))
+        self.assertEqual(self.hook("This is it."), replayed["context"])
 
     def test_concurrent_chats_only_one_receives_the_cue(self):
         self.row("first","This is it.")

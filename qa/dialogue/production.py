@@ -39,8 +39,11 @@ def main():
     revision=subprocess.check_output(['git','-C',a.repo,'rev-parse',a.revision],text=True).strip()
     with tempfile.TemporaryDirectory(prefix='pitch-public-engine-') as temp:
         snapshot=Path(temp);plugin=snapshot/'plugin';plugin.mkdir()
-        for name in ('pitch.py','personal_reference.py','conversation.py','focus.py'):
-            (plugin/name).write_bytes(subprocess.check_output(['git','-C',a.repo,'show',f'{revision}:plugin/{name}']))
+        modules = subprocess.check_output(['git', '-C', a.repo, 'ls-tree', '--name-only', f'{revision}:plugin'],
+                                          text=True).splitlines()
+        for name in modules:
+            if name.endswith('.py'):
+                (plugin/name).write_bytes(subprocess.check_output(['git','-C',a.repo,'show',f'{revision}:plugin/{name}']))
         sys.path.insert(0,str(plugin))
         os.environ.update({k:str(v) for k,v in tools.items()})
         os.environ.update(PITCH_NEUTRAL_REFERENCE='',PITCH_FEEDBACK_DB=str(snapshot/'absent.sqlite'), PITCH_STATE_DIR=str(snapshot/'state'))
