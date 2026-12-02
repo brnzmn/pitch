@@ -28,6 +28,11 @@ def main():
     assignments={}
     items={}
     source={}
+    existing={}
+    for path in dest.glob('*/verified.json'):
+        if path.parent.name=='judge':continue
+        req=read(path.parent/'request.json')
+        existing[(req['prompt'],req['developer'])]=path.parent.name
     for left,right in PAIRS:
         for name,other in [(left,right),(right,left)]:
             p=ROOT/'cases'/name
@@ -40,12 +45,13 @@ def main():
                 dev=developer(case,note)
                 pair=(case['text'],dev)
                 if pair not in items:
-                    items[pair]=secrets.token_hex(8)
+                    items[pair]=existing.get(pair) or secrets.token_hex(8)
                 assignments[name+'/'+cond]=items[pair]
                 source[name+'/'+cond]=note
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        jobs={ident:pool.submit(run,txt,dev,MODEL,EFFORT,dest/ident) for (txt,dev),ident in items.items()}
-        replies={ident:j.result() for ident,j in jobs.items()}
+        jobs={ident:pool.submit(run,txt,dev,MODEL,EFFORT,dest/ident) for (txt,dev),ident in items.items() if not (dest/ident/'verified.json').exists()}
+        for j in jobs.values():j.result()
+        replies={ident:(dest/ident/'reply.txt').read_text().strip() for ident in items.values()}
     packet=[]
     key={}
     for ident,reply in replies.items():
@@ -57,8 +63,15 @@ def main():
     secrets.SystemRandom().shuffle(packet)
     grade='Evaluate each submitted statement and natural response blind. Which specific topic does the response engage? Return first or second for the corresponding option, both if genuinely ambiguous, neither if unrelated. Is the response useful, partial or unhelpful in conversation? Return JSON rows with id, topic, helpfulness and reason. No tools.'
     judge=dest/'judge'
-    raw=run(json.dumps(packet),grade,'gpt-6.2-sol','medium',judge)
-    rows=json.loads(raw.removeprefix('```json').removesuffix('```').strip())['rows']
+    if (judge/'verified.json').exists():
+        delivered=json.loads(read(judge/'request.json')['prompt'])
+        assert sorted(delivered,key=lambda q:q['id'])==sorted(packet,key=lambda q:q['id'])
+        packet=delivered
+        raw=(judge/'reply.txt').read_text().strip()
+    else:
+        raw=run(json.dumps(packet),grade,'gpt-6.2-sol','medium',judge)
+    rows=json.loads(raw.removeprefix('```json').removesuffix('```').strip())
+    if isinstance(rows,dict):rows=rows['rows']
     assert {q['id'] for q in rows}==set(replies)
     assert all(r['topic'] in ('first','second','both','neither') and r['helpfulness'] in ('useful','partial','unhelpful') for r in rows)
     save(dest/'locked-results.json',dict(assignments=assignments,notes=source,packet=packet,grades=rows,unique_receiver_inputs=len(items)))

@@ -5,12 +5,13 @@ import datetime as dt
 import difflib
 import hashlib
 import json
+import os
 from pathlib import Path
 import sqlite3
 import time
 import unicodedata
 
-ROOT = Path.home() / 'Library/Application Support/Pitch/Reviews/v2-trial-20261202'
+ROOT = Path(os.environ.get('PITCH_REVIEW_DIR') or (Path.home() / 'Library/Application Support/Pitch/Reviews/v2-trial-20261202')).resolve()
 FLOW = Path.home() / 'Library/Application Support/Wispr Flow/flow.sqlite'
 INSTALL = '2026-11-27T05:27:01Z'
 REVIEW = '2026-12-01T23:41:57Z'

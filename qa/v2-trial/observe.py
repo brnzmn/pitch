@@ -22,44 +22,70 @@ def observe(seconds):
     dest.mkdir(mode=0o700,parents=True,exist_ok=True)
     (dest/'audio').mkdir(exist_ok=True)
     (dest/'snapshots').mkdir(exist_ok=True)
+    import uuid
+    process=str(uuid.uuid4())
+    last_emit=0
+    last_poll=0
+    audio_cache={}
+    state_path=Path.home()/'Library/Application Support/Pitch/claims.sqlite3'
+    state=sqlite3.connect(state_path.as_uri()+'?mode=ro',uri=True)
+    state.execute('pragma query_only=ON')
+    assert {'recording','turn'}<={r[1] for r in state.execute('pragma table_info(claims)')}
+    previous_claims=None
     with connect() as db, (dest/'timeline.jsonl').open('a',buffering=1) as timeline:
         previous=None
         last_full=0
-        while time.time()<stop:
+        while time.time()<stop and not (ROOT/'survey-complete.json').exists():
             begin=time.time()
+            if last_poll and begin-last_poll>2:
+                process=str(uuid.uuid4())
+                previous=None
             db.execute('begin')
             try:
-                # Any intervening committed write invalidates a bracket, even if the
-                # table subsequently returns to the same visible contents.
                 version=db.execute('pragma data_version').fetchone()[0]
-                if previous!=version or begin-last_full>30:
+                claim_version=state.execute("pragma data_version").fetchone()[0]
+                changed=previous!=version or previous_claims!=claim_version
+                if changed or begin-last_full>30:
                     lower=dt.datetime.fromtimestamp(begin-3900,dt.timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
                     rows=[]
-                    for row in db.execute('select '+FIELDS+',audio from History where timestamp>=? order by timestamp desc limit 129',(lower,)):
+                    for row in db.execute('select '+FIELDS+',length(audio) audio_bytes from History where timestamp>=? order by timestamp desc limit 129',(lower,)):
                         row=dict(row)
-                        audio=row.pop('audio')
                         row['audio_sha256']=None
-                        if isinstance(audio, bytes):
-                            h=digest(audio)
-                            out=dest/'audio'/h
-                            if not out.exists():
-                                out.write_bytes(audio)
-                            row['audio_sha256']=h
+                        if row['app']=='com.openai.codex':
+                            claim=state.execute('select turn from claims where recording=?',(digest(row['transcriptEntityId'].encode()),)).fetchone()
+                            row['claimed_by']=claim[0] if claim else None
+                        if row['app']=='com.openai.codex' and row['audio_bytes'] and row['status']=='formatted':
+                            key=(row['transcriptEntityId'],row['audio_bytes'])
+                            if key not in audio_cache:
+                                data=db.execute('select audio from History where transcriptEntityId=?',(key[0],)).fetchone()[0]
+                                h=digest(data)
+                                out=dest/'audio'/h
+                                if not out.exists():out.write_bytes(data)
+                                audio_cache[key]=h
+                            row['audio_sha256']=audio_cache[key]
+                        elif row['app']!='com.openai.codex':
+                            # Other-app text is only a truthy matcher barrier.
+                            row['pastedText']='[other app]' if row['pastedText'] or row['formattedText'] else ''
+                            row['formattedText']=''
+                            row['micDevice']=None
                         rows.append(row)
                     raw=json.dumps(rows,ensure_ascii=False,sort_keys=True).encode()
                     snapshot=digest(raw)
                     path=dest/'snapshots'/(snapshot+'.json')
-                    if not path.exists():
-                        path.write_bytes(raw)
+                    if not path.exists():path.write_bytes(raw)
                     last_full=begin
                 db.commit()
             except BaseException:
                 db.rollback()
                 raise
             end=time.time()
-            timeline.write(json.dumps(dict(process=PROCESS,begin=begin,end=end,version=version,snapshot=snapshot))+'\n')
+            if changed or end-last_emit>=12 or end>=stop-1:
+                timeline.write(json.dumps(dict(process=process,begin=begin,end=end,version=version,snapshot=snapshot))+'\n')
+                last_emit=end
             previous=version
-            time.sleep(.45)
+            previous_claims=claim_version
+            last_poll=end
+            time.sleep(.65)
 
 
 def bracket(send):
@@ -72,7 +98,7 @@ def bracket(send):
         if r['end']<send:
             prior=r
         elif prior and r['begin']>=send:
-            if all(prior[k]==r[k] for k in ('process','version','snapshot')) and r['begin']-prior['end']<2:
+            if all(prior[k]==r[k] for k in ('process','version','snapshot')) and r['begin']-prior['end']<15:
                 return dict(before=prior,after=r)
             return None
     return None

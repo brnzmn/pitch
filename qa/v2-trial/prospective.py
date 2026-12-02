@@ -48,7 +48,7 @@ def ready(event, proof, dest):
         cur=json.loads(line)
         if cur['end']>send:break
         if cur['process']!=bounds['before']['process']:continue
-        if not last or cur['begin']-last['end']>2:
+        if not last or cur['begin']-last['end']>15:
             first_seen={}
             prior=None
         if last and cur['snapshot']==last['snapshot'] and prior is not None:

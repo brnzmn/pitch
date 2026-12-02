@@ -32,7 +32,7 @@ def run(prompt,developer,model,effort,dest):
         except FileExistsError:pass
     env={k:v for k,v in os.environ.items() if not (k.startswith(('CODEX_','OPENAI_','OTEL_')) or 'API_KEY' in k)}
     env['CODEX_HOME']=str(home)
-    cmd=[CLI,'--no-daemon','exec','--skip-git-repo-check','--ignore-user-config','--ignore-rules','-s','read-only','-C',str(work),'-m',model,'-c','model_reasoning_effort='+json.dumps(effort),'-c','web_search="disabled"','-c','features.hooks=false','-c','features.apps=false','-c','features.plugins=false','-c','features.skill_search=false','-c','project_doc_max_bytes=0','-c','developer_instructions='+json.dumps(developer),'-o',str(dest/'reply.txt'),'--json','-']
+    cmd=[CLI,'--no-daemon','exec','--skip-git-repo-check','--ignore-user-config','--ignore-rules','-s','read-only','-C',str(work),'-m',model,'-c','model_reasoning_effort='+json.dumps(effort),'-c','web_search="disabled"','-c','features.hooks=false','-c','features.apps=false','-c','features.plugins=false','-c','features.skill_search=false','-c','project_doc_max_bytes=0','-c','developer_instructions='+json.dumps(developer,ensure_ascii=False),'-o',str(dest/'reply.txt'),'--json','-']
     save(dest/'request.json',dict(prompt=prompt,developer=developer,model=model,effort=effort))
     p=subprocess.run(cmd,input=prompt,text=True,cwd=work,capture_output=True,env=env,timeout=240)
     (dest/'stdout').write_text(p.stdout)
@@ -77,6 +77,34 @@ def pair(case):
         assert h['event']['prompt']==data['text']
         assert h['module_sha256']==frozen[version]['pitch.py']
         inputs[version]=developer(data,h['cue'])
+    old_record=ROOT/'earlier-development.json'
+    if old_record.exists() and not case.name.startswith('trial-'):
+        earlier=Path(read(old_record)['directory'])
+        old=earlier/'cases'/case.name
+        if (old/'ballot.json').exists():
+            import shutil
+            prev=read(earlier/'freeze.json')
+            same_settings=all(prev[k]==frozen[k] for k in ('receiver_model','receiver_effort','receiver_instructions','cli_hash','common_local_components'))
+            same_case=read(old/'case.json')==data
+            prior_key=read(old/'sealed-assignment.json')
+            identical=True
+            for assignment in prior_key.values():
+                generation=earlier/'generations'/assignment['generation']
+                req=read(generation/'request.json')
+                assert read(generation/'verified.json')['reply']==digest((generation/'reply.txt').read_text().strip())
+                if (req['developer'],req['prompt'],req['model'],req['effort'])!=(inputs[assignment['version']],data['text'],MODEL,EFFORT):
+                    identical=False
+            if identical and same_settings and same_case:
+                for file in ('sealed-assignment.json','blind-helpfulness.json','vote.json','intent.json','shown.json'):
+                    if (old/file).is_file():shutil.copy2(old/file,case/file)
+                for assignment in prior_key.values():
+                    ident=assignment['generation']
+                    target=ROOT/'generations'/ident
+                    target.parent.mkdir(exist_ok=True)
+                    if not target.exists():shutil.copytree(earlier/'generations'/ident,target,copy_function=os.link)
+                save(case/'reused.json',dict(prior_build=prev['candidate'],new_build=frozen['candidate'],prior_case=str(old),basis='both exact verified receiver inputs and settings identical after final hook replays'))
+                save(ballot,read(old/'ballot.json'))
+                return read(ballot)
     versions=['v1','v2']
     secrets.SystemRandom().shuffle(versions)
     outputs={}
