@@ -1,0 +1,87 @@
+{
+  "build": "18416cab0d223bc9bb94bcd03c60b6b76f2e73b8",
+  "duration": 77.28,
+  "sha256": "de46264f954b5ed32a100befbe74de4e47762ae538f61a1af6deb6494c570174",
+  "source": "Concatenated public actor recordings, no speaker calibration.",
+  "cold": {
+    "warm_s": null,
+    "hook_s": 3.023,
+    "note": "Voice notes from the dictation. Explicit directions in the message take precedence.\n- Stress on “think”.\n- Stress on “love”.\n- Stress on “always”.",
+    "claims": 1,
+    "diagnostics": {
+      "match": "exact",
+      "recordings": [
+        {
+          "recording": 1,
+          "source": "cold",
+          "status": "partial",
+          "stages": {
+            "core": {
+              "status": "ok",
+              "ms": 862
+            },
+            "alignment": {
+              "status": "ok",
+              "ms": 1295,
+              "anchors": 13
+            },
+            "effort": {
+              "status": "uncalibrated"
+            },
+            "laughter": {
+              "status": "deferred"
+            },
+            "phrase": {
+              "status": "ok",
+              "ms": 723
+            }
+          },
+          "anchors": 19,
+          "ms": 2882
+        }
+      ],
+      "context": "ready"
+    }
+  },
+  "precomputed": {
+    "warm_s": 3.634,
+    "hook_s": 0.072,
+    "note": "Voice notes from the dictation. Explicit directions in the message take precedence.\n- Stress on “think”.\n- Stress on “love”.\n- Stress on “always”.",
+    "claims": 1,
+    "diagnostics": {
+      "match": "exact",
+      "recordings": [
+        {
+          "recording": 1,
+          "source": "cache",
+          "status": "complete",
+          "stages": {
+            "core": {
+              "status": "ok",
+              "ms": 680
+            },
+            "alignment": {
+              "status": "ok",
+              "ms": 535,
+              "anchors": 13
+            },
+            "effort": {
+              "status": "uncalibrated"
+            },
+            "laughter": {
+              "status": "ok",
+              "ms": 1844
+            },
+            "phrase": {
+              "status": "ok",
+              "ms": 503
+            }
+          },
+          "anchors": 19,
+          "ms": 0
+        }
+      ],
+      "context": "ready"
+    }
+  }
+}
