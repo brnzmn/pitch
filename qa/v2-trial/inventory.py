@@ -174,9 +174,9 @@ def main():
         reviews = read(ROOT/'ownership.json') if (ROOT/'ownership.json').exists() else {}
         slots, seen = [], set()
         for e in linked:
-            if e['session'] in seen:
-                continue
             choice = reviews.get(e['item'],{})
+            family=choice.get('lineage_root',e['session'])
+            if family in seen:continue
             if choice.get('status')=='exclude':
                 continue
             if choice.get('status')!='ordinary' or not choice.get('recordings'):
@@ -184,7 +184,7 @@ def main():
                 break
             if not set(choice['recordings']) <= set(e['nearby_recordings']+sum(e['exact']+e['possible_edited'],[])):
                 raise ValueError('Unrecognized capture')
-            seen.add(e['session'])
+            seen.add(family)
             slots.append(dict(**e,recordings=choice['recordings'],history_status='requires observer bracket',audio_status='retained' if all(by_id[k]['audio_bytes'] for k in choice['recordings']) else 'missing'))
             if len(slots)==24:
                 break

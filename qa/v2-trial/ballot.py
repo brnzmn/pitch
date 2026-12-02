@@ -20,7 +20,7 @@ def case_names(group):
     if group=='archive':return sorted(p.name for p in (ROOT/'cases').glob('archive-*'))
     if group=='actors':return ['st-22','st-23','st-26','st-27']
     if group=='staged':return ['performed']
-    if group=='trial':return [f'trial-{i:02}' for i in range(1,25)]
+    if group=='trial':return [f'trial-new-{i:02}' for i in range(1,25)]
     raise ValueError(group)
 
 

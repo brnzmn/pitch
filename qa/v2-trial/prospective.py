@@ -73,7 +73,7 @@ def main():
     proofs=read(ROOT/'source-proofs.json') if (ROOT/'source-proofs.json').exists() else {}
     statuses=[]
     for i,e in enumerate(report['slots'],1):
-        p=ROOT/'cases'/f'trial-{i:02}'
+        p=ROOT/'cases'/f'trial-new-{i:02}'
         p.mkdir(exist_ok=True,parents=True)
         status='ready' if (p/'guarded-ballot.json').exists() else ready(e,proofs.get(e['item']),p)
         statuses.append(dict(case=p.name,status=status,item=e['item']))
