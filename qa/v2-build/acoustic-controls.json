@@ -1,0 +1,154 @@
+{
+  "candidate": "18416cab0d223bc9bb94bcd03c60b6b76f2e73b8",
+  "private_artifacts": "/Users/baranozmen/Library/Application Support/Pitch/Reviews/v2-trial-20261202-final/acoustics",
+  "retelling_source": "Later November 27 Wispr take that quotes sheesh and self-reports laughing; the original presidential compliment is unavailable.",
+  "submitted_flanks": [
+    "a",
+    "type"
+  ],
+  "aligned_sound": "shs",
+  "voiced_frames_across_thirds": [
+    10,
+    12,
+    12
+  ],
+  "localization": [
+    {
+      "case": "Baran retelling",
+      "isolated_passages": [
+        {
+          "kind": "isolated_word",
+          "start": 21.12,
+          "end": 21.84,
+          "confidence": 0.94,
+          "betweenWords": [
+            28,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "case": "1810",
+      "isolated_passages": []
+    },
+    {
+      "case": "1382",
+      "isolated_passages": []
+    },
+    {
+      "case": "1262",
+      "isolated_passages": []
+    },
+    {
+      "case": "1222",
+      "isolated_passages": []
+    },
+    {
+      "case": "1202",
+      "isolated_passages": []
+    },
+    {
+      "case": "39",
+      "isolated_passages": []
+    },
+    {
+      "case": "40",
+      "isolated_passages": []
+    },
+    {
+      "case": "46",
+      "isolated_passages": []
+    },
+    {
+      "case": "47",
+      "isolated_passages": []
+    },
+    {
+      "case": "long",
+      "isolated_passages": []
+    }
+  ],
+  "controls_description": "Five Buckeye conversations, four actor recordings, and one 77-second concatenation. Development material.",
+  "mixture": "16 kHz mono. From landing/assets/amused.m4a, mix 0.72 s starting at 2.50 s into the retelling at 21.12 s. In the gap control mix 1.0 s of the same source at 21.93 s. Add samples and clip to [-0.999,0.999]. A secondary sound over speech is not a naturally laughed word.",
+  "detectors": "Installed Zencastr event detector and Pipecat window reader. Window scores are raw model outputs. Controls used unchanged model executables and identical audio across freezes.",
+  "laughter_controls": {
+    "unaltered": {
+      "zencastr": [],
+      "whole": [
+        [
+          15.11,
+          22.75,
+          0.0354
+        ],
+        [
+          22.65,
+          26.87,
+          0.0201
+        ]
+      ],
+      "crop_laughter_scores": {
+        "1": 0.020713716745376587,
+        "2": 0.026870518922805786,
+        "4": 0.03572124242782593,
+        "8": 0.006748676300048828
+      }
+    },
+    "laugh-over-word": {
+      "zencastr": [],
+      "whole": [
+        [
+          15.11,
+          22.75,
+          0.035
+        ],
+        [
+          22.65,
+          26.87,
+          0.0201
+        ]
+      ],
+      "crop_laughter_scores": {
+        "1": 0.016933202743530273,
+        "2": 0.028013914823532104,
+        "4": 0.03729245066642761,
+        "8": 0.00717732310295105
+      }
+    },
+    "laugh-in-gap": {
+      "zencastr": [
+        {
+          "kind": "laughter",
+          "start": 22.08,
+          "end": 22.88,
+          "confidence": 0.9973
+        }
+      ],
+      "whole": [
+        [
+          15.11,
+          20.77,
+          0.123
+        ],
+        [
+          20.67,
+          25.47,
+          0.8642
+        ]
+      ],
+      "crop_laughter_scores": {
+        "1": 0.022063106298446655,
+        "2": 0.24128204584121704,
+        "4": 0.7726088762283325,
+        "8": 0.6017646193504333
+      }
+    }
+  },
+  "wave_checksums": {
+    "laugh-in-gap.wav": "920352e6c7840ca726abbddf8f90063b72a473aecff108c8a29ce9183b55c341",
+    "unaltered.wav": "67275b7346478642e7dfe44959a21e3276ef4b8c007fc4b210ba103ab19f1429",
+    "laugh-over-word.wav": "1f05a74e0846aa6845c6ab9a844565d280025932c03059115e8ad6a47c430f29",
+    "amused.wav": "e3713e0aebbd1c181b016c4daf00552928c0bb8b76ad467baefe465bc042c626",
+    "sheesh.wav": "67275b7346478642e7dfe44959a21e3276ef4b8c007fc4b210ba103ab19f1429"
+  }
+}

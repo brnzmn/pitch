@@ -1,0 +1,410 @@
+{
+  "personal": {
+    "claims": 2,
+    "developerAttachments": 1,
+    "developerNote": "Voice notes from the dictation. Explicit directions in the message take precedence.\n- Drawn-out sound in the passage “a \"sheesh\" type” (recording 2, 21.12–21.84 s).",
+    "preSubmit": {
+      "seconds": 3.607,
+      "result": {
+        "eligible": 2
+      }
+    },
+    "sendDiagnostics": [
+      {
+        "match": "exact",
+        "recordings": [
+          {
+            "recording": 1,
+            "source": "cache",
+            "status": "complete",
+            "stages": {
+              "core": {
+                "status": "ok",
+                "ms": 144
+              },
+              "alignment": {
+                "status": "ok",
+                "ms": 124,
+                "anchors": 0
+              },
+              "effort": {
+                "status": "ok",
+                "ms": 91
+              },
+              "laughter": {
+                "status": "ok",
+                "ms": 388
+              },
+              "phrase": {
+                "status": "ok",
+                "ms": 151
+              }
+            },
+            "anchors": 0,
+            "ms": 0
+          },
+          {
+            "recording": 2,
+            "source": "cache",
+            "status": "complete",
+            "stages": {
+              "core": {
+                "status": "ok",
+                "ms": 443
+              },
+              "alignment": {
+                "status": "ok",
+                "ms": 590,
+                "anchors": 1
+              },
+              "effort": {
+                "status": "ok",
+                "ms": 363
+              },
+              "laughter": {
+                "status": "ok",
+                "ms": 940
+              },
+              "phrase": {
+                "status": "ok",
+                "ms": 302
+              }
+            },
+            "anchors": 1,
+            "ms": 0
+          }
+        ],
+        "context": "ready"
+      }
+    ],
+    "hookMs": 66,
+    "sendToCompletedSeconds": 6.61,
+    "userTextUtf8Bytes": 384,
+    "userTextWhitespaceWords": 68,
+    "noteUtf8Bytes": 170,
+    "noteWhitespaceWords": 25
+  },
+  "personal-cold": {
+    "claims": 2,
+    "developerAttachments": 1,
+    "developerNote": "Voice notes from the dictation. Explicit directions in the message take precedence.\n- Drawn-out sound in the passage “a \"sheesh\" type” (recording 2, 21.12–21.84 s).",
+    "preSubmit": null,
+    "sendDiagnostics": [
+      {
+        "match": "exact",
+        "recordings": [
+          {
+            "recording": 1,
+            "source": "cold",
+            "status": "partial",
+            "stages": {
+              "core": {
+                "status": "ok",
+                "ms": 187
+              },
+              "alignment": {
+                "status": "ok",
+                "ms": 386,
+                "anchors": 0
+              },
+              "effort": {
+                "status": "ok",
+                "ms": 307
+              },
+              "laughter": {
+                "status": "deferred"
+              },
+              "phrase": {
+                "status": "ok",
+                "ms": 294
+              }
+            },
+            "anchors": 0,
+            "ms": 1176
+          },
+          {
+            "recording": 2,
+            "source": "cold",
+            "status": "partial",
+            "stages": {
+              "core": {
+                "status": "ok",
+                "ms": 385
+              },
+              "alignment": {
+                "status": "ok",
+                "ms": 309,
+                "anchors": 1
+              },
+              "effort": {
+                "status": "ok",
+                "ms": 206
+              },
+              "laughter": {
+                "status": "deferred"
+              },
+              "phrase": {
+                "status": "ok",
+                "ms": 313
+              }
+            },
+            "anchors": 1,
+            "ms": 1214
+          }
+        ],
+        "context": "ready"
+      }
+    ],
+    "hookMs": 2472,
+    "sendToCompletedSeconds": 11.093,
+    "userTextUtf8Bytes": 384,
+    "userTextWhitespaceWords": 68,
+    "noteUtf8Bytes": 170,
+    "noteWhitespaceWords": 25
+  },
+  "personal-gap": {
+    "claims": 2,
+    "developerAttachments": 1,
+    "developerNote": "Voice notes from the dictation. Explicit directions in the message take precedence.\n- Laughter centered before “type” (recording 2, 22.08–22.88 s).",
+    "preSubmit": {
+      "seconds": 3.328,
+      "result": {
+        "eligible": 2
+      }
+    },
+    "sendDiagnostics": [
+      {
+        "match": "exact",
+        "recordings": [
+          {
+            "recording": 1,
+            "source": "cache",
+            "status": "complete",
+            "stages": {
+              "core": {
+                "status": "ok",
+                "ms": 166
+              },
+              "alignment": {
+                "status": "ok",
+                "ms": 86,
+                "anchors": 0
+              },
+              "effort": {
+                "status": "ok",
+                "ms": 71
+              },
+              "laughter": {
+                "status": "ok",
+                "ms": 347
+              },
+              "phrase": {
+                "status": "ok",
+                "ms": 156
+              }
+            },
+            "anchors": 0,
+            "ms": 0
+          },
+          {
+            "recording": 2,
+            "source": "cache",
+            "status": "complete",
+            "stages": {
+              "core": {
+                "status": "ok",
+                "ms": 448
+              },
+              "alignment": {
+                "status": "ok",
+                "ms": 409,
+                "anchors": 0
+              },
+              "effort": {
+                "status": "ok",
+                "ms": 223
+              },
+              "laughter": {
+                "status": "ok",
+                "ms": 1020
+              },
+              "phrase": {
+                "status": "ok",
+                "ms": 328
+              }
+            },
+            "anchors": 1,
+            "ms": 0
+          }
+        ],
+        "context": "ready"
+      }
+    ],
+    "hookMs": 78,
+    "sendToCompletedSeconds": 2.933,
+    "userTextUtf8Bytes": 384,
+    "userTextWhitespaceWords": 68,
+    "noteUtf8Bytes": 153,
+    "noteWhitespaceWords": 21
+  },
+  "personal-text": {
+    "claims": 0,
+    "developerAttachments": 0,
+    "developerNote": "",
+    "preSubmit": null,
+    "sendDiagnostics": [],
+    "hookMs": 68,
+    "sendToCompletedSeconds": 9.094,
+    "userTextUtf8Bytes": 384,
+    "userTextWhitespaceWords": 68,
+    "noteUtf8Bytes": 0,
+    "noteWhitespaceWords": 0
+  },
+  "public-gap": {
+    "claims": 1,
+    "developerAttachments": 1,
+    "developerNote": "Voice notes from the dictation. Explicit directions in the message take precedence.\n- Laughter centered between “morning” and “and” (2.50–5.00 s).",
+    "preSubmit": {
+      "seconds": 0.896,
+      "result": {
+        "eligible": 1
+      }
+    },
+    "sendDiagnostics": [
+      {
+        "match": "exact",
+        "recordings": [
+          {
+            "recording": 1,
+            "source": "cold",
+            "status": "complete",
+            "stages": {
+              "core": {
+                "status": "ok",
+                "ms": 177
+              },
+              "alignment": {
+                "status": "ok",
+                "ms": 98,
+                "anchors": 1
+              },
+              "effort": {
+                "status": "uncalibrated"
+              },
+              "laughter": {
+                "status": "ok",
+                "ms": 355
+              },
+              "phrase": {
+                "status": "ok",
+                "ms": 159
+              }
+            },
+            "anchors": 2,
+            "ms": 790
+          }
+        ],
+        "context": "ready"
+      }
+    ],
+    "hookMs": 932,
+    "sendToCompletedSeconds": 3.616,
+    "userTextUtf8Bytes": 114,
+    "userTextWhitespaceWords": 19,
+    "noteUtf8Bytes": 156,
+    "noteWhitespaceWords": 21
+  },
+  "neutral": {
+    "claims": 1,
+    "developerAttachments": 0,
+    "developerNote": "",
+    "preSubmit": {
+      "seconds": 1.303,
+      "result": {
+        "eligible": 1
+      }
+    },
+    "sendDiagnostics": [
+      {
+        "match": "exact",
+        "recordings": [
+          {
+            "recording": 1,
+            "source": "cold",
+            "status": "complete",
+            "stages": {
+              "core": {
+                "status": "ok",
+                "ms": 274
+              },
+              "alignment": {
+                "status": "ok",
+                "ms": 119,
+                "anchors": 0
+              },
+              "effort": {
+                "status": "uncalibrated"
+              },
+              "laughter": {
+                "status": "ok",
+                "ms": 592
+              },
+              "phrase": {
+                "status": "ok",
+                "ms": 260
+              }
+            },
+            "anchors": 0,
+            "ms": 1246
+          }
+        ],
+        "context": "empty"
+      }
+    ],
+    "hookMs": 1392,
+    "sendToCompletedSeconds": 3.444,
+    "userTextUtf8Bytes": 114,
+    "userTextWhitespaceWords": 19,
+    "noteUtf8Bytes": 0,
+    "noteWhitespaceWords": 0
+  },
+  "edited": {
+    "claims": 0,
+    "developerAttachments": 0,
+    "developerNote": "",
+    "preSubmit": null,
+    "sendDiagnostics": [],
+    "hookMs": 174,
+    "sendToCompletedSeconds": 1.993,
+    "userTextUtf8Bytes": 112,
+    "userTextWhitespaceWords": 19,
+    "noteUtf8Bytes": 0,
+    "noteWhitespaceWords": 0
+  },
+  "wrong-take": {
+    "claims": 0,
+    "developerAttachments": 0,
+    "developerNote": "",
+    "preSubmit": null,
+    "sendDiagnostics": [],
+    "hookMs": 80,
+    "sendToCompletedSeconds": 2.211,
+    "userTextUtf8Bytes": 114,
+    "userTextWhitespaceWords": 19,
+    "noteUtf8Bytes": 0,
+    "noteWhitespaceWords": 0
+  },
+  "native": {
+    "receipt": "with_notes",
+    "note": "Voice notes from the dictation. Explicit directions in the message take precedence.\n- Drawn-out sound in the passage “a \"sheesh\" type” (21.12–21.84 s).",
+    "nativeMatchesExport": true,
+    "nativeCopyMatches": true,
+    "windowStatus": "Waveform review opened in your browser."
+  },
+  "rollback": {
+    "completed": true,
+    "liveFingerprintsUnchanged": true
+  },
+  "build": "18416cab0d223bc9bb94bcd03c60b6b76f2e73b8",
+  "local_evidence": "/Users/baranozmen/Library/Application Support/Pitch/Reviews/v2-host-qa/final"
+}

@@ -4,6 +4,8 @@ Pitch lets a Codex reply take account of how you said something in Wispr Flow. I
 
 Try the audio demo or launch the installed Mac app at [pitch.prtkl.co](https://pitch.prtkl.co/) or [pitch.prtkl.ai](https://pitch.prtkl.ai/).
 
+**Pitch v2 Preview** is installed alongside Pitch on Baran’s Mac. Open it from Spotlight, select a Wispr recording, and use **Copy prompt** to take the short delivery note into a chat. **Open waveform** plays the exact passage. Everyday Codex chats use the 0.3.1 hook during the blind comparison. [Build, results and trial](docs/team/2026-12-02-pitch-v2.md)
+
 ## Use it
 
 1. Focus the **Codex** message box. On Baran’s Mac, hold **left Control + left Command**, speak, release both keys and send the pasted text within 90 seconds of finishing. This is the configured Wispr push-to-talk shortcut. The Codex microphone button uses a separate dictation path. You can join consecutive Wispr dictations. If you edit the words, or two recordings could match, Pitch leaves the chat alone.
@@ -29,7 +31,17 @@ The hook passes cue types, positions and bounded model estimates to the Codex ch
 
 The English word aligner has 315 million parameters. A separate 90-million-parameter detector looks for laughter; a 14.2 MB quantized voice reader estimates delivery on short sections. Accuracy depends on which sound you are asking about. A laugh between words and a word said *through* a laugh are different tests.
 
-## Install or repair on this Mac
+## Rebuild the preview on this Mac
+
+```sh
+python3 "/Users/baranozmen/Documents/ChatGPT/pitch/mac/install.py" --preview
+```
+
+The preview includes its own analysis code and uses the existing local model installations. Its app state is separate from the everyday Pitch installation.
+
+## Install this checkout as the everyday version
+
+This command replaces the everyday app, worker and plugin with the revision in this checkout. Running it during the comparison would switch the everyday version to v2.
 
 ```sh
 bash "/Users/baranozmen/Documents/ChatGPT/pitch/scripts/install.sh"
