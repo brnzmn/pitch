@@ -20,7 +20,7 @@ def overlaps(a, b):
     return a["start"] < b["end"] and b["start"] < a["end"]
 
 
-def render(text, cues):
+def render(text, cues, passages=()):
     transcript = Transcript(text)
     cues = [c for c in map(emitted, cues) if c and c["recording"] == 1
             and 0 <= c["start"] < c["end"] and 0 <= c["confidence"] <= 1]
@@ -72,18 +72,45 @@ def render(text, cues):
                     passage = transcript.passage(bounds) or f"words {first}–{last}"
                     location += f", window overlaps {passage}"
             line += f" ({location})"
-        notes.append((rank, -cue["confidence"], cue["start"], line + ".", tone_note))
-    if not notes:
-        return ""
-
+        notes.append((rank, -cue["confidence"], cue["start"], line + ".", tone_note, cue["end"], kind))
     ranked = sorted(notes)
-    # Keep the speaker's explanations first and include a phrase estimate when
-    # available, even if a long dictation has many strong acoustic cues.
-    preferred = [n for n in ranked if n[0] == 0] + [n for n in ranked if n[4]][:1]
-    by_line = {}
-    for note in preferred + ranked:
-        by_line.setdefault(note[3], note)
-        if len(by_line) == MAX_NOTES:
+    confirmations = [n for n in ranked if n[0] == 0]
+    # The manual prompt can describe the meaning of particular words as well
+    # as their delivery. Reserve space for a measured cue when one is available.
+    lines = [n[3] for n in confirmations]
+    signals = [n for n in ranked if n[0] != 0]
+    localized = [n for n in signals if n[0] <= 3 and n[6] != "shout"]
+    if localized:
+        localized.sort(key=lambda n: (n[6] != "laughter", n[0], n[1]))
+    merged = None
+    for passage in passages:
+        if len(lines) >= MAX_NOTES - bool(signals):
             break
-    lines = ["- " + n[3] for n in sorted(by_line.values(), key=lambda n: n[2])]
+        source = passage.get("source")
+        if source not in ("words", "inference", "audio") or len(passage["quote"]) > 160:
+            continue
+        description = {"words": "Words", "inference": "Possible reading", "audio": "Delivery estimate"}[source]
+        location = (f" ({passage['start']:.2f}–{passage['end']:.2f} s)" if "start" in passage else "")
+        line = f'{description} · {passage["title"]} around “{passage["quote"]}”{location}.'
+        if localized and not merged and "start" in passage:
+            best = localized[0]
+            if passage["start"] <= best[2] and best[5] <= passage["end"]:
+                line += " " + best[3]
+                merged = best
+        lines.append(line)
+    preferred = [n for n in signals if n[4]][:1]
+    if preferred and localized and not merged and len(lines) > len(confirmations) and len(lines) + 2 > MAX_NOTES:
+        lines.pop()  # Keep the localized event and the distinct tone measurement.
+    chosen = dict.fromkeys(lines)
+    for note in (localized[:1] if passages and not merged else []) + preferred + signals:
+        if note == merged:
+            continue
+        if len(chosen) >= MAX_NOTES:
+            break
+        chosen.setdefault(note[3], None)
+    if not chosen:
+        return ""
+    if not passages:
+        chosen = dict.fromkeys(n[3] for n in sorted(ranked, key=lambda n: n[2]) if n[3] in chosen)
+    lines = ["- " + line for line in list(chosen)[:MAX_NOTES]]
     return "Voice notes from the dictation. Explicit directions in the message take precedence.\n" + "\n".join(lines)

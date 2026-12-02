@@ -54,3 +54,23 @@ fieldset input:checked + span { background:var(--forest); color:white }
 .context-button { margin-top:7px; border:1px solid var(--line); border-radius:6px; padding:6px 12px; font:inherit; font-size:.83rem; background:white; color:var(--forest); cursor:pointer }
 
 .cue .score { white-space:pre-line }
+
+#understanding { margin:26px 0 }
+#passages { display:grid; gap:10px; margin-top:14px }
+#passages li { border:1px solid var(--line); border-left:4px solid var(--passage-ink); border-radius:8px; overflow:hidden; background:white }
+.passage { width:100%; display:block; padding:14px 17px; border:0; text-align:left; font:inherit; color:var(--ink); background:transparent }
+button.passage { cursor:pointer }
+button.passage:hover,.passage[aria-current=true] { background:var(--passage-paper) }
+.passage-heading { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 12px; color:var(--passage-ink); font-weight:650 }
+.passage-heading .stamp { margin-left:auto; font: .75rem ui-monospace,monospace; color:var(--muted) }
+.passage-marker { display:inline-grid; place-content:center; min-width:21px; height:21px; border-radius:4px; background:var(--passage-paper); color:var(--passage-ink); font:600 .75rem ui-monospace,monospace }
+.passage-quote { display:block; margin-top:5px; font-size:.88rem; color:var(--muted) }
+.passage-reading { display:block; margin-top:7px; line-height:1.45 }
+.passage-basis { margin:0 17px 12px; font-size:.78rem; color:var(--muted) }
+.passage-basis summary { cursor:pointer; font-weight:600 }
+.passage-basis p { margin-top:5px; white-space:pre-line }
+#wave-passages { position:absolute; inset:0 }
+.wave-passage { position:absolute; top:0; bottom:0; border:0; padding:0; background:transparent; cursor:pointer; border-bottom:3px solid var(--passage-wave) }
+.wave-passage:hover,.wave-passage[aria-current=true] { background:color-mix(in srgb,var(--passage-wave) 12%,transparent) }
+.wave-passage .passage-marker { position:absolute; top:3px; left:3px; background:var(--passage-wave); color:#172b28 }
+.wave-passage:focus-visible { outline:2px solid white; outline-offset:2px; z-index:1 }

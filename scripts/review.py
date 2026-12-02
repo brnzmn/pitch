@@ -1,8 +1,6 @@
 """Make a standalone waveform review from a Wispr dictation selected on this Mac."""
 import argparse
 import base64
-import contextlib
-import io
 import json
 import os
 from pathlib import Path
@@ -18,25 +16,16 @@ from package_review import package
 import library
 
 
-def make_review(key, output=None):
-    from library import pitch
-    with contextlib.closing(pitch.flow_connection()) as db:
-        row = library.selected(db, key)
-        audio = db.execute("SELECT audio FROM History WHERE transcriptEntityId=? AND length(audio) BETWEEN 44 AND ?",
-                           (key, pitch.MAX_BYTES)).fetchone()
-        if not audio:
-            raise ValueError("Local audio for this take has expired.")
-        with contextlib.closing(pitch.state_connection()) as state:
-            cues = pitch.analyze(db, [row], 120, state=state, warm=True)
-    text = pitch.recording_text(row)
-    note = library.render(text, cues)
-    measurements = [c for c in cues if c["kind"] != "speaker_confirmed"]
-    with wave.open(io.BytesIO(audio[0]), "rb") as wav:
-        duration = wav.getnframes() / wav.getframerate()
+def make_review(key, output=None, initial_passage=None):
+    view, audio = library.recording_view(key)
+    if not audio or not view["waveform"]:
+        raise ValueError("A playable local waveform is unavailable for this take.")
     with tempfile.TemporaryDirectory(prefix="pitch-review-") as work:
         bundle = Path(work) / "review.json"
-        bundle.write_text(json.dumps(dict(transcript=text, deliveryNote=note, analysis=dict(duration=duration,cues=measurements),
-                                          audioBase64=base64.b64encode(audio[0]).decode("ascii"))))
+        bundle.write_text(json.dumps(dict(transcript=view["text"], deliveryNote=view["context"],
+                                          passages=view["passages"], initialPassage=initial_passage,
+                                          analysis=dict(duration=view["waveform"]["duration"], cues=view["cues"]),
+                                          audioBase64=base64.b64encode(audio).decode("ascii"))))
         if output is None:
             dirname = Path.home() / "Library/Application Support/Pitch/Reviews"
             output = dirname / (datetime.now().strftime("Dictation %Y-%m-%d %H-%M-%S-%f") + ".html")
