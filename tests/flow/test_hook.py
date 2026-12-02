@@ -47,6 +47,36 @@ class HookTest(unittest.TestCase):
         path.write_text("#!/usr/bin/python3\nprint(" + repr(json.dumps(result)) + ")\n")
         path.chmod(0o700)
 
+    def gated_script(self, path, body):
+        calls = path.with_suffix(".calls")
+        gate = path.with_suffix(".gate")
+        path.write_text("#!/usr/bin/python3\nfrom pathlib import Path\nimport sys, time\n"
+                        + f"with Path({str(calls)!r}).open('a') as log:\n    log.write('call\\n')\n"
+                        + f"gate = Path({str(gate)!r})\n" + body)
+        path.chmod(0o700)
+        self.addCleanup(gate.touch)
+        return calls, gate
+
+    def preparation(self):
+        with sqlite3.connect(self.base/"state"/"claims.sqlite3") as db:
+            return db.execute("SELECT status,cues,stages,retry_after FROM preparation").fetchall()
+
+    def receipt(self):
+        with sqlite3.connect(self.base/"state"/"claims.sqlite3") as db:
+            return json.loads(db.execute("SELECT details FROM turn_diagnostics").fetchone()[0])
+
+    def warm(self):
+        return subprocess.run([PYTHON, str(ROOT/"pitch.py"), "warm"], env=self.env,
+                              capture_output=True, text=True, timeout=8, check=True)
+
+    def wait_for_call(self, path):
+        deadline = time.monotonic() + 4
+        while time.monotonic() < deadline:
+            if path.exists():
+                return
+            time.sleep(.02)
+        self.fail(f"Tool did not start: {path.name}")
+
     def row(self, ident, text, age=3, duration=1, app="com.openai.codex", audio=None):
         start = dt.datetime.fromtimestamp(time.time() - age - duration, dt.timezone.utc)
         stamp = start.strftime("%Y-%m-%d %H:%M:%S.%f +00:00")
@@ -142,13 +172,89 @@ class HookTest(unittest.TestCase):
         replay = subprocess.run([PYTHON, str(ROOT/"pitch.py"), "replay", "--id", "first"],
                                 env=self.env, capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(replay.stdout)["cues"][0]["words"],[2,2])
-        warm = subprocess.run([PYTHON, str(ROOT/"pitch.py"), "warm"], env=self.env,
-                              capture_output=True, text=True, check=True)
+        warm = self.warm()
         self.assertEqual(json.loads(warm.stdout), {"eligible":1})
         with sqlite3.connect(self.base/"state"/"claims.sqlite3") as db:
-            self.assertEqual(db.execute("SELECT COUNT(*) FROM prepared").fetchone()[0],1)
             self.assertEqual(db.execute("SELECT COUNT(*) FROM claims").fetchone()[0],0)
+        self.assertEqual([row[0] for row in self.preparation()], ["complete"])
         self.assertIn("laughter",self.hook("This is it."))
+        self.assertEqual(self.receipt()["recordings"][0]["source"], "cache")
+
+    def test_send_waits_for_in_flight_anchor_and_skips_stalled_optional_stage(self):
+        self.row("first", "This is it.")
+        alignment = self.aligner.read_text().split("\n", 1)[1]
+        wait = "deadline = time.monotonic() + 5\nwhile not gate.exists() and time.monotonic() < deadline:\n    time.sleep(.02)\n"
+        align_calls, align_gate = self.gated_script(self.aligner, wait + alignment)
+        laugher = self.base/"test-laugher"
+        optional_calls, optional_gate = self.gated_script(laugher, wait + 'print(\'{"duration":1,"cues":[]}\')\n')
+        self.env["PITCH_LAUGHER"] = str(laugher)
+        with concurrent.futures.ThreadPoolExecutor() as pool:
+            warming = pool.submit(self.warm)
+            try:
+                self.wait_for_call(align_calls)
+                sending = pool.submit(self.hook, "This is it.")
+                with self.assertRaises(concurrent.futures.TimeoutError):
+                    sending.result(timeout=.2)
+                align_gate.touch()
+                self.wait_for_call(optional_calls)
+                context = sending.result(timeout=2)
+                self.assertIn('"words":[2,2]', context)
+                self.assertFalse(warming.done())
+                self.assertEqual(align_calls.read_text().splitlines(), ["call"])
+                receipt = self.receipt()["recordings"][0]
+                self.assertEqual((receipt["source"], receipt["status"]), ("checkpoint", "aligned"))
+                self.assertEqual(receipt["stages"]["alignment"]["anchors"], 1)
+                self.assertNotIn("laughter", receipt["stages"])
+            finally:
+                align_gate.touch()
+                optional_gate.touch()
+            self.assertEqual(json.loads(warming.result(timeout=2).stdout), {"eligible": 1})
+        self.assertEqual(self.hook("This is it."), context)
+        self.assertEqual(self.hook("This is it.", session="another"), "")
+
+    def test_unanchored_partial_is_retried_during_worker_cooldown(self):
+        self.row("first", "This is it.")
+        alignment = self.aligner.read_text().split("\n", 1)[1]
+        calls, gate = self.gated_script(self.aligner, "if not gate.exists():\n    sys.exit(1)\n" + alignment)
+        self.warm()
+        status, cues, stages, retry_after = self.preparation()[0]
+        self.assertEqual(status, "partial")
+        self.assertGreater(retry_after, time.time())
+        self.assertNotIn("words", json.loads(cues)[0])
+        self.assertEqual(json.loads(stages)["alignment"]["status"], "error")
+        gate.touch()
+        self.assertIn('"words":[2,2]', self.hook("This is it."))
+        self.assertEqual(calls.read_text().splitlines(), ["call", "call"])
+        self.assertEqual(self.receipt()["recordings"][0]["stages"]["alignment"]["status"], "ok")
+
+    def test_cold_optional_timeout_preserves_verified_anchor_and_is_diagnosed(self):
+        self.row("first", "This is it.")
+        laugher = self.base/"test-laugher"
+        self.gated_script(laugher, "time.sleep(3)\n")
+        self.env["PITCH_LAUGHER"] = str(laugher)
+        self.assertIn('"words":[2,2]', self.hook("This is it."))
+        receipt = self.receipt()["recordings"][0]
+        self.assertEqual(receipt["status"], "partial")
+        self.assertEqual(receipt["stages"]["laughter"]["status"], "timeout")
+        self.assertEqual(receipt["stages"]["alignment"]["anchors"], 1)
+
+    def test_completed_anchor_survives_a_failed_later_take(self):
+        self.row("first", "This is it.", age=12)
+        self.warm()
+        self.row("second", "That is all.", audio=b"")
+        self.assertIn('"words":[2,2]', self.hook("This is it. That is all."))
+        one, two = self.receipt()["recordings"]
+        self.assertEqual(one["source"], "cache")
+        self.assertEqual(two["stages"]["core"]["status"], "error")
+
+    def test_failed_core_records_reason_without_claiming_recording(self):
+        self.row("first", "This is it.", audio=b"")
+        self.assertEqual(self.hook("This is it."), "")
+        receipt = self.receipt()
+        self.assertEqual(receipt["context"], "unavailable")
+        self.assertEqual(receipt["recordings"][0]["stages"]["core"]["status"], "error")
+        with sqlite3.connect(self.base/"state"/"claims.sqlite3") as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM claims").fetchone()[0], 0)
 
     def test_concurrent_chats_only_one_receives_the_cue(self):
         self.row("first","This is it.")
