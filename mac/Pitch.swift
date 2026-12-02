@@ -390,11 +390,15 @@ struct Library {
                   event.window == nil || event.window == window
             else { return event }
             guard let self, self.copyableDetail != nil else { return event }
-            // Let the first responder copy highlighted text. A picker or a button has no text to copy.
+            // Let AppKit route the original shortcut, including SwiftUI's selected-text command.
+            let version = self.selectionVersion
             let before = NSPasteboard.general.changeCount
-            NSApp.sendAction(#selector(NSText.copy(_:)), to: nil, from: nil)
-            if NSPasteboard.general.changeCount == before { self.copyPrompt() }
-            return nil
+            DispatchQueue.main.async { [weak self, weak window] in
+                guard let self, let window, NSApp.isActive, NSApp.keyWindow == window,
+                      version == self.selectionVersion, NSPasteboard.general.changeCount == before else { return }
+                self.copyPrompt()
+            }
+            return event
         }
     }
 
