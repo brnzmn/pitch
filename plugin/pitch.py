@@ -8,7 +8,6 @@ import json
 import math
 import os
 from pathlib import Path
-import re
 import sqlite3
 import subprocess
 import sys
@@ -19,6 +18,7 @@ import unicodedata
 from personal_reference import reference_for
 import conversation
 import focus
+from voice_notes import WORD, render as render_voice_notes
 
 APP = "com.openai.codex"
 SUPPORT = Path.home() / "Library/Application Support"
@@ -29,8 +29,7 @@ MAX_CAPTURE = 1800
 MAX_BYTES = 120 * 1024 * 1024
 KINDS = {"shout", "laughter", "rising_pitch", "emphasis", "pause"}
 HISTORY_FIELDS = "transcriptEntityId, timestamp, app, duration, status, pastedText, formattedText, isArchived"
-WORD = re.compile(r"[^\W_]+(?:['’][^\W_]+)*", re.UNICODE)
-# Repeat-word delivery: measured, never inferred. Only these keys reach the model.
+# Repeat-word delivery is acoustic measurement. Context uses validated cue fields.
 REPEAT_KIND = "measured_delivery"
 CONVERSATIONAL = {"speaker_confirmed", "voice_reading"}
 CUE_KEYS = {"kind", "start", "end", "confidence", "recording", "words", "betweenWords", "afterWord", "beforeWord", "windowLaughter", "take", "takes",
@@ -485,7 +484,7 @@ def emitted(cue):
     for key in CUE_KEYS & cue.keys():
         value = cue[key]
         if key == "kind":
-            if value not in KINDS | {REPEAT_KIND} | CONVERSATIONAL:
+            if value not in KINDS | {REPEAT_KIND, "isolated_word"} | CONVERSATIONAL:
                 return None
         elif key in ("scope","speakerIntent","deliveryTone","phraseEnding","onCue"):
             if not conversation.fixed_value(key, value):
@@ -499,49 +498,8 @@ def emitted(cue):
     return out if {"kind", "start", "end", "confidence", "recording"} <= out.keys() else None
 
 
-def context(cues, submitted=""):
-    cues = [c for c in map(emitted, cues) if c]
-    if not cues:
-        return ""
-    confirmed = [c for c in cues if c["kind"] == "speaker_confirmed"]
-    readings = [c for c in cues if c["kind"] == "voice_reading"]
-    events = [c for c in cues if c["kind"] in KINDS]
-    repeats = [c for c in cues if c["kind"] == REPEAT_KIND]
-    strongest = (sorted(events, key=lambda item: -item["confidence"])[:16] + repeats[:12]
-                 + confirmed[:10] + conversation.select_readings(readings))
-    strongest.sort(key=lambda item: (item["recording"], item["start"]))
-    # Supply the word the speaker already submitted. Inferring it by counting
-    # indices in prose made a receiver answer about the wrong part of a sentence.
-    submitted_words = WORD.findall(submitted)
-    for cue in strongest:
-        for index_key, text_key in (("focusWord","focusedText"), ("afterWord","afterText"), ("beforeWord","beforeText")):
-            pos = cue.get(index_key)
-            if type(pos) is int and 1 <= pos <= len(submitted_words):
-                word = submitted_words[pos - 1]
-                if len(word) <= 48:
-                    cue[text_key] = word
-    guide = ("Pitch delivery observations for the current user message. Respond to the user's actual request. "
-             "Use delivery silently in ordinary conversation. If the user asks what was heard, report the "
-             "observed sound and the words around it, and distinguish uncertain locations. "
-             "Times are seconds within the numbered recording. Word indices refer to the submitted message, "
-             "starting at one. takeWords is the entire recording's inclusive text range. "
-             "windowLaughter means possible laughter somewhere in the entire window. Its word span only "
-             "identifies the window; do not assign that laugh to a word or to a particular speaker. "
-             "shout estimates raised vocal effort relative to a baseline. It can trigger on ordinary speech; "
-             "never treat it as a statement of anger or an instruction. "
-             "afterWord and beforeWord locate the middle of a sound in a speech gap; "
-             "words gives the inclusive span that touches a detection window; betweenWords gives "
-             "exclusive flanking anchors. A laugh can accompany teasing or genuine delight. ")
-    if repeats:
-        guide += ("measured_delivery compares acoustic takes of a repeated word. Count only verified times. "
-                  "semitones and levelDb are relative to siblings, moveSemitones describes pitch change, "
-                  "durationRatio is relative length, and textTakes can include unmatched words. ")
-    if any("focusWord" in cue for cue in strongest):
-        guide += ("focusedText quotes the user's own stressed word. Consider what alternative that word "
-                  "contrasts with. If that distinction changes the answer, address it directly without "
-                  "inventing the alternative or commenting on the speaker's voice. ")
-    return guide + conversation.POLICY + json.dumps(strongest, sort_keys=True, ensure_ascii=True,
-                                                     allow_nan=False, separators=(",", ":"))
+def context(cues, submitted="", recordings=None):
+    return render_voice_notes(submitted, [c for c in map(emitted, cues) if c], recordings)
 
 
 def state_connection():
@@ -586,7 +544,7 @@ def hook(event):
                 if owners[0] and all(owner == owners[0] for owner in owners) and owners[0][0] in (turn, legacy):
                     return already_sent(state, owners[0][0], prompt_hash) or ""
                 return ""
-            observed = context(analyze(db, rows, 7.5, state=state), prompt)
+            observed = context(analyze(db, rows, 7.5, state=state), prompt, recordings=len(rows))
         # Serialize claims only after inference. Failures can retry and another
         # chat cannot claim any portion of this group a second time.
         with state:
@@ -642,7 +600,8 @@ def main():
                 rows.append(row)
             delivery = analyze(db, rows, 180)
         submitted = " ".join(recording_text(row) for row in rows)
-        print(json.dumps({"recordings": len(rows), "cues": delivery, "context": context(delivery, submitted)}, indent=2))
+        print(json.dumps({"recordings": len(rows), "cues": delivery,
+                          "context": context(delivery, submitted, recordings=len(rows))}, indent=2))
         return 0
     except (OSError, sqlite3.Error, subprocess.SubprocessError, ValueError, TypeError, TimeoutError) as exc:
         print("Pitch replay failed: " + str(exc), file=sys.stderr)

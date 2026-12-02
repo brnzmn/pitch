@@ -105,7 +105,9 @@ class FocusTest(unittest.TestCase):
         row = stress(flat(text), 5)
         words, frames = utterance(row)
         words[5]["word"] = "skap"
-        self.assertEqual([c["focusWord"] for c in focus.focus_cues(words, frames, text)], [6])
+        cue, = focus.focus_cues(words, frames, text)
+        self.assertEqual(cue["focusWord"], 6)
+        self.assertEqual(cue["betweenWords"], [5, 7])
 
     def test_long_dictation_is_capped(self):
         # Every phrase has a clear local winner; only the cap may limit output.

@@ -111,7 +111,8 @@ class RepeatNative(unittest.TestCase):
         aligner.chmod(0o700)
         self.env = {**os.environ, "PLUGIN_ROOT": str(REPO / "plugin"), "PITCH_FLOW_DB": str(self.flow),
                     "PITCH_STATE_DIR": str(self.base / "state"), "PITCH_ANALYZER": str(self.analyzer),
-                    "PITCH_ALIGNER": str(aligner), "PITCH_NEUTRAL_REFERENCE": ""}
+                    "PITCH_ALIGNER": str(aligner), "PITCH_NEUTRAL_REFERENCE": "", "PITCH_LAUGHER": "",
+                    "PITCH_MEANING_READER": "", "PITCH_EFFORT": "", "PITCH_FEEDBACK_DB": str(self.base / "feedback.sqlite")}
 
     def audio(self, tones):
         rate, data = 16000, array.array("h", [0] * 16000 * 4)
@@ -141,14 +142,12 @@ class RepeatNative(unittest.TestCase):
 
     def test_changing_delivery_on_fixed_words_is_reported(self):
         context = self.hook([(1.0, 1.3, 110, 110, 1), (1.9, 2.2, 110, 175, 1), (2.8, 3.1, 210, 210, 1)])
-        cues = [c for c in json.loads(context[context.index("["):]) if c["kind"] == "measured_delivery"]
-        self.assertEqual([c["take"] for c in cues], [1, 2, 3])
-        self.assertGreater(cues[1]["moveSemitones"], 4)
-        self.assertGreater(cues[2]["semitones"], 6)
+        self.assertIn("Pitch rose on “this” (occurrence 2 of 3).", context)
+        self.assertIn("Higher pitch on “this” (occurrence 3 of 3) compared with the other repetitions.", context)
 
     def test_same_delivery_gives_no_repeat_cue(self):
         context = self.hook([(1.0, 1.3, 130, 130, 1), (1.9, 2.2, 130, 130, 1), (2.8, 3.1, 130, 130, 1)])
-        self.assertNotIn("measured_delivery", context)
+        self.assertNotIn("occurrence", context)
 
     def test_flat_silence_gives_no_cue(self):
         self.assertEqual(self.hook([]), "")
